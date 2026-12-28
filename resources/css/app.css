@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --color-slate-deep: #1e293b;
+    --color-navy: #0f2744;
+    --color-emerald-brand: #2e7d32;
+    --color-gold-bright: #f2b705;
+}

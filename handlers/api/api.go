@@ -1,0 +1,196 @@
+package api
+
+import (
+	"fmt"
+
+	"go.laravel.com/model"
+	"go.laravel.com/queue"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	"app/actions"
+	"app/handlers/whatsapp"
+	"app/jobs"
+	"app/models"
+	"app/support"
+	"app/tenancy"
+)
+
+type OnboardSchoolForm struct {
+	Name    string `json:"name"`
+	Jenjang string `json:"jenjang"`
+	NPSN    string `json:"npsn"`
+}
+
+func (f *OnboardSchoolForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Max(160)),
+		rule.Field(&f.Jenjang, rule.Required, rule.In("SD", "SMP", "SMA", "SMK")),
+		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`), model.Unique[models.SchoolUnit]()),
+	)
+}
+
+// OnboardSchool creates a school unit via the REST API and returns its profile.
+func OnboardSchool(r *web.Request) *web.Response {
+	form, err := r.Validate[OnboardSchoolForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	user := models.CurrentUser(r)
+	if user == nil {
+		return web.Abort(401)
+	}
+
+	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN)
+	if err != nil {
+		return web.Invalid("npsn", err.Error())
+	}
+
+	tenancy.SetActiveUnit(r, unit)
+	return web.JSON(unit).WithStatus(201)
+}
+
+type PromoteForm struct {
+	ClassroomID int64 `json:"classroom_id"`
+}
+
+func (f *PromoteForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.ClassroomID, rule.Required),
+	)
+}
+
+// PromoteRegistration converts a verified SPMB registration into an active student.
+func PromoteRegistration(r *web.Request) *web.Response {
+	id, err := r.PathInt("registration")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	registration, err := model.Find[models.SPMBRegistration](r, id)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	form, err := r.Validate[PromoteForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	student, err := actions.PromoteRegistration(r, &registration, form.ClassroomID)
+	if err != nil {
+		return web.Invalid("classroom_id", err.Error())
+	}
+
+	return web.JSON(student).WithStatus(201)
+}
+
+type TransitionForm struct {
+	Action string `json:"action"`
+}
+
+func (f *TransitionForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Action, rule.Required, rule.In("submit", "verify", "lock", "publish")),
+	)
+}
+
+// TransitionReportCard moves a report card through the E-Rapor state machine.
+func TransitionReportCard(r *web.Request) *web.Response {
+	id, err := r.PathInt("report")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	report, err := model.Find[models.ReportCard](r, id)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	form, err := r.Validate[TransitionForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	if err := actions.TransitionReportCard(r, &report, form.Action); err != nil {
+		return web.Invalid("action", err.Error())
+	}
+
+	return web.JSON(report)
+}
+
+// NotifyInvoice queues a WhatsApp reminder for an unpaid invoice.
+func NotifyInvoice(r *web.Request) *web.Response {
+	id, err := r.PathInt("invoice")
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	invoice, err := model.Find[models.Invoice](r, id)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	student, err := model.Find[models.Student](r, invoice.StudentID)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if student.Phone == nil || *student.Phone == "" {
+		return web.Invalid("invoice", "Murid tidak memiliki nomor telepon.")
+	}
+
+	job := jobs.SendWhatsAppMessage{
+		UnitID:         invoice.UnitID,
+		EventType:      models.WAEventInvoiceDueSoon,
+		Recipient:      *student.Phone,
+		IdempotencyKey: fmt.Sprintf("spp:%d:%d:invoice_due_soon", invoice.UnitID, invoice.ID),
+		Message:        fmt.Sprintf("Pengingat: tagihan %s sebesar Rp%s jatuh tempo %s.", invoice.Title, invoice.Amount.String(), invoice.DueDate.Format("02-01-2006")),
+	}
+	if _, err := queue.Dispatch(r, job); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(map[string]any{"queued": true, "idempotency_key": job.IdempotencyKey})
+}
+
+type logFilters struct {
+	UnitID int64 `json:"unit_id"`
+}
+
+func (f *logFilters) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.UnitID, rule.Required),
+	)
+}
+
+// WhatsAppWebhook receives delivery callbacks from the WhatsApp provider.
+func WhatsAppWebhook(r *web.Request) *web.Response {
+	return whatsapp.Webhook(r)
+}
+
+// WhatsAppLogs lists masked WhatsApp message logs for a unit.
+func WhatsAppLogs(r *web.Request) *web.Response {
+	params, err := r.Query[logFilters]()
+	if err != nil {
+		return web.Fail(err)
+	}
+	unitID := params.UnitID
+
+	logs, err := model.Query[models.WAMessageLog]().WhereEq("unit_id", unitID).Latest("id").Limit(100).Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	type row struct {
+		models.WAMessageLog
+		MaskedRecipient string `json:"masked_recipient"`
+	}
+	result := make([]row, 0, len(logs))
+	for _, l := range logs {
+		result = append(result, row{WAMessageLog: l, MaskedRecipient: support.MaskPhone(l.Recipient)})
+	}
+
+	return web.JSON(result)
+}
