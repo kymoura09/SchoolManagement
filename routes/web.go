@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/web"
 
 	authh "app/handlers/auth"
+	"app/handlers/connect"
 	"app/handlers/dashboard"
 	"app/handlers/erapor"
 	"app/handlers/finance"
@@ -23,6 +24,11 @@ import (
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
+	// Seeds the session + XSRF cookie for the cross-origin SPA (GitHub Pages).
+	route.Get("/csrf-cookie", func(r *web.Request) *web.Response {
+		return web.NoContent()
+	})
+
 	route.Get("/", func(r *web.Request) *web.Response {
 		if models.CurrentUser(r) == nil {
 			return web.Redirect("/login")
@@ -33,6 +39,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 	guest := route.Middleware(auth.RedirectIfAuthenticated{})
 	guest.Get("/login", authh.ShowLogin)
 	guest.Post("/login", authh.Login)
+
+	route.Get("/connect", connect.Show)
+	route.Post("/connect", connect.Store)
 
 	authed := route.Middleware(auth.Authenticate{})
 	authed.Post("/logout", authh.Logout)

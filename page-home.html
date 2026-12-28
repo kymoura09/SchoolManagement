@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>SchoolManagement | Sistem Informasi Manajemen Sekolah (SIMS) multi-unit untuk SD, SMP, SMA, dan SMK dengan onboarding NPSN, SPMB, E-Rapor, modul SMK, serta E-Billing SPP terintegrasi WhatsApp Gateway.</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="SchoolManagement" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Sistem Informasi Manajemen Sekolah (SIMS) multi-unit untuk SD, SMP, SMA, dan SMK dengan onboarding NPSN, SPMB, E-Rapor, modul SMK, serta E-Billing SPP terintegrasi WhatsApp Gateway." />
+<meta property="og:description" content="Sistem Informasi Manajemen Sekolah (SIMS) multi-unit untuk SD, SMP, SMA, dan SMK dengan onboarding NPSN, SPMB, E-Rapor, modul SMK, serta E-Billing SPP terintegrasi WhatsApp Gateway." />
+<link rel="canonical" href="https://kymoura09.github.io/SchoolManagement/" />
+<meta property="og:url" content="https://kymoura09.github.io/SchoolManagement/" />
+<meta property="og:site_name" content="SchoolManagement" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="SchoolManagement" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Sistem Informasi Manajemen Sekolah (SIMS) multi-unit untuk SD, SMP, SMA, dan SMK dengan onboarding NPSN, SPMB, E-Rapor, modul SMK, serta E-Billing SPP terintegrasi WhatsApp Gateway.","headline":"SchoolManagement","name":"SchoolManagement","url":"https://kymoura09.github.io/SchoolManagement/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/SchoolManagement/assets/css/style.css?v=837703ab68b20acd9725b32dd501ed5db396e9b8">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/SchoolManagement/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://kymoura09.github.io/SchoolManagement/">SchoolManagement</a></h1>
+      
+
+      <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo" /></a></p>
+
+<h1 id="educore-multi-unit-sims-sd-smp-sma--smk">EduCore Multi-Unit (SIMS SD, SMP, SMA &amp; SMK)</h1>
+
+<p>Aplikasi web <strong>Sistem Informasi Manajemen Sekolah (SIMS)</strong> terpadu dan <em>multi-tenant / multi-unit</em> untuk jenjang <strong>SD, SMP, SMA, dan SMK</strong>. Dirancang dengan <em>onboarding</em> awal berbasis NPSN, alur SPMB, E-Rapor yang menyerupai pola Kemendikdasmen, modul kondisional SMK, serta manajemen SPP/keuangan yang terhubung ke WhatsApp Gateway.</p>
+
+<h2 id="fitur-utama">Fitur Utama</h2>
+
+<ul>
+  <li><strong>Onboarding Awal Berbasis NPSN</strong>: <em>Setup wizard</em> wajib (<strong>Nama Sekolah</strong>, <strong>Jenjang</strong>, <strong>NPSN 8 digit</strong>) yang otomatis menetapkan profil fase/modul, mengunci identitas inti di UI, dan mengarahkan ke <em>checklist</em> lanjutan.</li>
+  <li><strong>Multi-Unit &amp; RBAC</strong>: Dukungan <em>switcher</em> unit untuk yayasan serta kontrol akses berbasis peran (<em>Super Admin Yayasan</em>, <em>Admin Unit/Operator</em>, <em>Guru Mapel</em>, <em>Wali Kelas</em>, <em>Koordinator Kokurikuler</em>, <em>Guru BK</em>, <em>Bendahara/TU</em>, <em>Murid</em>, dan <em>Orang Tua/Wali</em>).</li>
+  <li><strong>SPMB (Sistem Penerimaan Murid Baru)</strong>: Pengelolaan jalur <em>Domisili</em>, <em>Afirmasi</em>, <em>Prestasi</em>, dan <em>Mutasi</em>, kuota per jenjang, aturan tanpa tes calistung untuk kelas 1 SD, serta konversi otomatis ke murid aktif.</li>
+  <li><strong>Kesiswaan &amp; Presensi</strong>: Data induk murid, presensi harian (termasuk QR Code), jurnal KBM, dan rekap ketidakhadiran yang mengalir ke rapor.</li>
+  <li><strong>E-Rapor (Pola Kemendikdasmen)</strong>:
+    <ul>
+      <li>Penilaian <strong>Intrakurikuler</strong> berbasis TP/Lingkup Materi dengan generator deskripsi capaian (dapat disunting).</li>
+      <li><strong>Kokurikuler</strong> naratif tanpa angka berbasis Dimensi Profil Lulusan, ekstrakurikuler, catatan wali kelas, cetak PDF, dan <em>state machine</em> (<code class="language-plaintext highlighter-rouge">Draft</code> → <code class="language-plaintext highlighter-rouge">Submitted</code> → <code class="language-plaintext highlighter-rouge">Verified</code> → <code class="language-plaintext highlighter-rouge">Locked/Published</code>).</li>
+      <li>Dukungan <em>import/export</em> template <code class="language-plaintext highlighter-rouge">.xlsx</code> gaya Dapodik/e-Rapor.</li>
+    </ul>
+  </li>
+  <li><strong>Modul Kondisional SMK</strong>: Manajemen PKL/Prakerin (DUDI, penempatan, jurnal harian) dan BKK (<em>Tracer Study</em> alumni).</li>
+  <li><strong>Keuangan / E-Billing &amp; WhatsApp Gateway</strong>: Tagihan SPP massal, rekonsiliasi pembayaran (antrean verifikasi transfer manual + VA/QRIS), kwitansi digital, serta <em>adapter</em> WA <em>provider-agnostic</em> (<em>Official Cloud API</em> / <em>Unofficial</em>) lewat <em>queue/worker</em>, <em>idempotency key</em>, <em>retry</em>, <em>webhook</em>, dan normalisasi <code class="language-plaintext highlighter-rouge">628...</code>.</li>
+</ul>
+
+<h2 id="tech-stack--ui">Tech Stack &amp; UI</h2>
+
+<ul>
+  <li><strong>Frontend</strong>: Next.js (App Router), Tailwind CSS, Lucide Icons, Zod / React Hook Form</li>
+  <li><strong>Backend &amp; Database</strong>: REST API (Laravel 11 / Node.js) + MySQL atau PostgreSQL</li>
+  <li><strong>Antarmuka</strong>: <em>High-contrast</em> dengan <em>sidebar/header</em> Dark Slate (<code class="language-plaintext highlighter-rouge">#1e293b</code>), aksen Deep Navy &amp; Emerald Green (<code class="language-plaintext highlighter-rouge">#2e7d32</code>), <em>highlight</em> Bright Gold, dan <em>rounded-box cards</em></li>
+</ul>
+
+<h2 id="gambaran-skema-inti">Gambaran Skema Inti</h2>
+
+<ul>
+  <li><strong>Identitas &amp; Akademik</strong>: <code class="language-plaintext highlighter-rouge">school_units</code>, <code class="language-plaintext highlighter-rouge">users</code>, <code class="language-plaintext highlighter-rouge">academic_years</code>, <code class="language-plaintext highlighter-rouge">majors</code>, <code class="language-plaintext highlighter-rouge">classrooms</code>, <code class="language-plaintext highlighter-rouge">students</code>, <code class="language-plaintext highlighter-rouge">teachers</code>, <code class="language-plaintext highlighter-rouge">subjects</code></li>
+  <li><strong>Penerimaan &amp; Rapor</strong>: <code class="language-plaintext highlighter-rouge">spmb_quotas</code>, <code class="language-plaintext highlighter-rouge">spmb_registrations</code>, <code class="language-plaintext highlighter-rouge">learning_objectives</code>, <code class="language-plaintext highlighter-rouge">assessment_scores</code>, <code class="language-plaintext highlighter-rouge">cocurricular_records</code>, <code class="language-plaintext highlighter-rouge">report_cards</code></li>
+  <li><strong>Keuangan &amp; Notifikasi</strong>: <code class="language-plaintext highlighter-rouge">invoices</code>, <code class="language-plaintext highlighter-rouge">payments</code>, <code class="language-plaintext highlighter-rouge">wa_gateway_configs</code>, <code class="language-plaintext highlighter-rouge">wa_message_templates</code>, <code class="language-plaintext highlighter-rouge">wa_message_logs</code></li>
+</ul>
+
+<h2 id="status-pengembangan">Status Pengembangan</h2>
+
+<p>Tahap perancangan arsitektur, kontrak API, dan modul inti. Kontribusi, <em>issue</em>, dan <em>pull request</em> terbuka untuk penyempurnaan skema maupun integrasi <em>gateway</em>.</p>
+
+<h2 id="about-laravel">About Laravel</h2>
+
+<p>Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:</p>
+
+<ul>
+  <li><a href="https://laravel.com/go/docs/routing">Simple, fast routing engine</a>.</li>
+  <li>Expressive <a href="https://laravel.com/go/docs/validation">request validation</a>.</li>
+  <li>Multiple back-ends for <a href="https://laravel.com/go/docs/session">session</a> and <a href="https://laravel.com/go/docs/cache">cache</a> storage.</li>
+  <li>Expressive, intuitive <a href="https://laravel.com/go/docs/models">database ORM</a>.</li>
+  <li>Database agnostic <a href="https://laravel.com/go/docs/migrations">schema migrations</a>.</li>
+  <li><a href="https://laravel.com/go/docs/queues">Robust background job processing</a>.</li>
+  <li><a href="https://laravel.com/go/docs/tasks">Concurrent task management</a>.</li>
+  <li><a href="https://laravel.com/go/docs/workflows">Durable, fault-tolerant workflows</a>.</li>
+  <li><a href="https://laravel.com/go/docs/broadcasting">Real-time event broadcasting</a>.</li>
+  <li>Modern full-stack frontend integration with <a href="https://laravel.com/go/docs/inertia">Inertia</a>.</li>
+</ul>
+
+<p>Laravel is accessible, powerful, and provides tools required for large, robust applications.</p>
+
+<h2 id="learning-laravel">Learning Laravel</h2>
+
+<p>Laravel for Go has extensive and thorough <a href="https://laravel.com/go/docs">documentation</a>, making it a breeze to get started with the framework. If you’re new to Laravel for Go, start with the <a href="https://laravel.com/go/docs/installation">installation guide</a>.</p>
+
+<h2 id="contributing">Contributing</h2>
+
+<p>We welcome bug reports and feature ideas as <a href="https://github.com/laravel/go/issues">issues</a>. This repository doesn’t accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the <a href="/SchoolManagement/CONTRIBUTING.md">contribution guide</a>.</p>
+
+<h2 id="code-of-conduct">Code of Conduct</h2>
+
+<p>In order to ensure that the Laravel community is welcoming to all, please review and abide by the <a href="https://laravel.com/docs/contributions#code-of-conduct">Code of Conduct</a>.</p>
+
+<h2 id="security-vulnerabilities">Security Vulnerabilities</h2>
+
+<p>Please review <a href="https://github.com/laravel/go/security/policy">our security policy</a> on how to report security vulnerabilities.</p>
+
+<h2 id="license">License</h2>
+
+<p>Laravel for Go is open-sourced software licensed under the <a href="https://opensource.org/licenses/MIT">MIT license</a>.</p>
+
+
+      
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/kymoura09/SchoolManagement/edit/main/README.md">Improve this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+Server running at `http://127.0.0.1:8000`. Press Ctrl+C to stop.
+time=2026-12-28T11:28:20.307+07:00 level=ERROR msg="auth: enable personal access tokens by setting m.Tokens = true in bootstrap/app.go" method=POST path=/api/auth/token location="C:/Users/Dicky Prasetyo/Projects/SchoolManagement/handlers/api/api.go:85" type=*errors.errorString request_id=95208f6b2dfc894ab11b126f6ac7e102
+POST    500  /api/auth/token  564.0ms

@@ -17,6 +17,22 @@ import (
 	"app/tenancy"
 )
 
+// Me returns the signed-in user for the SPA.
+func Me(r *web.Request) *web.Response {
+	return web.JSON(userPayload(models.CurrentUser(r)))
+}
+
+func userPayload(user *models.User) map[string]any {
+	return map[string]any{
+		"id":        user.ID,
+		"unit_id":   user.UnitID,
+		"name":      user.Name,
+		"email":     user.Email,
+		"role":      user.Role,
+		"roleLabel": models.RoleLabels[user.Role],
+	}
+}
+
 type OnboardSchoolForm struct {
 	Name    string `json:"name"`
 	Jenjang string `json:"jenjang"`

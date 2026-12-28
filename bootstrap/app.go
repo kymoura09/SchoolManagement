@@ -43,6 +43,15 @@ func Options() laravel.Options {
 					Hosts: []string{"localhost", "127.0.0.1", "*.trycloudflare.com", "*.loca.lt", "*.onrender.com", "*.fly.dev", "*.railway.app"},
 				})
 			}
+
+			// Cross-origin SPA support for the GitHub Pages portal.
+			m.Tokens = true
+			m.TokenPrefix = "sims-"
+			m.Replace(middleware.HandleCORS{
+				Paths:            []string{"api/*", "csrf-cookie", "login", "logout"},
+				AllowedOrigins:   []string{"https://kymoura09.github.io"},
+				AllowCredentials: true,
+			})
 		},
 		Views: resources.Views,
 

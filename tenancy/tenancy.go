@@ -51,7 +51,9 @@ func ActiveUnit(ctx context.Context) *models.SchoolUnit {
 
 // SetActiveUnit stores the unit in the session and binds it to the context.
 func SetActiveUnit(r *web.Request, unit *models.SchoolUnit) {
-	r.Session().Put(SessionKey, unit.ID)
+	if r.HasSession() {
+		r.Session().Put(SessionKey, unit.ID)
+	}
 }
 
 // RequireUnit sends signed-in users who have not completed onboarding to the
@@ -82,6 +84,12 @@ func activeUnitIDFor(r *web.Request, user *models.User) int64 {
 		if id, ok := sessionInt64(r); ok {
 			return id
 		}
+		if id, ok := queryUnitID(r); ok {
+			return id
+		}
+		if units, err := model.Query[models.SchoolUnit]().Oldest().Limit(1).Get(r); err == nil && len(units) > 0 {
+			return units[0].ID
+		}
 	}
 
 	if user.UnitID != nil && *user.UnitID > 0 {
@@ -95,8 +103,24 @@ func activeUnitIDFor(r *web.Request, user *models.User) int64 {
 	return 0
 }
 
+func queryUnitID(r *web.Request) (int64, bool) {
+	raw := r.Header.Get("X-Unit-Id")
+	if raw == "" {
+		return 0, false
+	}
+	id, err := strconv.ParseInt(raw, 10, 64)
+	return id, err == nil && id > 0
+}
+
 func sessionInt64(r *web.Request) (int64, bool) {
-	raw := r.Session().Get(SessionKey)
+	if !r.HasSession() {
+		return 0, false
+	}
+	s := r.Session()
+	if s == nil {
+		return 0, false
+	}
+	raw := s.Get(SessionKey)
 	switch v := raw.(type) {
 	case int64:
 		return v, v > 0

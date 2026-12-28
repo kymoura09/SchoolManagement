@@ -15,4 +15,5 @@ var All = []db.Migration{
 	{Name: "0001_01_01_000015_create_kesiswaan_tables", Run: createKesiswaanTables},
 	{Name: "0001_01_01_000016_create_erapor_tables", Run: createEraporTables},
 	{Name: "0001_01_01_000017_create_finance_wa_tables", Run: createFinanceWaTables},
+	{Name: "0001_01_01_000018_create_personal_access_tokens_table", Run: createPersonalAccessTokensTable},
 }
