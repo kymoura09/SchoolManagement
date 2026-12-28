@@ -35,6 +35,8 @@ interface Props {
     scores: AssessmentScore[];
     reports: ReportCard[];
 }
+const num = (v: unknown): number => (typeof v === 'number' ? v : Number(v ?? 0)) || 0;
+
 const statusTone: Record<string, string> = {
     draft: 'slate',
     submitted: 'gold',
@@ -92,13 +94,13 @@ export default function EraporIndex(props: Props) {
         if (rows.length === 0) {
             return 'Peserta didik menunjukkan capaian yang baik dalam seluruh tujuan pembelajaran.';
         }
-        const sorted = [...rows].sort((a, b) => a.score!.final_score - b.score!.final_score);
+        const sorted = [...rows].sort((a, b) => num(a.score!.final_score) - num(b.score!.final_score));
         const low = sorted[0];
         const high = sorted[sorted.length - 1];
         if (low.obj.id === high.obj.id) {
             return `Peserta didik sangat baik dalam ${high.obj.description}.`;
         }
-        return `Peserta didik sangat baik dalam ${high.obj.description} (${Math.round(high.score!.final_score)}). Perlu penguatan pada ${low.obj.description} (${Math.round(low.score!.final_score)}).`;
+        return `Peserta didik sangat baik dalam ${high.obj.description} (${Math.round(num(high.score!.final_score))}). Perlu penguatan pada ${low.obj.description} (${Math.round(num(low.score!.final_score))}).`;
     };
 
     const openDraft = (studentId: number) => {
@@ -224,7 +226,7 @@ export default function EraporIndex(props: Props) {
                                         {students.map((student) => {
                                             const studentScores = subjectObjectives.map((o) => scoreIndex.get(`${student.id}:${o.id}`));
                                             const scored = studentScores.filter(Boolean) as AssessmentScore[];
-                                            const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.final_score, 0) / scored.length) : null;
+                                            const avg = scored.length ? Math.round(scored.reduce((a, b) => a + num(b.final_score), 0) / scored.length) : null;
                                             return (
                                                 <tr key={student.id} className="border-b border-subtle last:border-0">
                                                     <td className="sticky left-0 z-10 bg-[var(--surface-card)] px-3 py-2 font-medium text-strong">
@@ -453,11 +455,11 @@ function ScoreCell({
     busy: boolean;
     onChange: (formative: number, summative: number) => void;
 }) {
-    const [f, setF] = useState(formative);
-    const [s, setS] = useState(summative);
+    const [f, setF] = useState(() => num(formative));
+    const [s, setS] = useState(() => num(summative));
 
-    useEffect(() => setF(formative), [formative]);
-    useEffect(() => setS(summative), [summative]);
+    useEffect(() => setF(num(formative)), [formative]);
+    useEffect(() => setS(num(summative)), [summative]);
 
     return (
         <div className={`inline-flex items-center gap-0.5 rounded-lg border ${busy ? 'border-[var(--accent)]' : 'border-subtle'} bg-[var(--surface-subtle)] p-0.5`}>

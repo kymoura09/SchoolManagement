@@ -664,11 +664,12 @@
                 const rows = students.map(st => {
                     const cells = subjObjs.map(o => {
                         const sc = scoreIdx.get(`${st.id}:${o.id}`);
-                        const val = sc ? `${Math.round(sc.formative)}/${Math.round(sc.summative)}` : '—';
+                        const val = sc ? `${Math.round(Number(sc.formative))}/${Math.round(Number(sc.summative))}` : '—';
                         return `<td class="tabular" style="text-align:center">${val}</td>`;
                     }).join('');
                     const vals = subjObjs.map(o => scoreIdx.get(`${st.id}:${o.id}`)).filter(Boolean);
-                    const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b.final_score, 0) / vals.length) : '—';
+                    const avgRaw = vals.length ? vals.reduce((a, b) => a + Number(b.final_score), 0) / vals.length : null;
+                    const avg = avgRaw === null ? '—' : Math.round(avgRaw);
                     return `<tr><td style="font-weight:600;color:var(--text-strong)">${esc(st.name)}<br><span style="font-size:10px;color:var(--text-faint)">${esc(st.nisn || '-')}</span></td>${cells}<td class="tabular" style="text-align:center;font-weight:700">${avg}</td></tr>`;
                 }).join('');
                 return `
@@ -727,7 +728,7 @@
                 return `
                     <h1>Keuangan / E-Billing</h1><p class="muted" style="margin-bottom:16px">Rekonsiliasi pembayaran, tagihan SPP massal, kwitansi digital, dan tunggakan.</p>
                     <div class="grid cols-3" style="margin-bottom:16px">
-                        <div class="stat good"><div class="label">Kolektibilitas</div><div class="value tabular">${collPct}%</div><div class="delta">${paidCount} dari ${invoices.length} tagihan lunas</div></div>
+                        <div class="stat ${collPct >= 80 ? 'good' : 'warn'}"><div class="label">Kolektibilitas</div><div class="value tabular">${collPct}%</div><div class="delta">${paidCount} dari ${invoices.length} tagihan lunas</div></div>
                         <div class="stat warn"><div class="label">Menunggu Verifikasi</div><div class="value tabular">${pending.length}</div><div class="delta">Bukti transfer di antrean</div></div>
                         <div class="stat warn"><div class="label">Tagihan Belum Lunas</div><div class="value tabular">${invoices.filter(i => i.status !== 'paid').length}</div><div class="delta">Dari ${invoices.length} tagihan</div></div>
                     </div>
