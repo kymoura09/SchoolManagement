@@ -20,3 +20,8 @@
 /storage/framework/air-queue
 /storage/framework/app.exe
 Thumbs.db
+
+/dbg-*.txt
+/srv-*.txt
+/qa-pages*
+
