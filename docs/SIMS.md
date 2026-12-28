@@ -112,6 +112,26 @@ docs/SIMS.md               dokumentasi ini
 | GET | `/api/whatsapp/logs?unit_id=` | `api.WhatsAppLogs` | nomor ter-masking |
 | POST | `/api/webhooks/whatsapp/{unit}` | `api.WhatsAppWebhook` | verifikasi HMAC `X-Hub-Signature-256` / `X-Signature`, status `queued\|sent\|delivered\|read\|failed` |
 | GET | `/api/version` | `routes.version` | versi framework |
+| GET | `/api/me` | `api.Me` | user aktif (Bearer token) |
+| GET | `/api/units` | `api.Units` | daftar unit untuk switcher |
+| POST | `/api/units/{unit}/switch` | `api.SwitchUnit` | set unit aktif |
+| GET | `/api/dashboard`, `/api/master-data`, `/api/spmb`, `/api/kesiswaan`, `/api/erapor`, `/api/finance`, `/api/whatsapp`, `/api/smk` | handler `handlers/api` | data JSON untuk SPA GitHub Pages |
+| POST | `/api/master-data/{years,majors,classrooms,subjects,teachers,students}` | `handlers/api` | mutasi master data |
+| POST | `/api/spmb/{quotas,registrations}`, `/api/spmb/registrations/{id}/{verify,promote}` | `handlers/api` | kuota, pendaftaran, verifikasi, promote |
+| POST | `/api/kesiswaan/{attendances,journals}` | `handlers/api` | presensi & jurnal KBM |
+| POST | `/api/erapor/{objectives,scores}`, `/api/erapor/reports/{id}/transition` | `handlers/api` | nilai & state machine rapor |
+| POST | `/api/finance/{invoices/generate,payments}`, `/api/finance/payments/{id}/verify` | `handlers/api` | tagihan massal, pembayaran, verifikasi |
+| POST | `/api/whatsapp/{config,logs/resend}` | `handlers/api` | gateway & resend log |
+| POST | `/api/smk/placements` | `handlers/api` | penempatan PKL (hanya SMK) |
+
+Autentikasi API memakai **Bearer token** (`Authorization: Bearer sims-...`) yang dibuat lewat halaman web `/connect` (alur GitHub Pages). Token memakai personal access tokens (`m.Tokens = true`). Header opsional `X-Unit-Id` menentukan unit aktif; super admin otomatis memakai unit pertama. CORS dikonfigurasi untuk origin `https://kymoura09.github.io` dengan kredensial.
+
+### GitHub Pages (SPA statis)
+
+- `index.html` di root repo = portal SPA statis yang menyajikan seluruh modul (Dashboard, Master Data, SPMB, Kesiswaan, E-Rapor, Keuangan, WhatsApp, SMK) dengan styling Dark Slate / Emerald / Gold.
+- Login: tombol **Masuk & Dapatkan Token** → `/connect` di backend → redirect kembali ke Pages dengan `#token=...` (disimpan di `localStorage`, tidak pernah dikirim ke server).
+- Backend API (tunnel publik) dikonfigurasi lewat `window.SIMS_API_BASE` di `index.html`.
+- Hasil verifikasi: Pages memuat SPA, alur `/connect` → token → Dashboard menampilkan data unit `SMK Negeri 1 Nusantara` tanpa console error.
 
 ### Web (Inertia + form)
 
