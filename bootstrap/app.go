@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
+	"go.laravel.com/middleware"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -36,6 +37,12 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "Error",
 			})
+
+			if cfg.App.Env != config.Local && cfg.App.Env != config.Testing {
+				m.Replace(middleware.TrustHosts{
+					Hosts: []string{"localhost", "127.0.0.1", "*.trycloudflare.com", "*.loca.lt", "*.onrender.com", "*.fly.dev", "*.railway.app"},
+				})
+			}
 		},
 		Views: resources.Views,
 
