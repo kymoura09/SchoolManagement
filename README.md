@@ -1,4 +1,20 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center">
+  <img src="assets/logo-sims.png" width="180" alt="Logo SIMS">
+</p>
+
+<h1 align="center">SIMS — Sistem Informasi Manajemen Sekolah</h1>
+<p align="center">
+  Multi-unit / multi-tenant untuk jenjang <strong>SD, SMP, SMA &amp; SMK</strong><br>
+  <em>Onboarding berbasis NPSN · SPMB · E-Rapor · Keuangan/SPP · WhatsApp Gateway</em>
+</p>
+
+<p align="center">
+  <a href="https://kymoura09.github.io/SchoolManagement/"><img src="https://img.shields.io/badge/Demo-GitHub%20Pages-2e7d32?style=for-the-badge" alt="Demo Pages"></a>
+  <img src="https://img.shields.io/badge/Backend-Laravel%20for%20Go%20v0.7.0-0f2744?style=for-the-badge" alt="Go">
+  <img src="https://img.shields.io/badge/Database-PostgreSQL-1e293b?style=for-the-badge" alt="PostgreSQL">
+</p>
+
+---
 
 # EduCore Multi-Unit (SIMS SD, SMP, SMA & SMK)
 
@@ -32,6 +48,23 @@ Aplikasi web **Sistem Informasi Manajemen Sekolah (SIMS)** terpadu dan *multi-te
 ## Status Pengembangan
 
 Tahap perancangan arsitektur, kontrak API, dan modul inti. Kontribusi, *issue*, dan *pull request* terbuka untuk penyempurnaan skema maupun integrasi *gateway*.
+
+## Demo & Deploy
+
+- **Portal (GitHub Pages)**: <https://kymoura09.github.io/SchoolManagement/>
+- **Backend API**: Laravel for Go (server produksi + queue worker) — alamat publik diatur lewat `window.SIMS_API_BASE` di `index.html`.
+- **Masuk dari GitHub Pages**: klik *Masuk & Dapatkan Token* → halaman `/connect` → token Bearer disimpan di browser (`localStorage`).
+- **Akun demo**: `admin@sims.sch.id` / `password`.
+- **Menjalankan lokal**:
+
+  ```powershell
+  npm install && npm run build
+  go run . migrate --seed
+  go run . serve              # http://127.0.0.1:8000
+  go run . queue:work         # worker WhatsApp
+  ```
+
+Detail arsitektur, ERD, dan daftar endpoint: [`docs/SIMS.md`](docs/SIMS.md).
 
 
 ## About Laravel

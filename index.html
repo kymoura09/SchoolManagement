@@ -5,6 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>SIMS — Sistem Informasi Manajemen Sekolah</title>
         <link rel="icon" href="https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/graduation-cap.svg" type="image/svg+xml" />
+        <link rel="icon" type="image/png" href="assets/logo-sims-64.png" />
+        <link rel="apple-touch-icon" href="assets/logo-sims-192.png" />
+        <meta property="og:image" content="assets/logo-sims-512.png" />
         <style>
             :root {
                 --slate: #1e293b;
@@ -22,6 +25,7 @@
             .layout { display: flex; min-height: 100vh; }
             aside { width: 256px; background: var(--slate); color: #e2e8f0; display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40; }
             aside .brand { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 18px; font-weight: 700; border-bottom: 1px solid #334155; }
+            aside .brand img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; flex-shrink: 0; }
             aside .brand span.badge { margin-left: auto; font-size: 10px; background: var(--emerald); color: #fff; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
             aside nav { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
             aside nav button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: transparent; color: #cbd5e1; border: 0; cursor: pointer; text-align: left; font-weight: 500; font-size: 14px; }
@@ -92,7 +96,8 @@
             .auth .box { width: 100%; max-width: 420px; background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(15, 23, 42, .25); }
             .auth .box.wide { max-width: 900px; }
             .auth h1 { font-size: 20px; }
-            .auth .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--slate); color: var(--gold); display: grid; place-items: center; font-size: 24px; }
+            .auth .logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e2e8f0; display: grid; place-items: center; padding: 4px; flex-shrink: 0; }
+            .auth .logo img { width: 100%; height: 100%; object-fit: contain; }
             .hero { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
             .checklist li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 14px; margin-bottom: 8px; }
             .checklist .done { color: #64748b; text-decoration: line-through; }
@@ -219,7 +224,7 @@
                     <div id="toast" class="toast ok hidden"></div>
                     <div class="layout">
                         <aside id="sidebar">
-                            <div class="brand">🎓 SIMS <span class="badge">GitHub Pages</span></div>
+                            <div class="brand"><img src="assets/logo-sims-64.png" alt="Logo SIMS" /> SIMS <span class="badge">GitHub Pages</span></div>
                             <nav>
                                 ${navItems.map(([key, label]) => `<button data-page="${key}" class="${state.page === key ? 'active' : ''}">${label}</button>`).join('')}
                             </nav>
@@ -246,7 +251,7 @@
                 return `
                     <div class="auth">
                         <div class="box">
-                            <div class="hero"><div class="logo">🎓</div><div><h1>SIMS</h1><p class="muted">Sistem Informasi Manajemen Sekolah</p></div></div>
+                            <div class="hero"><div class="logo"><img src="assets/logo-sims-192.png" alt="Logo SIMS" /></div><div><h1>SIMS</h1><p class="muted">Sistem Informasi Manajemen Sekolah</p></div></div>
                             <div class="card" style="box-shadow:none;border-color:#e2e8f0">
                                 <h2>Hubungkan ke Backend SIMS</h2>
                                 <p class="hint">Portal ini berjalan statis di GitHub Pages. Masuk melalui halaman aman backend untuk mendapatkan token akses (disimpan sebagai Bearer token di browser ini).</p>

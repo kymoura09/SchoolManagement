@@ -5,7 +5,6 @@ import {
     Briefcase,
     ClipboardCheck,
     CreditCard,
-    GraduationCap,
     LayoutDashboard,
     LogOut,
     MessageCircle,
@@ -57,7 +56,9 @@ export default function AppLayout({
                     }`}
             >
                 <div className="flex h-16 items-center gap-2 border-b border-slate-700 px-5">
-                    <GraduationCap className="size-6 text-[#f2b705]" />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+                        <img src="/logo-sims-64.png" alt="Logo SIMS" className="size-full object-contain" />
+                    </span>
                     <span className="text-lg font-semibold tracking-tight">SIMS</span>
                     <span className="ml-auto rounded bg-[#2e7d32] px-2 py-0.5 text-[10px] font-semibold uppercase">
                         Multi-Unit

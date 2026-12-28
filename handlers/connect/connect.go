@@ -36,6 +36,7 @@ var connectTemplate = template.Must(template.New("connect").Parse(`<!doctype htm
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{if .Token}}Token API Anda — SIMS{{else}}Hubungkan Portal — SIMS{{end}}</title>
+<link rel="icon" type="image/png" href="/logo-sims-64.png">
 <style>
 body{margin:0;font-family:ui-sans-serif,system-ui,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0f2744,#1e293b 45%,#2e7d32);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
 .box{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:32px;box-shadow:0 25px 50px rgba(15,23,42,.25)}
@@ -49,10 +50,15 @@ button:hover{background:#256628}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:12px}
 code{display:block;word-break:break-all;background:#f1f5f9;border-radius:12px;padding:14px;font-size:13px;color:#1e293b;user-select:all}
 a{display:block;text-align:center;margin-top:14px;color:#2e7d32;font-weight:700;font-size:13px;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e2e8f0;padding:3px}
+.brand strong{display:block;font-size:16px;color:#1e293b}
+.brand small{font-size:11px;color:#64748b}
 </style>
 </head>
 <body>
 <div class="box">
+<div class="brand"><img src="/logo-sims-192.png" alt="Logo SIMS" /><div><strong>SIMS</strong><small>Sistem Informasi Manajemen Sekolah</small></div></div>
 {{if .Token}}
   <h1>Token API Anda</h1>
   <p>Halo {{.Name}}, salin token ini lalu kembali ke portal SIMS di GitHub Pages.</p>

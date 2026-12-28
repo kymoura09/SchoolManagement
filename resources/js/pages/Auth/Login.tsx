@@ -1,5 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import { GraduationCap, Lock, Mail } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 import { Flash } from '../../components/ui';
 
 export default function Login() {
@@ -20,8 +20,8 @@ export default function Login() {
             <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#0f2744] via-[#1e293b] to-[#2e7d32] p-4">
                 <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
                     <div className="mb-6 flex items-center gap-3">
-                        <div className="flex size-12 items-center justify-center rounded-2xl bg-[#1e293b]">
-                            <GraduationCap className="size-6 text-[#f2b705]" />
+                        <div className="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+                            <img src="/logo-sims-192.png" alt="Logo SIMS" className="size-full object-contain" />
                         </div>
                         <div>
                             <h1 className="text-xl font-bold text-slate-800">SIMS</h1>

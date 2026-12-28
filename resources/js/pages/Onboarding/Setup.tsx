@@ -1,5 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import { Check, ChevronRight, GraduationCap, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, ChevronRight, ShieldCheck, Sparkles } from 'lucide-react';
 import { Badge, Field, Flash, Input, Select } from '../../components/ui';
 import type { ConfigFlags } from '../../types/sims';
 
@@ -37,8 +37,8 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
             <div className="min-h-screen bg-gradient-to-br from-[#0f2744] via-[#1e293b] to-[#2e7d32] px-4 py-10">
                 <div className="mx-auto max-w-5xl">
                     <div className="mb-6 flex items-center gap-3 text-white">
-                        <div className="flex size-12 items-center justify-center rounded-2xl bg-white/10">
-                            <GraduationCap className="size-6 text-[#f2b705]" />
+                        <div className="flex size-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-sm">
+                            <img src="/logo-sims-192.png" alt="Logo SIMS" className="size-full object-contain" />
                         </div>
                         <div>
                             <h1 className="text-2xl font-bold">Setup Awal Unit Sekolah</h1>
