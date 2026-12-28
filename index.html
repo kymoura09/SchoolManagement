@@ -423,6 +423,9 @@
                     state.unit = state.units.find(u => u.id === id) || state.unit;
                     await loadPage(state.page);
                 };
+                const erSubject = document.getElementById('er-subject');
+                if (erSubject) erSubject.onchange = () => { state.simsErSubject = Number(erSubject.value); render(); };
+                document.querySelectorAll('[data-fin-select]').forEach(li => { li.onclick = () => { state.simsFinSelected = Number(li.dataset.finSelect); render(); }; });
             }
 
             document.addEventListener('keydown', (e) => {
@@ -651,24 +654,49 @@
             function renderErapor() {
                 const d = state.data;
                 const tone = { draft: 'slate', submitted: 'gold', verified: 'navy', locked: 'emerald', published: 'emerald' };
+                const subjects = d.subjects || [];
+                const objectives = d.objectives || [];
+                const students = d.students || [];
+                const scores = d.scores || [];
+                const subjectId = state.simsErSubject || (subjects.find(s => objectives.some(o => o.subject_id === s.id)) || subjects[0] || {}).id;
+                const subjObjs = objectives.filter(o => o.subject_id === subjectId);
+                const scoreIdx = new Map(scores.map(s => [`${s.student_id}:${s.learning_objective_id}`, s]));
+                const rows = students.map(st => {
+                    const cells = subjObjs.map(o => {
+                        const sc = scoreIdx.get(`${st.id}:${o.id}`);
+                        const val = sc ? `${Math.round(sc.formative)}/${Math.round(sc.summative)}` : '—';
+                        return `<td class="tabular" style="text-align:center">${val}</td>`;
+                    }).join('');
+                    const vals = subjObjs.map(o => scoreIdx.get(`${st.id}:${o.id}`)).filter(Boolean);
+                    const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b.final_score, 0) / vals.length) : '—';
+                    return `<tr><td style="font-weight:600;color:var(--text-strong)">${esc(st.name)}<br><span style="font-size:10px;color:var(--text-faint)">${esc(st.nisn || '-')}</span></td>${cells}<td class="tabular" style="text-align:center;font-weight:700">${avg}</td></tr>`;
+                }).join('');
                 return `
                     <h1>E-Rapor</h1><p class="muted" style="margin-bottom:16px">Intrakurikuler per Tujuan Pembelajaran, kokurikuler naratif, dan state machine rapor.</p>
+                    <div class="card" style="margin-bottom:16px">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+                            <div><h2>Workspace Input Nilai Intrakurikuler</h2><p class="hint" style="margin:0">Formatif / Sumatif per TP — nilai akhir otomatis</p></div>
+                            <select id="er-subject" style="max-width:200px">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+                        </div>
+                        ${subjObjs.length === 0 || students.length === 0 ? '<p class="muted">Tambahkan murid dan Tujuan Pembelajaran untuk mulai menilai.</p>' : `
+                        <div style="overflow-x:auto"><table><thead><tr><th>Murid</th>${subjObjs.map(o => `<th style="text-align:center">${esc(o.code)}</th>`).join('')}<th style="text-align:center">Akhir</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+                    </div>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Tujuan Pembelajaran</h2>
                             <form id="er-objective" class="row">
-                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Fase</span><input name="phase" placeholder="E" /></label>
-                                <label class="field"><span>Kode TP</span><input name="code" required placeholder="TP-01" /></label>
+                                <label class="field"><span>Kode TP</span><input name="code" required placeholder="TP-03" /></label>
                                 <label class="field"><span>Deskripsi</span><input name="description" required /></label>
                                 <button class="btn primary span-2" type="submit">Tambah TP</button>
                             </form>
-                            <ul class="list">${(d.objectives || []).map(o => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
+                            <ul class="list">${objectives.map(o => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
                         </div>
                         <div class="card"><h2>Input Nilai Intrakurikuler</h2>
                             <form id="er-score" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${(d.objectives || []).map(o => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${objectives.map(o => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
                                 <label class="field"><span>Formatif</span><input type="number" name="formative" value="80" min="0" max="100" /></label>
                                 <label class="field"><span>Sumatif</span><input type="number" name="summative" value="85" min="0" max="100" /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Nilai</button>
@@ -688,8 +716,40 @@
 
             function renderFinance() {
                 const d = state.data;
+                const payments = d.payments || [];
+                const invoices = d.invoices || [];
+                const selId = state.simsFinSelected || (payments.find(p => p.status === 'pending') || payments[0] || {}).id;
+                const sel = payments.find(p => p.id === selId);
+                const selInv = sel ? (invoices.find(i => i.id === sel.invoice_id) || sel.invoice) : null;
+                const pending = payments.filter(p => p.status === 'pending');
+                const paidCount = invoices.filter(i => i.status === 'paid').length;
+                const collPct = invoices.length ? Math.round((paidCount / invoices.length) * 100) : 0;
                 return `
-                    <h1>Keuangan / E-Billing</h1><p class="muted" style="margin-bottom:16px">Tagihan SPP massal, verifikasi bukti pembayaran, kwitansi digital, dan tunggakan.</p>
+                    <h1>Keuangan / E-Billing</h1><p class="muted" style="margin-bottom:16px">Rekonsiliasi pembayaran, tagihan SPP massal, kwitansi digital, dan tunggakan.</p>
+                    <div class="grid cols-3" style="margin-bottom:16px">
+                        <div class="stat good"><div class="label">Kolektibilitas</div><div class="value tabular">${collPct}%</div><div class="delta">${paidCount} dari ${invoices.length} tagihan lunas</div></div>
+                        <div class="stat warn"><div class="label">Menunggu Verifikasi</div><div class="value tabular">${pending.length}</div><div class="delta">Bukti transfer di antrean</div></div>
+                        <div class="stat warn"><div class="label">Tagihan Belum Lunas</div><div class="value tabular">${invoices.filter(i => i.status !== 'paid').length}</div><div class="delta">Dari ${invoices.length} tagihan</div></div>
+                    </div>
+                    <div class="grid" style="grid-template-columns:2fr 3fr;margin-bottom:16px" id="fin-split">
+                        <div class="card" style="padding:16px"><h2>Antrean Rekonsiliasi</h2><p class="hint">Pilih bukti untuk ditinjau</p>
+                            ${payments.length === 0 ? '<p class="muted">Belum ada pembayaran.</p>' : `<ul class="list" style="margin-top:0">${payments.map(p => `<li style="cursor:pointer;${p.id === selId ? 'border-color:var(--emerald);background:var(--success-soft)' : ''}" data-fin-select="${p.id}"><span style="min-width:0"><strong>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</strong><br><span class="muted">${rupiah(p.amount)} · ${esc(p.method)}</span></span>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</li>`).join('')}</ul>`}
+                        </div>
+                        <div class="card" style="padding:16px"><h2>Pratinjau Bukti &amp; Verifikasi</h2><p class="hint">Tinjau lalu verifikasi atau tolak</p>
+                            ${!sel ? '<p class="muted">Pilih pembayaran di sebelah kiri.</p>' : `
+                            <div class="grid cols-2" style="margin-bottom:12px">
+                                <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div class="label" style="font-size:10px;color:var(--text-muted);font-weight:700">TAGIHAN</div><strong style="color:var(--text-strong)">${esc(selInv?.invoice_number || '#' + sel.invoice_id)}</strong><br><span class="muted">${esc(selInv?.title || '-')}</span></div>
+                                <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div class="label" style="font-size:10px;color:var(--text-muted);font-weight:700">NOMINAL DIBAYAR</div><strong class="tabular" style="color:var(--text-strong)">${rupiah(sel.amount)}</strong><br><span class="muted" style="text-transform:capitalize">${esc(sel.method)}</span></div>
+                            </div>
+                            <div style="border:1px dashed var(--border-strong);border-radius:16px;padding:24px;text-align:center;background:var(--subtle);margin-bottom:12px">
+                                <div style="font-size:28px">🧾</div>
+                                <strong style="display:block;color:var(--text-strong);font-size:13px">${sel.proof_url ? 'Bukti transfer terlampir' : 'Bukti transfer belum diunggah'}</strong>
+                                <span class="muted">Referensi: ${esc(sel.reference || '—')}</span>
+                            </div>
+                            ${sel.status === 'pending' ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-pay="${sel.id}" data-action="verify">✓ Verifikasi &amp; Kirim Kwitansi</button><button class="btn danger" data-pay="${sel.id}" data-action="reject">✗ Tolak</button></div>` : `<p class="muted">${sel.status === 'verified' ? '✓ Pembayaran sudah diverifikasi.' : '✗ Pembayaran ditolak.'}</p>`}
+                            `}
+                        </div>
+                    </div>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Generate Tagihan Massal</h2>
                             <form id="fn-generate" class="row">
@@ -702,7 +762,7 @@
                         </div>
                         <div class="card"><h2>Catat Pembayaran Manual</h2>
                             <form id="fn-payment" class="row">
-                                <label class="field"><span>Tagihan</span><select name="invoice_id">${(d.invoices || []).map(i => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tagihan</span><select name="invoice_id">${invoices.map(i => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nominal</span><input type="number" name="amount" value="350000" /></label>
                                 <label class="field"><span>Metode</span><select name="method"><option value="transfer">Transfer Manual</option><option value="qris">QRIS</option><option value="va">Virtual Account</option><option value="cash">Tunai</option></select></label>
                                 <label class="field"><span>Referensi</span><input name="reference" /></label>
@@ -710,16 +770,9 @@
                             </form>
                         </div>
                     </div>
-                    <div class="card" style="margin-bottom:16px"><h2>Tagihan &amp; Tunggakan</h2>
+                    <div class="card"><h2>Tagihan &amp; Tunggakan</h2>
                         <div style="overflow-x:auto"><table><thead><tr><th>Nomor</th><th>Judul</th><th>Nominal</th><th>Dibayar</th><th>Jatuh Tempo</th><th>Status</th></tr></thead><tbody>
-                        ${(d.invoices || []).map(i => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td>${rupiah(i.amount)}</td><td>${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
-                        </tbody></table></div>
-                    </div>
-                    <div class="card"><h2>Antrean Verifikasi Bukti</h2>
-                        <div style="overflow-x:auto"><table><thead><tr><th>Tagihan</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.payments || []).map(p => `<tr><td><code>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</code></td><td>${rupiah(p.amount)}</td><td>${esc(p.method)}</td><td>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</td><td>
-                            ${p.status === 'pending' ? `<button class="btn primary" data-pay="${p.id}" data-action="verify" style="padding:4px 10px;font-size:12px">Verifikasi</button> <button class="btn danger" data-pay="${p.id}" data-action="reject" style="padding:4px 10px;font-size:12px">Tolak</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="5" class="muted">Belum ada pembayaran.</td></tr>'}
+                        ${invoices.map(i => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td class="tabular">${rupiah(i.amount)}</td><td class="tabular">${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
                         </tbody></table></div>
                     </div>`;
             }

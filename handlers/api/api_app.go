@@ -5,6 +5,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/support/dashsummary"
 	"app/tenancy"
 )
 
@@ -50,34 +51,31 @@ func SwitchUnit(r *web.Request) *web.Response {
 	return web.JSON(unit)
 }
 
-// Dashboard returns the summary for the active unit.
+// Dashboard returns the summary, action queue, and AI executive lines for the
+// active unit. Uses the same payload as the Inertia dashboard so the GitHub
+// Pages portal and the web dashboard stay identical.
 func Dashboard(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.JSON(map[string]any{"unit": nil, "needs_onboarding": true})
 	}
 
-	classrooms, _ := model.Query[models.Classroom]().WhereEq("unit_id", unit.ID).Count(r)
-	students, _ := model.Query[models.Student]().WhereEq("unit_id", unit.ID).Count(r)
-	teachers, _ := model.Query[models.Teacher]().WhereEq("unit_id", unit.ID).Count(r)
-	registrations, _ := model.Query[models.SPMBRegistration]().WhereEq("unit_id", unit.ID).Count(r)
-	invoices, _ := model.Query[models.Invoice]().WhereEq("unit_id", unit.ID).Count(r)
-	unpaid, _ := model.Query[models.Invoice]().WhereEq("unit_id", unit.ID).WhereEq("status", models.InvoiceUnpaid).Count(r)
-	reportCards, _ := model.Query[models.ReportCard]().WhereEq("unit_id", unit.ID).Count(r)
+	data := dashsummary.Build(r, unit)
 	years, _ := model.Query[models.AcademicYear]().WhereEq("unit_id", unit.ID).Get(r)
 
+	role := models.RoleAdminUnit
+	if user := models.CurrentUser(r); user != nil {
+		role = user.Role
+	}
+
 	return web.JSON(map[string]any{
-		"unit": unit,
-		"summary": map[string]any{
-			"classrooms":      classrooms,
-			"students":        students,
-			"teachers":        teachers,
-			"registrations":   registrations,
-			"invoices":        invoices,
-			"unpaid_invoices": unpaid,
-			"report_cards":    reportCards,
-		},
-		"years": years,
+		"unit":    unit,
+		"summary": data.Summary,
+		"queue":   data.Queue,
+		"aiLines": data.AiLines,
+		"widgets": dashsummary.WidgetsFor(role),
+		"role":    role,
+		"years":   years,
 	})
 }
 
