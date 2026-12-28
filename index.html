@@ -487,7 +487,7 @@
                 ];
                 const queue = d.queue || [];
                 const ai = d.aiLines || [];
-                const greeting = `Selamat ${new Date().getHours() < 11 ? 'pagi' : new Date().getHours() < 15 ? 'siang' : new Date().getHours() < 18 ? 'sore' : 'malam'}, ${(state.user?.name || '').split(' ')[0]} 👋`;
+                const greeting = `Selamat ${new Date().getHours() < 11 ? 'pagi' : new Date().getHours() < 15 ? 'siang' : new Date().getHours() < 18 ? 'sore' : 'malam'}, ${state.user?.name || ''} 👋`;
                 const setup = [
                     ['Tahun Ajaran & Semester', (d.years || []).length > 0],
                     ['Rombel & Jurusan', (s.classrooms || 0) > 0],

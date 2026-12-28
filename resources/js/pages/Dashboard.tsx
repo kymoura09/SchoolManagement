@@ -66,7 +66,7 @@ const queueIcons: Record<string, typeof ListChecks> = {
 function greetingFor(name?: string) {
     const hour = new Date().getHours();
     const part = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
-    return name ? `${part}, ${name.split(' ')[0]} 👋` : `${part} 👋`;
+    return name ? `${part}, ${name} 👋` : `${part} 👋`;
 }
 
 export default function Dashboard({ unit, units, students, auth, summary, queue, aiLines, role: _role, roleLabel, widgets, setup, setupDone }: Props) {
