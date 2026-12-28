@@ -35,7 +35,7 @@ func OnboardSchool(ctx context.Context, user *models.User, name string, jenjang 
 
 	if _, err := db.Table("users").WhereEq("id", user.ID).Update(ctx, db.Values{
 		"unit_id": unit.ID,
-		"role":    models.RoleAdminUnit,
+		"role":    founderRole(user.Role),
 	}); err != nil {
 		return nil, fmt.Errorf("bind founder to unit: %w", err)
 	}
@@ -57,6 +57,13 @@ func OnboardSchool(ctx context.Context, user *models.User, name string, jenjang 
 	}
 
 	return &unit, nil
+}
+
+func founderRole(current models.Role) models.Role {
+	if current == models.RoleSuperAdmin {
+		return models.RoleSuperAdmin
+	}
+	return models.RoleAdminUnit
 }
 
 func seedWhatsAppTemplates(ctx context.Context, unitID int64) error {
