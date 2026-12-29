@@ -28,7 +28,19 @@ Pengganti:
 - **Cookie/sesi**: `tenancy.CheckTokenVersion` middleware memverifikasi
   `users.token_version` sesi terhadap DB; bila beda (reset password/rotasi),
   sesi diarahkan ke `/login`. `tenancy.StampTokenVersion` menyimpan versi saat
-  login.
+  login. Cookie sesi bernama `sims_session` (`SESSION_COOKIE=sims_session`,
+  `SESSION_HTTP_ONLY=true`); sesi tidak valid (tokenVersion mismatch / nonaktif)
+  diblokir di `/dashboard` dan `/pengaturan`.
+
+### 1.1 Paksa Ganti Password (`mustChangePass`)
+
+- `tenancy.MustChangePasswordRedirect` pada grup `app` mengarahkan user yang
+  login dengan `must_change_password=true` ke `/ganti-password` untuk `GET`,
+  dan `403` untuk mutasi.
+- `POST /api/auth/change-password` (Bearer/sesi) dan `POST /ganti-password`
+  (Inertia): validasi password lama, update hash, set `must_change_password =
+  false`, increment `token_version`, lalu `StampTokenVersion` menerbitkan ulang
+  sesi (cookie `sims_session` tetap valid untuk perangkat ini).
 
 `.env.example`:
 
@@ -112,3 +124,18 @@ sesi; flash `registration_code` memunculkan modal kode permanen di UI.
 - `TestOnboarding*` â€” registrasi publik SD/SMK, NPSN invalid 422.
 - `TestRegistrationCodeIsPermanent`, `TestOperatorResetPasswordWithinUnitAndCrossUnitBlocked`,
   `TestStudentAndParentCannotBeCreatedAsLogin` (dari paket akun).
+
+## 6. Komponen UI Manajemen Pengguna
+
+- `resources/js/components/StaffManagementTable.tsx` — tabel data guru/staf
+  (`tabular-nums`, filter peran/jenjang, badge multi-jabatan + cabut, tombol
+  **Daftarkan Akun** dan **Reset Password**).
+- `resources/js/components/RegisterStaffModal.tsx` — modal glass pendaftaran
+  akun staf (menampilkan password sementara + wajib ganti sandi).
+- `resources/js/components/ResetPasswordModal.tsx` — modal glass reset password
+  operator (tanpa OTP, mencabut sesi lama).
+- `resources/js/pages/Users/Index.tsx` — halaman `/users` & `/pengaturan`
+  (drawer penugasan multi-jabatan + scope).
+- `resources/js/pages/Auth/ChangePassword.tsx` — halaman `/ganti-password`.
+- `resources/js/lib/auth.ts` — helper klien (tanpa token eksternal; sesi
+  HttpOnly dari backend).

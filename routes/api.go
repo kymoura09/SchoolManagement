@@ -21,6 +21,7 @@ func API(route *routing.Router, cfg *config.Config) {
 
 	// Bearer-token authentication for the same-origin web client.
 	route.Get("/me", api.Me).Middleware(auth.Authenticate{})
+	route.Post("/auth/change-password", api.ChangePassword).Middleware(auth.Authenticate{})
 
 	route.Post("/webhooks/whatsapp/{unit}", api.WhatsAppWebhook)
 

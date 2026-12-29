@@ -44,14 +44,17 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	authed := route.Middleware(auth.Authenticate{}, web.MiddlewareFunc(tenancy.CheckTokenVersion))
 	authed.Post("/logout", authh.Logout)
+	authed.Get("/ganti-password", authh.ShowChangePassword)
+	authed.Post("/ganti-password", authh.ChangePassword)
 	authed.Get("/change-password", authh.ShowChangePassword)
 	authed.Post("/change-password", authh.ChangePassword)
 	authed.Get("/units/new", onboarding.Show)
 	authed.Post("/units/{unit}/switch", onboarding.Switch)
 
-	app := authed.Middleware(web.MiddlewareFunc(tenancy.ResolveUnit), tenancy.RequireUnit{})
+	app := authed.Middleware(tenancy.MustChangePasswordRedirect{}, web.MiddlewareFunc(tenancy.ResolveUnit), tenancy.RequireUnit{})
 	app.Get("/dashboard", dashboard.Show).Name("dashboard")
 	app.Get("/users", users.Index)
+	app.Get("/pengaturan", users.Index)
 	app.Post("/users", users.Store)
 	app.Post("/users/roles/assign", users.Assign)
 	app.Post("/users/roles/{assignment}/revoke", users.Revoke)

@@ -50,8 +50,8 @@ func Login(r *web.Request) *web.Response {
 	if signedIn != nil {
 		tenancy.StampTokenVersion(r, signedIn)
 		if signedIn.MustChangePassword {
-			// Send to change-password page first; rotate temporary password.
-			return web.Redirect("/change-password")
+			// Send to the forced password rotation page first.
+			return web.Redirect("/ganti-password")
 		}
 		_ = updateLastLogin(r, signedIn.ID)
 	}

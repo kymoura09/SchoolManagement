@@ -32,7 +32,7 @@ export default function ChangePassword({ mustChange }: { mustChange?: boolean })
                         className="space-y-4"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            post('/change-password');
+                            post('/ganti-password');
                         }}
                     >
                         {[
