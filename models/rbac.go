@@ -40,14 +40,15 @@ type Role string
 const (
 	RoleSuperAdmin      Role = "super_admin_yayasan"
 	RoleKepalaSekolah   Role = "kepala_sekolah"
-	RoleWakaKurikulum   Role = "waka_kurikulum"
-	RoleWakaKesiswaan   Role = "waka_kesiswaan"
-	RoleWakaSarpras     Role = "waka_sarpras"
-	RoleWakaHumas       Role = "waka_humas"
-	RoleKTUOperator     Role = "ktu_operator"
+	RoleKurikulumLead   Role = "kurikulum_lead"
+	RoleKesiswaanLead   Role = "kesiswaan_lead"
+	RoleSarprasLead     Role = "sarpras_lead"
+	RoleHumasPKL        Role = "humas_pkl_lead"
+	RoleOperatorUnit    Role = "operator_unit"
 	RoleBendahara       Role = "bendahara"
 	RoleWaliKelas       Role = "wali_kelas"
 	RoleGuruMapel       Role = "guru_mapel"
+	RoleGuruKelas       Role = "guru_kelas"
 	RoleKoordinatorKoku Role = "koordinator_kokurikuler"
 	RoleGuruBK          Role = "guru_bk"
 	RoleKepalaLabPerpus Role = "kepala_lab_perpus"
@@ -55,28 +56,115 @@ const (
 	RoleOrangTua        Role = "orang_tua"
 )
 
-// Legacy aliases kept so existing handlers and rows keep compiling.
+// Canonical role codes used in the database. The older names below are kept as
+// aliases so existing rows, handlers, and seeders keep compiling; ResolveRole
+// folds every alias onto its canonical code.
 const (
-	RoleAdminUnit   = RoleKTUOperator
+	RoleWakaKurikulum = RoleKurikulumLead
+	RoleWakaKesiswaan = RoleKesiswaanLead
+	RoleWakaSarpras   = RoleSarprasLead
+	RoleWakaHumas     = RoleHumasPKL
+	RoleKTUOperator   = RoleOperatorUnit
+
+	RoleAdminUnit   = RoleOperatorUnit
 	RoleKoordinator = RoleKoordinatorKoku
 )
+
+// roleAliases maps deprecated / alternate role codes to their canonical code.
+var roleAliases = map[Role]Role{
+	"waka_kurikulum": RoleKurikulumLead,
+	"waka_kesiswaan": RoleKesiswaanLead,
+	"waka_sarpras":   RoleSarprasLead,
+	"waka_humas":     RoleHumasPKL,
+	"ktu_operator":   RoleOperatorUnit,
+	"super_admin":    RoleSuperAdmin,
+	"admin_unit":     RoleOperatorUnit,
+	"koordinator":    RoleKoordinatorKoku,
+}
+
+// ResolveRole normalizes an alias to its canonical role code.
+func ResolveRole(code Role) Role {
+	if canonical, ok := roleAliases[code]; ok {
+		return canonical
+	}
+	return code
+}
 
 var RoleLabels = map[Role]string{
 	RoleSuperAdmin:      "Super Admin Yayasan",
 	RoleKepalaSekolah:   "Kepala Sekolah",
-	RoleWakaKurikulum:   "Waka Kurikulum",
-	RoleWakaKesiswaan:   "Waka Kesiswaan",
-	RoleWakaSarpras:     "Waka Sarana & Prasarana",
-	RoleWakaHumas:       "Waka Humas & HUBIN / PKL / BKK",
-	RoleKTUOperator:     "Kepala TU / Operator Unit",
+	RoleKurikulumLead:   "Waka Kurikulum",
+	RoleKesiswaanLead:   "Waka Kesiswaan",
+	RoleSarprasLead:     "Waka Sarana & Prasarana",
+	RoleHumasPKL:        "Waka Humas & HUBIN / PKL / BKK",
+	RoleOperatorUnit:    "Kepala TU / Operator Unit",
 	RoleBendahara:       "Bendahara / Keuangan",
 	RoleWaliKelas:       "Wali Kelas",
 	RoleGuruMapel:       "Guru Mata Pelajaran",
+	RoleGuruKelas:       "Guru Kelas",
 	RoleKoordinatorKoku: "Koordinator Kokurikuler",
 	RoleGuruBK:          "Guru BK",
 	RoleKepalaLabPerpus: "Kepala Lab / Bengkel / Perpustakaan",
 	RoleMurid:           "Murid",
 	RoleOrangTua:        "Orang Tua / Wali Murid",
+}
+
+// RoleLabelsFor resolves the display label for a role in a jenjang, adapting
+// the wording (and aliases) to the level.
+func RoleLabelsFor(role Role, jenjang Jenjang) string {
+	canonical := ResolveRole(role)
+	switch jenjang {
+	case JenjangSD:
+		switch canonical {
+		case RoleKepalaSekolah:
+			return "Kepala Sekolah / Koordinator Fase"
+		case RoleOperatorUnit:
+			return "Operator Unit"
+		case RoleKurikulumLead:
+			return "Waka Kurikulum (opsional)"
+		case RoleKesiswaanLead:
+			return "Waka Kesiswaan (opsional)"
+		case RoleSarprasLead:
+			return "Waka Sarpras (opsional)"
+		case RoleHumasPKL:
+			return "Koordinator Humas (opsional)"
+		case RoleKepalaLabPerpus:
+			return "Kepala Perpustakaan"
+		}
+	case JenjangSMA:
+		switch canonical {
+		case RoleHumasPKL:
+			return "Koordinator Magang & Riset (opsional)"
+		}
+	case JenjangSMK:
+		switch canonical {
+		case RoleKepalaLabPerpus:
+			return "Kepala Bengkel / Lab / TEFA / UKK"
+		case RoleHumasPKL:
+			return "Waka Humas & HUBIN / PKL / BKK"
+		case RoleSarprasLead:
+			return "Waka Sarana & Prasarana"
+		}
+	}
+	if label, ok := RoleLabels[canonical]; ok {
+		return label
+	}
+	return string(canonical)
+}
+
+// RoleEnabledInJenjang reports whether a role's module set is visible at the
+// given jenjang. Waka roles are optional for SD; humas/PKL is SMK-only.
+func RoleEnabledInJenjang(role Role, jenjang Jenjang) bool {
+	canonical := ResolveRole(role)
+	switch canonical {
+	case RoleHumasPKL:
+		return jenjang == JenjangSMK || jenjang == JenjangSMA
+	case RoleGuruKelas:
+		return jenjang == JenjangSD
+	case RoleGuruMapel, RoleWaliKelas:
+		return jenjang != JenjangSD
+	}
+	return true
 }
 
 type RoleRecord struct {
@@ -104,7 +192,7 @@ func (a AuditLog) TableName() string { return "audit_logs" }
 func (v OTPVerification) TableName() string { return "otp_verifications" }
 
 func (r RoleRecord) Label() string {
-	if label, ok := RoleLabels[Role(r.Code)]; ok {
+	if label := RoleLabelsFor(Role(ResolveRole(Role(r.Code))), JenjangSMP); label != "" {
 		return label
 	}
 	return r.Name

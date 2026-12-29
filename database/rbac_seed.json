@@ -48,23 +48,23 @@
       "name": "Kepala Sekolah"
     },
     {
-      "code": "waka_kurikulum",
+      "code": "kurikulum_lead", "label": "Waka Kurikulum",
       "name": "Waka Kurikulum"
     },
     {
-      "code": "waka_kesiswaan",
+      "code": "kesiswaan_lead", "label": "Waka Kesiswaan",
       "name": "Waka Kesiswaan"
     },
     {
-      "code": "waka_sarpras",
+      "code": "sarpras_lead", "label": "Waka Sarana & Prasarana",
       "name": "Waka Sarana & Prasarana"
     },
     {
-      "code": "waka_humas",
+      "code": "humas_pkl_lead", "label": "Waka Humas & HUBIN / PKL / BKK",
       "name": "Waka Humas & HUBIN / PKL / BKK"
     },
     {
-      "code": "ktu_operator",
+      "code": "operator_unit", "label": "Kepala TU / Operator Unit",
       "name": "Kepala TU / Operator Unit"
     },
     {
@@ -78,6 +78,10 @@
     {
       "code": "guru_mapel",
       "name": "Guru Mata Pelajaran"
+    },
+    {
+      "code": "guru_kelas",
+      "name": "Guru Kelas (SD)"
     },
     {
       "code": "koordinator_kokurikuler",
@@ -229,7 +233,7 @@
     {
       "user": "demo.wakakur@sims.sch.id",
       "unit_npsn": "00000001",
-      "role": "waka_kurikulum",
+      "role": "kurikulum_lead",
       "scope": {},
       "sk_number": "SK/2026/002",
       "valid_from": "2026-07-01",
@@ -238,7 +242,7 @@
     {
       "user": "demo.wakasis@sims.sch.id",
       "unit_npsn": "00000001",
-      "role": "waka_kesiswaan",
+      "role": "kesiswaan_lead",
       "scope": {},
       "sk_number": "SK/2026/003",
       "valid_from": "2026-07-01",
@@ -247,7 +251,7 @@
     {
       "user": "demo.wakasarpras@sims.sch.id",
       "unit_npsn": "00000001",
-      "role": "waka_sarpras",
+      "role": "sarpras_lead",
       "scope": {},
       "sk_number": "SK/2026/004",
       "valid_from": "2026-07-01",
@@ -256,7 +260,7 @@
     {
       "user": "demo.wakahumas@sims.sch.id",
       "unit_npsn": "00000001",
-      "role": "waka_humas",
+      "role": "humas_pkl_lead",
       "scope": {},
       "sk_number": "SK/2026/005",
       "valid_from": "2026-07-01",
@@ -265,7 +269,7 @@
     {
       "user": "demo.ktu@sims.sch.id",
       "unit_npsn": "00000001",
-      "role": "ktu_operator",
+      "role": "operator_unit",
       "scope": {},
       "sk_number": "SK/2026/006",
       "valid_from": "2026-07-01",
@@ -377,6 +381,11 @@
       "valid_until": "2027-06-30"
     }
   ],
+  "sd_assignments": [
+    { "user": "demo.gurukelas@sims.sch.id", "unit_npsn": "01234567", "role": "guru_kelas", "scope": { "rombel_id": 1 }, "sk_number": "SK/2026/SD/001", "valid_from": "2026-07-01", "valid_until": "2027-06-30" },
+    { "user": "demo.kepsek@sims.sch.id", "unit_npsn": "01234567", "role": "kepala_sekolah", "scope": {}, "sk_number": "SK/2026/SD/002", "valid_from": "2026-07-01", "valid_until": "2027-06-30" }
+  ],
+  "transition_modes": { "SD": "direct_class_teacher", "SMP": "two_step", "SMA": "two_step", "SMK": "two_step" },
   "state_machine_samples": [
     {
       "report_id": 1,

@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/model"
 
 	"app/models"
+	"app/tenancy"
 )
 
 // RecalculateReportSubject recomputes the final score and auto-generated
@@ -81,11 +82,13 @@ func RecalculateReportSubject(ctx context.Context, reportCardID, studentID, subj
 	return nil
 }
 
-// TransitionReportCard applies the E-Rapor state machine:
-// draft -> submitted (guru mapel) -> verified (wali kelas) -> locked/published.
+// TransitionReportCard applies the E-Rapor state machine. Two modes exist:
+//   - two_step (default): draft -> submitted (guru mapel) -> verified (wali kelas) -> locked (kepala sekolah)
+//   - direct_class_teacher (SD / single-teacher rombel): draft -> verified (guru kelas) -> locked (kepala sekolah)
 func TransitionReportCard(ctx context.Context, report *models.ReportCard, action string) error {
 	current := report.Status
 	next := models.ReportStatus("")
+	direct := transitionModeForUnit(tenancy.ActiveUnit(ctx)) == "direct_class_teacher"
 
 	switch action {
 	case "submit":
@@ -94,7 +97,7 @@ func TransitionReportCard(ctx context.Context, report *models.ReportCard, action
 		}
 		next = models.ReportSubmitted
 	case "verify":
-		if current != models.ReportSubmitted {
+		if current != models.ReportSubmitted && !(direct && current == models.ReportDraft) {
 			return fmt.Errorf("rapor berstatus %s tidak dapat diverifikasi", current)
 		}
 		next = models.ReportVerified

@@ -13,17 +13,99 @@ Semua izin selalu dibatasi **scope** (`unit_id` = NPSN, opsional `academic_year_
 - `spmb` dengan tes calistung → diblokir untuk kelas 1 SD.
 - Satu user boleh memegang beberapa assignment sekaligus (union of permissions).
 
-## 1. Matriks Peran × Modul (ringkas, satu sel per modul)
+## 2b. Mapping Peran Adaptif per Jenjang & Alias Label (Wajib)
+
+**Prinsip:** `role_code` di database tetap konsisten lintas jenjang, tetapi **label
+serta visibilitas modul** dirender sesuai `unit.jenjang`.
+
+### 2b.1 Kode Peran Kanonik & Alias DB
+
+| Kode DB (`role_code`) | Alias yang diterima | Peran fungsional |
+|---|---|---|
+| `super_admin_yayasan` | `super_admin` | Super Admin Yayasan (multi-unit) |
+| `kepala_sekolah` | — | Kepala Sekolah / Koordinator Fase (SD) |
+| `kurikulum_lead` | `waka_kurikulum` | Waka Kurikulum |
+| `kesiswaan_lead` | `waka_kesiswaan` | Waka Kesiswaan |
+| `sarpras_lead` | `waka_sarpras` | Waka Sarpras |
+| `humas_pkl_lead` | `waka_humas` | Waka Humas & HUBIN / PKL / BKK |
+| `operator_unit` | `ktu_operator`, `admin_unit` | Kepala TU / Operator Unit |
+| `bendahara` | — | Bendahara / Keuangan SPP |
+| `wali_kelas` | — | Wali Kelas |
+| `guru_mapel` | — | Guru Mata Pelajaran |
+| `guru_kelas` | — | Guru Kelas SD (gabungan guru_mapel + wali_kelas + input kokurikuler) |
+| `koordinator_kokurikuler` | `koordinator` | Koordinator Kokurikuler / Projek |
+| `guru_bk` | — | Guru BK |
+| `kepala_lab_perpus` | — | Kepala Lab / Bengkel / Perpustakaan |
+| `murid` | — | Murid |
+| `orang_tua` | — | Orang Tua / Wali Murid |
+
+Setiap alias di-resolve ke kode kanonik saat assignment dimuat, sehingga keduanya
+diperlakukan identik oleh guard (`rbac/guard.go`).
+
+### 2b.2 Adaptasi Label & Modul per Jenjang
+
+| Kode peran | SD | SMP | SMA | SMK |
+|---|---|---|---|---|
+| `kepala_sekolah` | Kepala Sekolah / Koordinator Fase | Kepala Sekolah | Kepala Sekolah | Kepala Sekolah |
+| `kurikulum_lead` | *opsional* → fallback Kepsek / Koordinator Fase | Waka Kurikulum | Waka Kurikulum |
+| `kesiswaan_lead` | *opsional* → fallback Kepsek | Waka Kesiswaan | Waka Kesiswaan | Waka Kesiswaan |
+| `sarpras_lead` | *opsional* → fallback Kepsek | Waka Sarpras | Waka Sarpras |
+| `humas_pkl_lead` | *nonaktif (modul pkl_bkk tersembunyi)* | *nonaktif* | Nonaktif — atau label “Koordinator Magang & Riset (opsional)” | Waka Humas & HUBIN / PKL / BKK |
+| `operator_unit` | Operator Unit | Operator Unit | Operator Unit | Operator Unit |
+| `kepala_lab_perpus` | Kepala Lab / Perpus | Kepala Lab / Perpus | Kepala Lab / Perpus | Kepala Bengkel / Lab / TEFA / UKK & Perpustakaan |
+| `guru_kelas` | **Aktif** (gabungan guru_mapel + wali_kelas + kokurikuler) | — | — | — |
+| `guru_mapel` | Dihimpun oleh `guru_kelas` | **Aktif** | **Aktif** |
+| `wali_kelas` | Dihimpun oleh `guru_kelas` | **Aktif** | **Aktif** |
+| `koordinator_kokurikuler` | Aktif (atau dirangkap `guru_kelas`) | **Aktif** | Aktif | Aktif |
+| `guru_bk` | Aktif (ringan) | **Aktif** | **Aktif** | Aktif |
+
+### 2b.3 Modul & Fitur yang Tersembunyi per Jenjang
+
+| Modul / Fitur | SD | SMP | SMA | SMK |
+|---|---|---|---|---|
+| `pkl_bkk` (menu & API) | ❌ tersembunyi | ❌ tersembunyi | ❌ tersembunyi | ✅ aktif |
+| `majors` (Konsentrasi Keahlian) | ❌ tersembunyi | ❌ (kecuali kurikulum lokal) | ❌ / peminatan | ✅ aktif |
+| Peminatan / mapel pilihan | ❌ | ❌ | ✅ aktif | ✅ aktif |
+| `kepala_lab_perpus` (bengkel/TEFA/UKK) | label Perpus | label Perpus | label Perpus | ✅ Bengkel/TEFA/UKK |
+| `guruh_kelas` gabungan | ✅ | — | — | — |
+| Waka (kurikulum/kesiswaan/sarpras/humas) | opsional → fallback Kepsek / Koord. Fase | opsional | opsional | aktif penuh |
+
+Fallback peran SD: bila kode `*_lead` tidak di-assign, hak `kurikulum_lead`,
+`kesiswaan_lead`, `sarpras_lead`, dan `humas_pkl_lead` dipenuhi oleh
+`kepala_sekolah` (dan `koordinator_kokurikuler` untuk kurikulum fase).
+
+### 2b.4 Mode Transisi E-Rapor
+
+| Mode | Alur status | Aktor | Dipakai pada |
+|---|---|---|---|
+| `two_step` | `draft` → `submitted` → `verified` → `locked` | guru_mapel → wali_kelas → kepala_sekolah | SMP, SMA, SMK (rombel multi-guru) |
+| `direct_class_teacher` | `draft` → `verified` → `locked` | guru_kelas → kepala_sekolah | **SD / rombel guru tunggal** |
+
+- `two_step` (default): `guru_mapel`/`koordinator_kokurikuler` mengajukan mapel/rombel
+  miliknya (`scope.mapel_id`/`rombel_id`), `wali_kelas` memverifikasi rombel binaannya,
+  `kepala_sekolah` mengunci.
+- `direct_class_teacher`: `guru_kelas` (scope `rombel_id`) melompati `submitted` dan
+  memverifikasi langsung dari `draft`; hanya `kepala_sekolah` yang mengunci.
+  Mode ditentukan oleh `unit.transition_mode` (atau `two_step` untuk jenjang non-SD).
+
+---
+
+## 3. Output yang Diminta
+
+### 3.1 Matriks Peran × Modul (ringkas, satu sel per modul)
+
+> Kolom `role_code` di bawah memakai nama kanonik (`kurikulum_lead`, `kesiswaan_lead`,
+> `sarpras_lead`, `humas_pkl_lead`, `operator_unit`); alias lama (lihat 2b.1) diperlakukan identik.
 
 | # | Peran | onboarding | master_data | spmb | kesiswaan | e_rapor_intra | e_rapor_koku | pkl_bkk | sarpras | bk | keuangan_wa | audit_log |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `super_admin_yayasan` | C R U | C R U D E | C R U D A E | C R U D A E | C R U D A L E | C R U D A E | C R U D A E | C R U D A E | C R U D A E | C R U D A E | R E |
 | 2 | `kepala_sekolah` | R U | C R U E | R A E | R A E | R A L E | R A E | R A E | R A E | R A E | R A E | R E |
-| 3 | `waka_kurikulum` | — | R U E | R | R | R U D A E | R U D A E | R | R | — | — | — |
-| 4 | `waka_kesiswaan` | — | R U | — | C R U D A E | — | R | — | — | R A E | — | — |
-| 5 | `waka_sarpras` | — | R U | — | — | — | — | — | C R U D A E | — | — | — |
-| 6 | `waka_humas` | — | R | C R U A E | — | — | — | C R U D A E | — | — | — | — |
-| 7 | `ktu_operator` | R | C R U D E | C R U D A E | C R U D A E | C R U D A E | C R U D A E | C R U D E | C R U D E | C R U D E | C R U D E | — |
+| 3 | `kurikulum_lead` | — | R U E | R | R | R U D A E | R U D A E | R | R | — | — | — |
+| 4 | `kesiswaan_lead` | — | R U | — | C R U D A E | — | R | — | — | R A E | — | — |
+| 5 | `sarpras_lead` | — | R U | — | — | — | — | — | C R U D A E | — | — | — |
+| 6 | `humas_pkl_lead` | — | R | C R U A E | — | — | — | C R U D A E | — | — | — | — |
+| 7 | `operator_unit` | R | C R U D E | C R U D A E | C R U D A E | C R U D A E | C R U D A E | C R U D E | C R U D E | C R U D E | C R U D E | — |
 | 8 | `bendahara` | — | R | — | — | — | — | — | — | — | C R U D A E | — |
 | 9 | `wali_kelas` | — | R | — | C R U E | R A E | C R U A E | R | — | R | — | — |
 | 10 | `guru_mapel` | — | R | — | C R U | C R U | — | R | — | — | — | — |
@@ -42,52 +124,52 @@ Semua izin selalu dibatasi **scope** (`unit_id` = NPSN, opsional `academic_year_
 | Aksi | Peran yang diizinkan |
 |---|---|
 | Create | super_admin_yayasan |
-| Read | super_admin_yayasan, kepala_sekolah, ktu_operator |
+| Read | super_admin_yayasan, kepala_sekolah, operator_unit |
 | Update | super_admin_yayasan, kepala_sekolah |
 | Delete / Approve / Lock / Export | — |
 
 ### master_data (tahun ajaran, rombel, mapel, guru, murid)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, kepala_sekolah, ktu_operator |
+| Create | super_admin_yayasan, kepala_sekolah, operator_unit |
 | Read | semua peran staf (1–13); murid & orang_tua tidak |
-| Update | super_admin_yayasan, kepala_sekolah, ktu_operator, waka_kurikulum, waka_kesiswaan, waka_sarpras |
-| Delete | super_admin_yayasan, ktu_operator |
+| Update | super_admin_yayasan, kepala_sekolah, operator_unit, kurikulum_lead, kesiswaan_lead, sarpras_lead |
+| Delete | super_admin_yayasan, operator_unit |
 | Approve / Lock | — |
-| Export | super_admin_yayasan, kepala_sekolah, ktu_operator, waka_kurikulum |
+| Export | super_admin_yayasan, kepala_sekolah, operator_unit, kurikulum_lead |
 
 ### spmb (pendaftaran murid baru + gate calistung SD kelas 1)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, waka_humas |
-| Read | super_admin_yayasan, kepala_sekolah, ktu_operator, waka_kurikulum, waka_humas, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, waka_humas |
-| Delete | super_admin_yayasan, ktu_operator |
-| Approve (verifikasi berkas) | super_admin_yayasan, kepala_sekolah, ktu_operator, waka_humas |
-| Export | super_admin_yayasan, kepala_sekolah, ktu_operator, waka_humas |
+| Create | super_admin_yayasan, operator_unit, humas_pkl_lead |
+| Read | super_admin_yayasan, kepala_sekolah, operator_unit, kurikulum_lead, humas_pkl_lead, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, humas_pkl_lead |
+| Delete | super_admin_yayasan, operator_unit |
+| Approve (verifikasi berkas) | super_admin_yayasan, kepala_sekolah, operator_unit, humas_pkl_lead |
+| Export | super_admin_yayasan, kepala_sekolah, operator_unit, humas_pkl_lead |
 
 Gate: `spmb` + `grade = 1` + `jenjang = SD` → **403 ModuleBlocked** (calistung test diblokir).
 
 ### kesiswaan (presensi, jurnal KBM, ekstrakurikuler)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, waka_kesiswaan, wali_kelas, guru_mapel, guru_bk |
-| Read | super_admin_yayasan, kepala_sekolah, waka_kurikulum, waka_kesiswaan, ktu_operator, wali_kelas, guru_mapel, guru_bk, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, waka_kesiswaan, wali_kelas, guru_mapel, guru_bk |
-| Delete | super_admin_yayasan, ktu_operator, waka_kesiswaan |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_kesiswaan |
-| Export | super_admin_yayasan, kepala_sekolah, waka_kesiswaan, wali_kelas |
+| Create | super_admin_yayasan, operator_unit, kesiswaan_lead, wali_kelas, guru_mapel, guru_bk |
+| Read | super_admin_yayasan, kepala_sekolah, kurikulum_lead, kesiswaan_lead, operator_unit, wali_kelas, guru_mapel, guru_bk, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, kesiswaan_lead, wali_kelas, guru_mapel, guru_bk |
+| Delete | super_admin_yayasan, operator_unit, kesiswaan_lead |
+| Approve | super_admin_yayasan, kepala_sekolah, kesiswaan_lead |
+| Export | super_admin_yayasan, kepala_sekolah, kesiswaan_lead, wali_kelas |
 
 ### e_rapor_intra (nilai intrakurikuler + state machine)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, guru_mapel, koordinator_kokurikuler |
-| Read | super_admin_yayasan, kepala_sekolah, waka_kurikulum, ktu_operator, wali_kelas, guru_mapel, koordinator_kokurikuler, guru_bk, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, waka_kurikulum, guru_mapel |
-| Delete | super_admin_yayasan, ktu_operator, waka_kurikulum |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_kurikulum, wali_kelas |
+| Create | super_admin_yayasan, operator_unit, guru_mapel, koordinator_kokurikuler |
+| Read | super_admin_yayasan, kepala_sekolah, kurikulum_lead, operator_unit, wali_kelas, guru_mapel, koordinator_kokurikuler, guru_bk, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, kurikulum_lead, guru_mapel |
+| Delete | super_admin_yayasan, operator_unit, kurikulum_lead |
+| Approve | super_admin_yayasan, kepala_sekolah, kurikulum_lead, wali_kelas |
 | Lock | super_admin_yayasan, kepala_sekolah |
-| Export | super_admin_yayasan, kepala_sekolah, waka_kurikulum, wali_kelas |
+| Export | super_admin_yayasan, kepala_sekolah, kurikulum_lead, wali_kelas |
 
 State machine E-Rapor (`actions.TransitionReportCard` + `rbac.CanTransitionReportCard`):
 
@@ -101,54 +183,54 @@ State machine E-Rapor (`actions.TransitionReportCard` + `rbac.CanTransitionRepor
 ### e_rapor_koku (projek P5 / kokurikuler)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, koordinator_kokurikuler, wali_kelas |
-| Read | super_admin_yayasan, kepala_sekolah, waka_kurikulum, waka_kesiswaan, ktu_operator, wali_kelas, koordinator_kokurikuler, guru_bk, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, waka_kurikulum, koordinator_kokurikuler, wali_kelas |
-| Delete | super_admin_yayasan, ktu_operator, waka_kurikulum, koordinator_kokurikuler |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_kurikulum, wali_kelas |
-| Export | super_admin_yayasan, kepala_sekolah, waka_kurikulum, wali_kelas, koordinator_kokurikuler |
+| Create | super_admin_yayasan, operator_unit, koordinator_kokurikuler, wali_kelas |
+| Read | super_admin_yayasan, kepala_sekolah, kurikulum_lead, kesiswaan_lead, operator_unit, wali_kelas, koordinator_kokurikuler, guru_bk, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, kurikulum_lead, koordinator_kokurikuler, wali_kelas |
+| Delete | super_admin_yayasan, operator_unit, kurikulum_lead, koordinator_kokurikuler |
+| Approve | super_admin_yayasan, kepala_sekolah, kurikulum_lead, wali_kelas |
+| Export | super_admin_yayasan, kepala_sekolah, kurikulum_lead, wali_kelas, koordinator_kokurikuler |
 
 ### pkl_bkk (PKL, BKK, hubungan industri) — **hanya jenjang SMK**
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, waka_humas |
-| Read | super_admin_yayasan, kepala_sekolah, waka_humas, waka_kurikulum, ktu_operator, wali_kelas, guru_mapel, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, waka_humas |
-| Delete | super_admin_yayasan, ktu_operator, waka_humas |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_humas |
-| Export | super_admin_yayasan, kepala_sekolah, waka_humas, ktu_operator |
+| Create | super_admin_yayasan, operator_unit, humas_pkl_lead |
+| Read | super_admin_yayasan, kepala_sekolah, humas_pkl_lead, kurikulum_lead, operator_unit, wali_kelas, guru_mapel, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, humas_pkl_lead |
+| Delete | super_admin_yayasan, operator_unit, humas_pkl_lead |
+| Approve | super_admin_yayasan, kepala_sekolah, humas_pkl_lead |
+| Export | super_admin_yayasan, kepala_sekolah, humas_pkl_lead, operator_unit |
 
 Gate: unit selain SMK → **403 ModuleBlocked** untuk semua aksi.
 
 ### sarpras (sarana prasarana, lab, bengkel, perpustakaan)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, waka_sarpras, kepala_lab_perpus |
-| Read | super_admin_yayasan, kepala_sekolah, waka_sarpras, ktu_operator, kepala_lab_perpus, waka_kurikulum |
-| Update | super_admin_yayasan, ktu_operator, waka_sarpras, kepala_lab_perpus |
-| Delete | super_admin_yayasan, ktu_operator, waka_sarpras |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_sarpras |
-| Export | super_admin_yayasan, kepala_sekolah, waka_sarpras, ktu_operator |
+| Create | super_admin_yayasan, operator_unit, sarpras_lead, kepala_lab_perpus |
+| Read | super_admin_yayasan, kepala_sekolah, sarpras_lead, operator_unit, kepala_lab_perpus, kurikulum_lead |
+| Update | super_admin_yayasan, operator_unit, sarpras_lead, kepala_lab_perpus |
+| Delete | super_admin_yayasan, operator_unit, sarpras_lead |
+| Approve | super_admin_yayasan, kepala_sekolah, sarpras_lead |
+| Export | super_admin_yayasan, kepala_sekolah, sarpras_lead, operator_unit |
 
 ### bk (bimbingan konseling)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, guru_bk |
-| Read | super_admin_yayasan, kepala_sekolah, waka_kesiswaan, ktu_operator, guru_bk, wali_kelas |
-| Update | super_admin_yayasan, ktu_operator, guru_bk |
-| Delete | super_admin_yayasan, ktu_operator, guru_bk |
-| Approve | super_admin_yayasan, kepala_sekolah, waka_kesiswaan |
-| Export | super_admin_yayasan, kepala_sekolah, guru_bk, waka_kesiswaan |
+| Create | super_admin_yayasan, operator_unit, guru_bk |
+| Read | super_admin_yayasan, kepala_sekolah, kesiswaan_lead, operator_unit, guru_bk, wali_kelas |
+| Update | super_admin_yayasan, operator_unit, guru_bk |
+| Delete | super_admin_yayasan, operator_unit, guru_bk |
+| Approve | super_admin_yayasan, kepala_sekolah, kesiswaan_lead |
+| Export | super_admin_yayasan, kepala_sekolah, guru_bk, kesiswaan_lead |
 
 ### keuangan_wa (tagihan SPP, pembayaran, kwitansi, WhatsApp Gateway)
 | Aksi | Peran yang diizinkan |
 |---|---|
-| Create | super_admin_yayasan, ktu_operator, bendahara |
-| Read | super_admin_yayasan, kepala_sekolah, ktu_operator, bendahara, murid, orang_tua |
-| Update | super_admin_yayasan, ktu_operator, bendahara, orang_tua (upload bukti transfer & ubah nomor WA via OTP) |
-| Delete | super_admin_yayasan, ktu_operator, bendahara |
+| Create | super_admin_yayasan, operator_unit, bendahara |
+| Read | super_admin_yayasan, kepala_sekolah, operator_unit, bendahara, murid, orang_tua |
+| Update | super_admin_yayasan, operator_unit, bendahara, orang_tua (upload bukti transfer & ubah nomor WA via OTP) |
+| Delete | super_admin_yayasan, operator_unit, bendahara |
 | Approve (verifikasi bukti transfer) | super_admin_yayasan, kepala_sekolah, bendahara |
-| Export | super_admin_yayasan, kepala_sekolah, bendahara, ktu_operator |
+| Export | super_admin_yayasan, kepala_sekolah, bendahara, operator_unit |
 
 Scope khusus:
 - `orang_tua` / `murid` hanya membaca `invoice`/`payment` dengan `student_id` = scope anaknya.
@@ -180,4 +262,4 @@ Scope khusus:
 Inertia (`bootstrap/app.go`) dan payload `/api/me`. Frontend (`AppLayout.tsx`)
 hanya merender item yang ada di `menu[]` dan menyembunyikan `/smk` untuk unit
 non-SMK. Menu `whatsapp` & `audit_log` hanya muncul untuk
-`super_admin_yayasan`, `kepala_sekolah`, `ktu_operator`, `bendahara`.
+`super_admin_yayasan`, `kepala_sekolah`, `operator_unit`, `bendahara`.

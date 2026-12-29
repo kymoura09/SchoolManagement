@@ -44,3 +44,10 @@ func int64Value(v *int64) int64 {
 	}
 	return *v
 }
+
+// transitionModeForUnit returns the active E-Rapor transition mode for a unit.
+// SD uses direct_class_teacher (guru kelas -> kepala sekolah); other jenjang
+// use two_step (guru mapel -> wali kelas -> kepala sekolah).
+func transitionModeForUnit(unit *models.SchoolUnit) rbac.TransitionMode {
+	return rbac.TransitionModeFor(unit)
+}

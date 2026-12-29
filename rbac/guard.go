@@ -72,20 +72,15 @@ func New(ctx context.Context, user *models.User, unit *models.SchoolUnit, load f
 
 // legacyAssignment keeps pre-RBAC rows (users.role) working without a backfill.
 func legacyAssignment(user *models.User, unit *models.SchoolUnit) Assignment {
-	code := string(user.Role)
-	switch models.Role(code) {
-	case models.RoleSuperAdminLegacy:
-		code = string(models.RoleSuperAdmin)
-	case models.RoleAdminUnitLegacy, models.RoleAdminUnit:
-		code = string(models.RoleKTUOperator)
-	}
-	return Assignment{RoleCode: code, UnitID: unit.ID}
+	return Assignment{RoleCode: string(models.ResolveRole(user.Role)), UnitID: unit.ID}
 }
 
-// EffectiveRoles returns the active, distinct role codes for this unit.
+// EffectiveRoles returns the active, distinct role codes for this unit, with
+// per-jenjang expansions applied (SD: guru_kelas -> guru_mapel + wali_kelas +
+// koordinator_kokurikuler; kepala_sekolah covers the optional waka roles).
 func (a *Authorizer) EffectiveRoles() []string {
 	seen := make(map[string]bool, len(a.assigns))
-	codes := make([]string, 0, len(a.assigns))
+	raw := make([]string, 0, len(a.assigns))
 	for _, as := range a.assigns {
 		if as.RoleCode == "" {
 			continue
@@ -93,20 +88,21 @@ func (a *Authorizer) EffectiveRoles() []string {
 		if a.unit != nil && as.UnitID != 0 && as.UnitID != a.unit.ID && !a.user.IsSuperAdmin() {
 			continue
 		}
-		if seen[as.RoleCode] {
+		code := string(models.ResolveRole(models.Role(as.RoleCode)))
+		if seen[code] {
 			continue
 		}
-		seen[as.RoleCode] = true
-		codes = append(codes, as.RoleCode)
+		seen[code] = true
+		raw = append(raw, code)
 	}
-	return codes
+	return EffectiveRoleCodes(a.unit, raw)
 }
 
 // HasRole reports whether the user holds any of the given role codes.
 func (a *Authorizer) HasRole(roles ...models.Role) bool {
 	for _, code := range a.EffectiveRoles() {
 		for _, want := range roles {
-			if code == string(want) {
+			if code == string(models.ResolveRole(want)) {
 				return true
 			}
 		}
@@ -124,6 +120,12 @@ func (a *Authorizer) ModuleEnabled(module models.ModuleKey, req Scope) error {
 	switch module {
 	case models.ModulePKLBKK:
 		if a.unit == nil || a.unit.Jenjang != models.JenjangSMK {
+			return ErrModuleBlocked
+		}
+	case models.ModuleMasterData:
+		// majors (Konsentrasi Keahlian) are hidden on SD/SMP unless a local
+		// curriculum flag is explicitly enabled.
+		if req.MajorID != 0 && !MajorsEnabled(a.unit) {
 			return ErrModuleBlocked
 		}
 	case models.ModuleSPMB:
@@ -227,7 +229,15 @@ func (a *Authorizer) scopeAllows(want Scope, module models.ModuleKey, action Act
 		if !a.assignmentActive(as, today) {
 			continue
 		}
-		if !roleGrants(as.RoleCode, module, action) {
+		expanded := EffectiveRoleCodes(a.unit, []string{string(models.ResolveRole(models.Role(as.RoleCode)))})
+		granted := false
+		for _, code := range expanded {
+			if roleGrants(code, module, action) {
+				granted = true
+				break
+			}
+		}
+		if !granted {
 			continue
 		}
 		if assignmentMatches(as.Scope, want) {
@@ -291,15 +301,29 @@ func (a *Authorizer) assignmentActive(as Assignment, now time.Time) bool {
 	return true
 }
 
-// CanTransitionReportCard enforces the E-Rapor state machine per role and scope.
+// CanTransitionReportCard enforces the E-Rapor state machine per role, scope,
+// and jenjang transition mode:
+//   - two_step (default): draft->submitted (guru_mapel) ->verified (wali_kelas) ->locked (kepala_sekolah)
+//   - direct_class_teacher (SD): guru_kelas moves draft->verified directly, then kepala_sekolah locks.
 func (a *Authorizer) CanTransitionReportCard(next models.ReportStatus, res Resource) error {
+	mode := TransitionModeFor(a.unit)
+	direct := mode == TransitionDirectClassTeacher
+
 	switch next {
 	case models.ReportSubmitted:
+		if direct {
+			// SD single-teacher flow skips the submission step.
+			return ErrPermissionDenied
+		}
 		if !a.HasRole(models.RoleGuruMapel, models.RoleKoordinatorKoku, models.RoleKTUOperator, models.RoleSuperAdmin) {
 			return ErrPermissionDenied
 		}
 	case models.ReportVerified:
-		if !a.HasRole(models.RoleWaliKelas, models.RoleKepalaSekolah, models.RoleWakaKurikulum, models.RoleKTUOperator, models.RoleSuperAdmin) {
+		allowed := []models.Role{models.RoleWaliKelas, models.RoleKepalaSekolah, models.RoleWakaKurikulum, models.RoleKTUOperator, models.RoleSuperAdmin}
+		if direct {
+			allowed = append(allowed, models.RoleGuruKelas, models.RoleGuruMapel)
+		}
+		if !a.HasRole(allowed...) {
 			return ErrPermissionDenied
 		}
 	case models.ReportLocked:
@@ -335,9 +359,15 @@ func (a *Authorizer) matchScopeFor(next models.ReportStatus, res Resource) (stri
 		return "super_admin_yayasan", true
 	}
 	today := a.now()
+	direct := TransitionModeFor(a.unit) == TransitionDirectClassTeacher
 	for _, as := range a.assigns {
 		if !a.assignmentActive(as, today) {
 			continue
+		}
+		if as.RoleCode == string(models.RoleGuruKelas) && direct && next == models.ReportVerified {
+			if assignmentMatches(as.Scope, scope) {
+				return as.RoleCode, true
+			}
 		}
 		if as.RoleCode == string(models.RoleKepalaSekolah) || as.RoleCode == string(models.RoleWakaKurikulum) || as.RoleCode == string(models.RoleKTUOperator) {
 			if next == models.ReportVerified || next == models.ReportLocked {

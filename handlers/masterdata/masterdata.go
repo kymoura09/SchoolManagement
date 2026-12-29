@@ -112,7 +112,7 @@ func StoreMajor(r *web.Request) *web.Response {
 	if unit == nil {
 		return web.Redirect("/onboarding")
 	}
-	if !unit.ConfigFlags.JurusanEnabled && !unit.ConfigFlags.PeminatanEnabled {
+	if !rbac.MajorsEnabled(unit) {
 		return web.Invalid("code", "Jenjang ini tidak memiliki jurusan/peminatan.")
 	}
 

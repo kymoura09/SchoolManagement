@@ -38,6 +38,27 @@ var menuEntries = []menuEntry{
 	{href: "/audit-log", label: "Audit Log", module: models.ModuleAuditLog, action: ActionRead},
 }
 
+// menuLabelFor adapts a menu label to the unit's jenjang.
+func menuLabelFor(unit *models.SchoolUnit, entry menuEntry) string {
+	if unit == nil {
+		return entry.label
+	}
+	switch entry.href {
+	case "/smk":
+		if unit.Jenjang == models.JenjangSMA {
+			return "Magang & Riset (Opsional)"
+		}
+		if unit.Jenjang == models.JenjangSMK {
+			return "PKL, BKK & Magang"
+		}
+	case "/master-data":
+		if !MajorsEnabled(unit) {
+			return "Data Induk & Rombel"
+		}
+	}
+	return entry.label
+}
+
 // MenuFor returns the sidebar entries this user may see in this unit.
 // Filtered by RBAC (module.read) and jenjang gates (PKL/BKK SMK only).
 func (a *Authorizer) MenuFor(ctx context.Context) []MenuItem {
@@ -49,7 +70,7 @@ func (a *Authorizer) MenuFor(ctx context.Context) []MenuItem {
 				continue
 			}
 		}
-		out = append(out, MenuItem{Href: entry.href, Label: entry.label, Module: string(entry.module)})
+		out = append(out, MenuItem{Href: entry.href, Label: menuLabelFor(a.unit, entry), Module: string(entry.module)})
 	}
 	// Operator-level tools: keep visible only for staff roles.
 	if !a.HasRole(models.RoleSuperAdmin, models.RoleKepalaSekolah, models.RoleKTUOperator, models.RoleBendahara) {
@@ -115,11 +136,7 @@ func (a *Authorizer) RoleLabelList() []string {
 	roles := a.EffectiveRoles()
 	labels := make([]string, 0, len(roles))
 	for _, code := range roles {
-		if label, ok := models.RoleLabels[models.Role(code)]; ok {
-			labels = append(labels, label)
-		} else {
-			labels = append(labels, code)
-		}
+		labels = append(labels, models.RoleLabelsFor(models.Role(code), a.unit.Jenjang))
 	}
 	return labels
 }

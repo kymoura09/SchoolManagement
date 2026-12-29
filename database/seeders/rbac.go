@@ -33,17 +33,17 @@ func seedRBAC(ctx context.Context) error {
 
 func seedRoles(ctx context.Context) error {
 	codes := []models.Role{
-		models.RoleSuperAdmin, models.RoleKepalaSekolah, models.RoleWakaKurikulum,
-		models.RoleWakaKesiswaan, models.RoleWakaSarpras, models.RoleWakaHumas,
-		models.RoleKTUOperator, models.RoleBendahara, models.RoleWaliKelas,
-		models.RoleGuruMapel, models.RoleKoordinatorKoku, models.RoleGuruBK,
-		models.RoleKepalaLabPerpus, models.RoleMurid, models.RoleOrangTua,
+		models.RoleSuperAdmin, models.RoleKepalaSekolah, models.RoleKurikulumLead,
+		models.RoleKesiswaanLead, models.RoleSarprasLead, models.RoleHumasPKL,
+		models.RoleOperatorUnit, models.RoleBendahara, models.RoleWaliKelas,
+		models.RoleGuruMapel, models.RoleGuruKelas, models.RoleKoordinatorKoku,
+		models.RoleGuruBK, models.RoleKepalaLabPerpus, models.RoleMurid, models.RoleOrangTua,
 	}
 	for _, code := range codes {
 		if _, err := model.Query[models.RoleRecord]().WhereEq("code", string(code)).First(ctx); err == nil {
 			continue
 		}
-		row := models.RoleRecord{Code: string(code), Name: models.RoleLabels[code], IsSystem: true}
+		row := models.RoleRecord{Code: string(code), Name: models.RoleLabelsFor(models.ResolveRole(code), models.JenjangSMK), IsSystem: true}
 		if err := model.Create(ctx, &row); err != nil {
 			return fmt.Errorf("seed role %s: %w", code, err)
 		}
