@@ -19,7 +19,6 @@ import (
 	"app/handlers/spmb"
 	"app/handlers/users"
 	"app/handlers/whatsapp"
-	"app/models"
 	"app/tenancy"
 )
 
@@ -29,12 +28,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		return web.NoContent()
 	})
 
-	route.Get("/", func(r *web.Request) *web.Response {
-		if models.CurrentUser(r) == nil {
-			return web.Redirect("/login")
-		}
-		return web.Redirect("/dashboard")
-	})
+	route.Get("/", authh.ShowLanding)
 
 	guest := route.Middleware(auth.RedirectIfAuthenticated{})
 	guest.Get("/login", authh.ShowLogin)

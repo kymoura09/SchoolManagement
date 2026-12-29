@@ -6,9 +6,10 @@ import (
 	"app/tests"
 )
 
-func TestGuestsAreRedirectedToLogin(t *testing.T) {
+func TestGuestsSeeLandingWithAuthPortal(t *testing.T) {
 	client := tests.New(t)
 
-	client.Get("/").AssertRedirect("/login")
+	// Guests land on the public Landing page (Hero + AuthEntryPortal), not a redirect.
+	client.Get("/").AssertOK().AssertInertia("Landing")
 	client.Get("/login").AssertOK().AssertInertia("Auth/Login")
 }
