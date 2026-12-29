@@ -1,8 +1,6 @@
 package bootstrap
 
 import (
-	"os"
-
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -24,6 +22,7 @@ import (
 	"app/resources"
 	"app/routes"
 	"app/services"
+	"app/support"
 	"app/tenancy"
 )
 
@@ -43,15 +42,18 @@ func Options() laravel.Options {
 				ErrorPage: "Error",
 			})
 
-			// Cross-origin SPA support for the GitHub Pages portal.
+			// Same-origin session + backend-issued personal access tokens.
+			// Origins come from the environment (ALLOWED_ORIGINS / APP_ORIGIN),
+			// never a hardcoded tunnel or external portal host.
 			m.Tokens = true
 			m.TokenPrefix = "sims-"
-			_, _ = os.Stderr.WriteString("MW_CALLED\n")
-			m.Replace(middleware.HandleCORS{
-				Paths:            []string{"api/*", "csrf-cookie", "login", "logout"},
-				AllowedOrigins:   []string{"https://kymoura09.github.io"},
-				AllowCredentials: true,
-			})
+			if origins := support.AllowedOrigins(); len(origins) > 0 {
+				m.Replace(middleware.HandleCORS{
+					Paths:            []string{"api/*", "csrf-cookie", "login", "logout"},
+					AllowedOrigins:   origins,
+					AllowCredentials: true,
+				})
+			}
 		},
 		Views: resources.Views,
 

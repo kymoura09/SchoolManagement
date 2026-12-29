@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/tenancy"
 )
 
 type LoginForm struct {
@@ -47,6 +48,7 @@ func Login(r *web.Request) *web.Response {
 
 	signedIn := models.CurrentUser(r)
 	if signedIn != nil {
+		tenancy.StampTokenVersion(r, signedIn)
 		if signedIn.MustChangePassword {
 			// Send to change-password page first; rotate temporary password.
 			return web.Redirect("/change-password")

@@ -18,6 +18,8 @@ type OnboardSchoolForm struct {
 	Name            string `json:"name"`
 	Jenjang         string `json:"jenjang"`
 	NPSN            string `json:"npsn"`
+	OperatorName    string `json:"operator_name"`
+	OperatorEmail   string `json:"operator_email"`
 	AdminPassword   string `json:"admin_password"`
 	PasswordConfirm string `json:"password_confirmation"`
 }
@@ -57,22 +59,50 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	user := models.CurrentUser(r)
-	if user == nil {
-		return web.Abort(401)
-	}
-
 	if form.PasswordConfirm != "" && form.PasswordConfirm != form.AdminPassword {
 		return web.Invalid("admin_password", "Konfirmasi kata sandi tidak sama.")
 	}
 
-	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN, form.AdminPassword)
-	if err != nil {
-		if conflict, ok := err.(*actions.NPSNConflictError); ok {
-			inertia.Flash(r, "toast", "NPSN "+conflict.Existing.NPSN+" sudah terdaftar. Silakan masuk atau klaim unit yang ada.")
+	user := models.CurrentUser(r)
+	var unit *models.SchoolUnit
+
+	// Signed-out flow: atomic public registration creates the primary operator.
+	if user == nil {
+		email := form.OperatorEmail
+		if email == "" {
+			email = form.NPSN + "@operator.sims.sch.id"
+		}
+		if exists, err := model.Query[models.User]().WhereEq("email", email).First(r); err == nil && exists.ID > 0 {
+			inertia.Flash(r, "toast", "Email operator sudah dipakai. Silakan masuk terlebih dahulu.")
 			return web.Redirect("/login")
 		}
-		return web.Invalid("npsn", err.Error())
+		result, regErr := actions.RegisterSchool(r, actions.RegisterSchoolInput{
+			Name:          form.Name,
+			Jenjang:       models.Jenjang(form.Jenjang),
+			NPSN:          form.NPSN,
+			OperatorEmail: email,
+			OperatorName:  form.OperatorName,
+			AdminPassword: form.AdminPassword,
+		})
+		if regErr != nil {
+			if conflict, ok := regErr.(*actions.NPSNConflictError); ok {
+				inertia.Flash(r, "toast", "NPSN "+conflict.Existing.NPSN+" sudah terdaftar. Silakan masuk atau klaim unit yang ada.")
+				return web.Redirect("/login")
+			}
+			return web.Invalid("npsn", regErr.Error())
+		}
+		unit = &result.Unit
+		operator := result.Operator
+		_ = auth.Login[models.User](r, &operator, false)
+	} else {
+		unit, err = actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN, form.AdminPassword)
+		if err != nil {
+			if conflict, ok := err.(*actions.NPSNConflictError); ok {
+				inertia.Flash(r, "toast", "NPSN "+conflict.Existing.NPSN+" sudah terdaftar. Silakan masuk atau klaim unit yang ada.")
+				return web.Redirect("/login")
+			}
+			return web.Invalid("npsn", err.Error())
+		}
 	}
 
 	tenancy.SetActiveUnit(r, unit)

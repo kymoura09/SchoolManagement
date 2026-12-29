@@ -2,7 +2,6 @@ package feature_test
 
 import (
 	"encoding/json/v2"
-	"net/url"
 	"testing"
 
 	"go.laravel.com/model"
@@ -15,17 +14,13 @@ import (
 func TestOnboardingCreatesTenantAndProfile(t *testing.T) {
 	client := tests.New(t)
 
-	user := models.User{Name: "Operator", Email: "operator@example.com", Password: "password", Role: models.RoleAdminUnit}
-	if err := model.Create(client.Context(), &user); err != nil {
-		t.Fatal(err)
-	}
-
-	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":           {"SD Negeri 1 Nusantara"},
-		"jenjang":        {"SD"},
-		"npsn":           {"01234567"},
-		"admin_password": {"secret123"},
-	}).AssertRedirect("/dashboard")
+	client.PostJSON("/api/registrations/school", map[string]any{
+		"name":           "SD Negeri 1 Nusantara",
+		"jenjang":        "SD",
+		"npsn":           "01234567",
+		"operator_email": "operator@example.com",
+		"admin_password": "secret123",
+	}).AssertStatus(201)
 
 	unit, err := model.Query[models.SchoolUnit]().WhereEq("npsn", "01234567").First(client.Context())
 	if err != nil {
@@ -48,28 +43,28 @@ func TestOnboardingCreatesTenantAndProfile(t *testing.T) {
 func TestOnboardingRejectsInvalidNPSN(t *testing.T) {
 	client := tests.New(t)
 
-	user := models.User{Name: "Operator", Email: "operator@example.com", Password: "password"}
-	_ = model.Create(client.Context(), &user)
-
-	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":    {"SD Negeri 1"},
-		"jenjang": {"SD"},
-		"npsn":    {"12345"},
-	}).AssertInvalid("npsn")
+	res := client.PostJSON("/api/registrations/school", map[string]any{
+		"name":           "SD Negeri 1",
+		"jenjang":        "SD",
+		"npsn":           "12345",
+		"operator_email": "operator@example.com",
+		"admin_password": "secret123",
+	})
+	if res.Status != 422 {
+		t.Fatalf("expected 422 for invalid NPSN, got %d", res.Status)
+	}
 }
 
 func TestOnboardingSMKEnablesConditionalModules(t *testing.T) {
 	client := tests.New(t)
 
-	user := models.User{Name: "Operator", Email: "smk@example.com", Password: "password"}
-	_ = model.Create(client.Context(), &user)
-
-	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":           {"SMK Negeri 1"},
-		"jenjang":        {"SMK"},
-		"npsn":           {"00000001"},
-		"admin_password": {"secret123"},
-	}).AssertRedirect("/dashboard")
+	client.PostJSON("/api/registrations/school", map[string]any{
+		"name":           "SMK Negeri 1",
+		"jenjang":        "SMK",
+		"npsn":           "00000001",
+		"operator_email": "smk@example.com",
+		"admin_password": "secret123",
+	}).AssertStatus(201)
 
 	unit, err := model.Query[models.SchoolUnit]().WhereEq("npsn", "00000001").First(client.Context())
 	if err != nil {

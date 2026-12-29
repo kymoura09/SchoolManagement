@@ -269,8 +269,8 @@ type AuditLog struct {
 	EntityType string                  `json:"entity_type"`
 	EntityID   *int64                  `json:"entity_id"`
 	Summary    string                  `json:"summary"`
-	Before     db.JSON[map[string]any] `json:"before_json"`
-	After      db.JSON[map[string]any] `json:"after_json"`
+	Before     db.JSON[map[string]any] `json:"before_json" db:"before_json"`
+	After      db.JSON[map[string]any] `json:"after_json" db:"after_json"`
 	IPAddress  *string                 `json:"ip_address"`
 	UserAgent  *string                 `json:"user_agent"`
 	RequestID  *string                 `json:"request_id"`

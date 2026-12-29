@@ -179,9 +179,8 @@
         <div id="app"></div>
         <script>
             // ===== Konfigurasi deploy =====
-            const API_BASE = window.SIMS_API_BASE || 'https://too-unity-minimize-designing.trycloudflare.com';
-            const CONNECT_URL = API_BASE + '/connect?return_to=' + encodeURIComponent(window.location.origin + window.location.pathname);
-            const TOKEN_KEY = 'sims_token';
+            const API_BASE = (window.SIMS_API_BASE || window.location.origin).replace(/\/$/, '');
+                        const TOKEN_KEY = 'sims_token';
             const UNIT_KEY = 'sims_unit_id';
 
             // ===== State & helpers =====
@@ -227,19 +226,8 @@
             function rupiah(n) { return 'Rp' + Number(n ?? 0).toLocaleString('id-ID'); }
             function badge(tone, text) { return `<span class="badge ${tone}">${esc(text)}</span>`; }
 
-            // ===== Auth flow: token dari /connect (URL fragment) =====
-            function readFragmentToken() {
-                const h = window.location.hash.replace(/^#/, '');
-                if (!h) return '';
-                return new URLSearchParams(h).get('token') || '';
-            }
-
+            // ===== Auth flow: Bearer token diterbitkan backend SIMS (/api/auth/token) =====
             async function boot() {
-                const fromFragment = readFragmentToken();
-                if (fromFragment) {
-                    setToken(fromFragment);
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
-                }
                 if (!token()) { render(); return; }
 
                 try {
@@ -374,24 +362,47 @@
                         <div class="box">
                             <div class="hero"><div class="logo"><img src="assets/logo-sims-192.png" alt="Logo SIMS" /></div><div><h1>SIMS</h1><p class="muted">Sistem Informasi Manajemen Sekolah</p></div></div>
                             <div class="card" style="box-shadow:none;border-color:#e2e8f0">
-                                <h2>Hubungkan ke Backend SIMS</h2>
-                                <p class="hint">Portal ini berjalan statis di GitHub Pages. Masuk melalui halaman aman backend untuk mendapatkan token akses (disimpan sebagai Bearer token di browser ini).</p>
-                                <a class="btn primary" style="width:100%" href="${esc(CONNECT_URL)}">Masuk &amp; Dapatkan Token</a>
-                                <div style="margin-top:12px" class="row">
-                                    <label class="field span-2"><span>Tempel Token Manual (opsional)</span><input id="manual-token" placeholder="sims-..." /></label>
-                                    <button class="btn ghost span-2" id="use-manual">Pakai Token</button>
-                                </div>
+                                <h2>Masuk ke SIMS</h2>
+                                <p class="hint">Gunakan akun yang dibuat Operator Sekolah. Tidak ada akun murid/orang tua dan tidak ada lupa password mandiri — hubungi Operator Sekolah untuk reset sandi.</p>
+                                <form id="login-form" class="row">
+                                    <label class="field span-2"><span>Email</span><input id="login-email" type="email" autocomplete="username" placeholder="operator@sekolah.sch.id" required /></label>
+                                    <label class="field span-2"><span>Kata Sandi</span><input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required /></label>
+                                    <button class="btn primary span-2" type="submit" style="width:100%">Masuk</button>
+                                </form>
+                                <div id="login-error" class="hint" style="color:#b91c1c;display:none"></div>
                             </div>
                         </div>
                     </div>`;
             }
 
             function attachAuth() {
-                const btn = document.getElementById('use-manual');
-                if (btn) btn.onclick = () => {
-                    const v = document.getElementById('manual-token').value.trim();
-                    if (!v) return toast('Token kosong.', 'err');
-                    setToken(v); boot();
+                const form = document.getElementById('login-form');
+                if (!form) return;
+                form.onsubmit = async (ev) => {
+                    ev.preventDefault();
+                    const errEl = document.getElementById('login-error');
+                    errEl.style.display = 'none';
+                    const email = document.getElementById('login-email').value.trim();
+                    const password = document.getElementById('login-password').value;
+                    try {
+                        const res = await fetch(API_BASE + '/api/auth/token', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                            body: JSON.stringify({ email, password }),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok || !data.token) {
+                            throw new Error(data.message || 'Email atau kata sandi tidak sesuai.');
+                        }
+                        setToken(data.token);
+                        if (data.must_change_password) {
+                            toast('Kata sandi sementara: segera ganti melalui profil.', 'err');
+                        }
+                        await boot();
+                    } catch (e) {
+                        errEl.textContent = e.message || 'Gagal masuk.';
+                        errEl.style.display = 'block';
+                    }
                 };
             }
 

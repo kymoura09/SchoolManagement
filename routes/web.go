@@ -9,7 +9,6 @@ import (
 	"go.laravel.com/web"
 
 	authh "app/handlers/auth"
-	"app/handlers/connect"
 	"app/handlers/dashboard"
 	"app/handlers/erapor"
 	"app/handlers/finance"
@@ -25,7 +24,7 @@ import (
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
-	// Seeds the session + XSRF cookie for the cross-origin SPA (GitHub Pages).
+	// Seeds the session + XSRF cookie for the same-origin web client.
 	route.Get("/csrf-cookie", func(r *web.Request) *web.Response {
 		return web.NoContent()
 	})
@@ -40,16 +39,14 @@ func Web(route *routing.Router, cfg *config.Config) {
 	guest := route.Middleware(auth.RedirectIfAuthenticated{})
 	guest.Get("/login", authh.ShowLogin)
 	guest.Post("/login", authh.Login)
+	guest.Get("/onboarding", onboarding.Show)
+	guest.Post("/onboarding", onboarding.Store)
 
-	route.Get("/connect", connect.Show)
-	route.Post("/connect", connect.Store)
-
-	authed := route.Middleware(auth.Authenticate{})
+	authed := route.Middleware(auth.Authenticate{}, web.MiddlewareFunc(tenancy.CheckTokenVersion))
 	authed.Post("/logout", authh.Logout)
 	authed.Get("/change-password", authh.ShowChangePassword)
 	authed.Post("/change-password", authh.ChangePassword)
-	authed.Get("/onboarding", onboarding.Show).Middleware(tenancy.GuestOnboarding{})
-	authed.Post("/onboarding", onboarding.Store).Middleware(tenancy.GuestOnboarding{})
+	authed.Get("/units/new", onboarding.Show)
 	authed.Post("/units/{unit}/switch", onboarding.Switch)
 
 	app := authed.Middleware(web.MiddlewareFunc(tenancy.ResolveUnit), tenancy.RequireUnit{})

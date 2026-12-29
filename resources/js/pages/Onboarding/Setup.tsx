@@ -32,6 +32,8 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
         name: '',
         jenjang: 'SD',
         npsn: '',
+        operator_name: '',
+        operator_email: '',
         admin_password: '',
         password_confirmation: '',
     });
@@ -147,6 +149,29 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                     placeholder="01234567"
                                     required
                                     className="font-mono tracking-widest"
+                                />
+                            </Field>
+
+                            <Field label="Nama Operator Utama" error={errors.operator_name}>
+                                <Input
+                                    value={data.operator_name}
+                                    onChange={(e) => setData('operator_name', e.target.value)}
+                                    placeholder="Kepala TU / Operator (opsional — default otomatis)"
+                                />
+                            </Field>
+
+                            <Field
+                                label="Email Operator Utama"
+                                error={errors.operator_email}
+                                hint="Dipakai untuk masuk pertama kali. Akun ini menjadi Operator Unit (ktu_operator) di unit ini."
+                            >
+                                <Input
+                                    type="email"
+                                    value={data.operator_email}
+                                    onChange={(e) => setData('operator_email', e.target.value)}
+                                    placeholder="operator@sekolah.sch.id"
+                                    required
+                                    autoComplete="username"
                                 />
                             </Field>
 

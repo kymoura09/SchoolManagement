@@ -57,9 +57,67 @@ func (f *OnboardSchoolForm) Rules() validation.Rules {
 	)
 }
 
-// OnboardSchool creates a school unit via the REST API and returns its profile
-// including the permanent Dapodik-style registration code. A duplicate NPSN
-// returns 409 and points the caller to the login/claim flow.
+type RegisterSchoolForm struct {
+	Name          string `json:"name"`
+	Jenjang       string `json:"jenjang"`
+	NPSN          string `json:"npsn"`
+	OperatorEmail string `json:"operator_email"`
+	OperatorName  string `json:"operator_name"`
+	AdminPassword string `json:"admin_password"`
+}
+
+func (f *RegisterSchoolForm) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Name, rule.Required, rule.Max(160)),
+		rule.Field(&f.Jenjang, rule.Required, rule.In("SD", "SMP", "SMA", "SMK")),
+		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`)),
+		rule.Field(&f.OperatorEmail, rule.Required, rule.Email),
+		rule.Field(&f.AdminPassword, rule.Required, rule.Min(8)),
+	)
+}
+
+// RegisterSchool is the atomic Dapodik-style school registration endpoint.
+// It creates the unit, issues the permanent registration code, creates the
+// primary operator account, enables per-jenjang module gates and writes the
+// audit log in one transaction. Duplicate NPSN → 409 login_or_claim.
+func RegisterSchool(r *web.Request) *web.Response {
+	form, err := r.Validate[RegisterSchoolForm]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	result, err := actions.RegisterSchool(r, actions.RegisterSchoolInput{
+		Name:          form.Name,
+		Jenjang:       models.Jenjang(form.Jenjang),
+		NPSN:          form.NPSN,
+		OperatorEmail: form.OperatorEmail,
+		OperatorName:  form.OperatorName,
+		AdminPassword: form.AdminPassword,
+	})
+	if err != nil {
+		if conflict, ok := err.(*actions.NPSNConflictError); ok {
+			return web.JSON(map[string]any{
+				"message":     "NPSN sudah terdaftar. Silakan masuk atau klaim unit yang ada.",
+				"npsn":        conflict.Existing.NPSN,
+				"action":      "login_or_claim",
+				"redirect_to": "/login",
+			}).WithStatus(409)
+		}
+		return web.Invalid("npsn", err.Error())
+	}
+
+	return web.JSON(map[string]any{
+		"unit":              result.Unit,
+		"registration_code": result.RegistrationCode,
+		"operator": map[string]any{
+			"id":    result.Operator.ID,
+			"name":  result.Operator.Name,
+			"email": result.Operator.Email,
+		},
+	}).WithStatus(201)
+}
+
+// OnboardSchool keeps the legacy authenticated onboarding path working.
 func OnboardSchool(r *web.Request) *web.Response {
 	form, err := r.Validate[OnboardSchoolForm]()
 	if err != nil {

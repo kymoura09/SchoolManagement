@@ -36,12 +36,13 @@ func TestOnboardingIssuesRegistrationCode(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":           {"SD Negeri 9"},
-		"jenjang":        {"SD"},
-		"npsn":           {"01999999"},
-		"admin_password": {"rahasia123"},
-	}).AssertRedirect("/dashboard")
+	client.PostJSON("/api/registrations/school", map[string]any{
+		"name":           "SD Negeri 9",
+		"jenjang":        "SD",
+		"npsn":           "01999999",
+		"operator_email": "operator9@example.com",
+		"admin_password": "rahasia123",
+	}).AssertStatus(201)
 
 	unit, err := model.Query[models.SchoolUnit]().WhereEq("npsn", "01999999").First(client.Context())
 	if err != nil {

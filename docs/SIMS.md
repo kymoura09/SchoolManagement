@@ -124,14 +124,14 @@ docs/SIMS.md               dokumentasi ini
 | POST | `/api/whatsapp/{config,logs/resend}` | `handlers/api` | gateway & resend log |
 | POST | `/api/smk/placements` | `handlers/api` | penempatan PKL (hanya SMK) |
 
-Autentikasi API memakai **Bearer token** (`Authorization: Bearer sims-...`) yang dibuat lewat halaman web `/connect` (alur GitHub Pages). Token memakai personal access tokens (`m.Tokens = true`). Header opsional `X-Unit-Id` menentukan unit aktif; super admin otomatis memakai unit pertama. CORS dikonfigurasi untuk origin `https://kymoura09.github.io` dengan kredensial.
+Autentikasi API memakai **Bearer token** (`Authorization: Bearer sims-...`) yang diterbitkan backend SIMS lewat `POST /api/auth/token` (email + kata sandi). Token memakai personal access tokens (`m.Tokens = true`); reset password menaikkan `token_version` dan mencabut token lama (`auth.RevokeAllTokens`). Header opsional `X-Unit-Id` menentukan unit aktif; super admin otomatis memakai unit pertama. CORS/origin diatur lewat env `APP_ORIGIN` / `ALLOWED_ORIGINS` (tanpa hardcode host tunnel).
 
 ### GitHub Pages (SPA statis)
 
 - `index.html` di root repo = portal SPA statis yang menyajikan seluruh modul (Dashboard, Master Data, SPMB, Kesiswaan, E-Rapor, Keuangan, WhatsApp, SMK) dengan styling Dark Slate / Emerald / Gold.
-- Login: tombol **Masuk & Dapatkan Token** → `/connect` di backend → redirect kembali ke Pages dengan `#token=...` (disimpan di `localStorage`, tidak pernah dikirim ke server).
+- Login: form email + kata sandi di portal → `POST /api/auth/token` di backend → token Bearer disimpan di `localStorage` (tidak ada `/connect`, tanpa open redirect).
 - Backend API (tunnel publik) dikonfigurasi lewat `window.SIMS_API_BASE` di `index.html`.
-- Hasil verifikasi: Pages memuat SPA, alur `/connect` → token → Dashboard menampilkan data unit `SMK Negeri 1 Nusantara` tanpa console error.
+- Hasil verifikasi: portal memuat SPA, alur login → token → Dashboard menampilkan data unit tanpa console error.
 
 ### Web (Inertia + form)
 

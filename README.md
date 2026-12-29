@@ -41,9 +41,11 @@ Aplikasi web **Sistem Informasi Manajemen Sekolah (SIMS)** terpadu dan *multi-te
 | **SMA** | E–F | + Peminatan / mapel pilihan, BK | `pkl_bkk` SMK tersembunyi (label opsional “Magang & Riset”) |
 | **SMK** | E–F | + Konsentrasi Keahlian, PKL/Prakerin, BKK | `waka_humas` menaungi PKL/BKK; `kepala_lab_perpus` → Kepala Bengkel/Lab (TEFA/UKK) |
 
+- **Autentikasi backend sendiri** — `POST /api/auth/token` (email + kata sandi) menerbitkan Bearer token `sims-`; sesi dilindungi `token_version`. **Tidak ada** handshake `/connect` atau tunnel Cloudflare. Origin CORS diatur lewat env `APP_ORIGIN` / `ALLOWED_ORIGINS`. Detail: [`docs/auth-refactor.md`](docs/auth-refactor.md).
+
 ## Model Registrasi & Akun 3-Tier (Gaya Dapodik)
 
-- **Registrasi Sekolah (`/onboarding`)** — Nama Sekolah, **NPSN 8 digit unik**, **Jenjang (SD/SMP/SMA/SMK)**, dan **Password Admin/Operator Awal** (hash bcrypt). Sistem menerbitkan **Kode Registrasi Permanen** `SIMS-<JENJANG>-<NPSN>-<SUFFIX>` (tidak berubah antar tahun ajaran), mencatat audit log, mengaktifkan gating modul per jenjang, dan mengembalikan **409 `login_or_claim`** bila NPSN sudah terdaftar.
+- **Registrasi Sekolah (`/onboarding`)** — Nama Sekolah, **NPSN 8 digit unik**, **Jenjang (SD/SMP/SMA/SMK)**, **Email Operator Utama**, dan **Password Admin/Operator Awal** (hash bcrypt). `POST /api/registrations/school` menjalankan **satu transaksi atomik**: menerbitkan **Kode Registrasi Permanen** `SIMS-<JENJANG>-<NPSN>-<SUFFIX>`, membuat akun operator utama (`ktu_operator`), mengaktifkan gating modul per jenjang, dan menulis `audit_logs`. NPSN duplikat → **409 `login_or_claim`**.
 - **Tanpa akun siswa / orang tua** — tidak ada self-signup atau kredensial murid/wali; data mereka hanya master data (E-Rapor, SPMB, presensi, SPP/WA).
 - **3 tier akun**: `yayasan` (pengawas multi-unit), `operator` (kelola akun/jabatan/reset password staf di unit NPSN-nya), `guru` (login dari akun yang dibuat operator).
 - **Reset password oleh operator** (`POST /api/users/{user}/reset-password`) — tanpa email/SMS OTP: verifikasi unit sama, tolak lintas NPSN, naikkan `token_version` + cabut token lama, set `must_change_password`, tulis `password_reset_logs` + `audit_logs`. Di `/login` tidak ada lupa password mandiri (hubungi Operator Sekolah).
@@ -158,7 +160,7 @@ go vet ./...
 
 - Binary dibangun dengan `go build -o storage/framework/app.exe .` lalu `.\storage\framework\app.exe serve --host=127.0.0.1 --port=8100`.
 - Portal statis (GitHub Pages) memakai `index.html` di root; backend API diatur lewat `window.SIMS_API_BASE`.
-- Masuk dari GitHub Pages: klik *Masuk & Dapatkan Token* → halaman `/connect` → token Bearer disimpan di `localStorage`.
+- Masuk dari portal statis: form email + kata sandi → `POST /api/auth/token` (token Bearer diterbitkan backend SIMS sendiri, disimpan di `localStorage`). Tidak ada handshake `/connect` atau tunnel eksternal.
 
 ## Database & API Ringkas
 

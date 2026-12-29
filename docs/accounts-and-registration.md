@@ -1,3 +1,4 @@
+
 # SIMS — Registrasi Sekolah, Akun 3-Tier & Reset Password Operator
 
 Spesifikasi implementasi model operasional **gaya Dapodik** untuk SIMS multi-unit

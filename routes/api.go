@@ -14,7 +14,12 @@ import (
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
 
-	// SPA authentication for the GitHub Pages portal (personal access token).
+	// Public: school registration + email/password token sign-in (backend-issued
+	// tokens only; no external /connect tunnel handshake or third-party origin).
+	route.Post("/registrations/school", api.RegisterSchool)
+	route.Post("/auth/token", api.LoginToken)
+
+	// Bearer-token authentication for the same-origin web client.
 	route.Get("/me", api.Me).Middleware(auth.Authenticate{})
 
 	route.Post("/webhooks/whatsapp/{unit}", api.WhatsAppWebhook)
