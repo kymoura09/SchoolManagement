@@ -13,6 +13,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppLayout from '../../layouts/AppLayout';
 import { Badge, Button, Card, EmptyState, Field, Flash, Input, Select, Textarea } from '../../components/ui';
+import { AutosaveIndicator, DensitySwitcher, GlassTabs } from '../../components/Glass';
 import type {
     AcademicYear,
     AssessmentScore,
@@ -45,11 +46,23 @@ const statusTone: Record<string, string> = {
     published: 'emerald',
 };
 
-const transitions: Record<string, { next: string; label: string; icon: typeof Send; tone: string }[]> = {
+type TransitionStep = { next: string; label: string; icon: typeof Send; tone: string };
+
+const twoStepTransitions: Record<string, TransitionStep[]> = {
     draft: [{ next: 'submit', label: 'Submit ke Wali Kelas', icon: Send, tone: 'gold' }],
     submitted: [{ next: 'verify', label: 'Verifikasi', icon: ClipboardCheck, tone: 'navy' }],
     verified: [{ next: 'lock', label: 'Lock / Publikasikan', icon: Lock, tone: 'primary' }],
 };
+
+// SD / rombel guru tunggal: Guru Kelas -> Kepala Sekolah (Draft -> Verified -> Locked)
+const directClassTeacherTransitions: Record<string, TransitionStep[]> = {
+    draft: [{ next: 'verify', label: 'Verifikasi (Guru Kelas)', icon: ClipboardCheck, tone: 'navy' }],
+    verified: [{ next: 'lock', label: 'Lock / Publikasikan', icon: Lock, tone: 'primary' }],
+};
+
+const transitionModeFor = (unit: SchoolUnit) => (unit.jenjang === 'SD' ? 'direct_class_teacher' : 'two_step');
+const transitionsFor = (unit: SchoolUnit) =>
+    transitionModeFor(unit) === 'direct_class_teacher' ? directClassTeacherTransitions : twoStepTransitions;
 
 const dimensions = [
     'Keimanan & Ketakwaan',
@@ -76,6 +89,9 @@ export default function EraporIndex(props: Props) {
     const [koku, setKoku] = useState({ student_id: students[0]?.id ?? 0, theme: '', project_name: '', dimensions: [] as string[], strengths: '', improvement_areas: '', narrative: '' });
     const [autoNarrative, setAutoNarrative] = useState('');
     const [savingScore, setSavingScore] = useState<string | null>(null);
+    const [density, setDensity] = useState<'compact' | 'comfortable'>('compact');
+    const transitions = transitionsFor(unit);
+    const transitionMode = transitionModeFor(unit);
     const saveTimer = useRef<number | null>(null);
 
     const subjectObjectives = useMemo(() => objectives.filter((o) => o.subject_id === subjectId), [objectives, subjectId]);
@@ -158,29 +174,31 @@ export default function EraporIndex(props: Props) {
                     <h1 className="text-2xl font-extrabold tracking-tight text-strong">E-Rapor</h1>
                     <p className="text-sm text-muted">Intrakurikuler per Tujuan Pembelajaran · Kokurikuler naratif · State machine rapor</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                     {autosave !== 'idle' && (
-                        <Badge tone={autosave === 'saving' ? 'gold' : 'emerald'} dot>
-                            {autosave === 'saving' ? 'Menyimpan...' : 'Tersimpan otomatis'}
-                        </Badge>
+                        <AutosaveIndicator state={autosave === 'saving' ? 'saving' : 'saved'} />
                     )}
-                    <div className="flex rounded-xl border border-subtle bg-[var(--surface-subtle)] p-1">
-                        {[
-                            ['intra', 'Intrakurikuler'],
-                            ['koku', 'Kokurikuler'],
-                            ['rapor', 'Status Rapor'],
-                        ].map(([key, label]) => (
-                            <button
-                                key={key}
-                                onClick={() => setTab(key as typeof tab)}
-                                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                                    tab === key ? 'bg-[var(--accent)] text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
-                                }`}
-                            >
-                                {label}
-                            </button>
-                        ))}
-                    </div>
+                    <GlassTabs
+                        idPrefix="erapor-tabs"
+                        value={tab}
+                        onChange={(v) => setTab(v as typeof tab)}
+                        tabs={[
+                            { value: 'intra', label: 'Intrakurikuler' },
+                            { value: 'koku', label: 'Kokurikuler' },
+                            { value: 'rapor', label: 'Rekap & Cetak' },
+                        ]}
+                    />
+                    {tab === 'intra' && (
+                        <DensitySwitcher
+                            groupId="erapor-density"
+                            value={density}
+                            onChange={(v) => setDensity(v as 'compact' | 'comfortable')}
+                            options={[
+                                { value: 'compact', label: 'Padat' },
+                                { value: 'comfortable', label: 'Nyaman' },
+                            ]}
+                        />
+                    )}
                 </div>
             </div>
 
@@ -207,7 +225,7 @@ export default function EraporIndex(props: Props) {
                                 description="Tambahkan murid dan Tujuan Pembelajaran pada mapel ini terlebih dahulu."
                             />
                         ) : (
-                            <div className="sims-scroll overflow-x-auto">
+                            <div className="sims-glass-table sims-scroll overflow-x-auto">
                                 <table className="w-full min-w-[720px] border-collapse text-sm">
                                     <thead className="sticky top-0 bg-[var(--surface-card)]">
                                         <tr className="border-b border-subtle text-[11px] uppercase tracking-wider text-muted">
@@ -228,7 +246,7 @@ export default function EraporIndex(props: Props) {
                                             const scored = studentScores.filter(Boolean) as AssessmentScore[];
                                             const avg = scored.length ? Math.round(scored.reduce((a, b) => a + num(b.final_score), 0) / scored.length) : null;
                                             return (
-                                                <tr key={student.id} className="border-b border-subtle last:border-0">
+                                                <tr key={student.id} className={`border-b border-subtle last:border-0 ${density === "compact" ? "sims-row-compact" : "sims-row-comfortable"}`}>
                                                     <td className="sticky left-0 z-10 bg-[var(--surface-card)] px-3 py-2 font-medium text-strong">
                                                         <span className="block">{student.name}</span>
                                                         <span className="block text-[10px] font-normal text-faint">{student.nisn ?? '-'}</span>
@@ -388,7 +406,14 @@ export default function EraporIndex(props: Props) {
 
             {/* -------- Status rapor (state machine) -------- */}
             {tab === 'rapor' && (
-                <Card title="State Machine Rapor" subtitle="Draft → Submitted (Guru Mapel) → Verified (Wali Kelas) → Locked/Published">
+                <Card
+                    title={transitionMode === 'direct_class_teacher' ? 'State Machine Rapor (Guru Kelas)' : 'State Machine Rapor'}
+                    subtitle={
+                        transitionMode === 'direct_class_teacher'
+                            ? 'Draft → Verified (Guru Kelas) → Locked/Published — mode rombel guru tunggal SD'
+                            : 'Draft → Submitted (Guru Mapel) → Verified (Wali Kelas) → Locked/Published'
+                    }
+                >
                     {reports.length === 0 ? (
                         <EmptyState
                             icon={<FileText className="size-5" />}

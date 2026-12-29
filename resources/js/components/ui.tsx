@@ -1,5 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { EASE_OUT } from './Glass';
 
 /* ------------------------------------------------------------------
    Primitives — token-bound (light/dark via CSS variables)
@@ -81,9 +83,10 @@ export function Button({
     size = 'md',
     ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'gold' | 'ghost'; size?: 'sm' | 'md' }) {
+    const reduce = useReducedMotion();
     const variants: Record<string, string> = {
-        primary: 'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]',
-        secondary: 'border border-subtle bg-[var(--surface-subtle)] text-strong hover:bg-[var(--surface-muted)]',
+        primary: 'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] shadow-[0_8px_20px_-8px_var(--accent-glow)]',
+        secondary: 'border border-subtle bg-[var(--surface-subtle)] text-strong hover:bg-[var(--surface-muted)] backdrop-blur-xl',
         danger: 'bg-[var(--status-danger)] text-white hover:opacity-90',
         gold: 'bg-[var(--gold)] text-slate-900 hover:brightness-95',
         ghost: 'text-body hover:bg-[var(--surface-muted)]',
@@ -93,12 +96,14 @@ export function Button({
         md: 'px-4 py-2 text-sm',
     };
     return (
-        <button
-            {...props}
+        <motion.button
+            {...(props as React.ComponentProps<typeof motion.button>)}
+            whileTap={reduce || props.disabled ? undefined : { scale: 0.98 }}
+            transition={{ duration: 0.15, ease: EASE_OUT }}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${props.className ?? ''}`}
         >
             {children}
-        </button>
+        </motion.button>
     );
 }
 
@@ -110,10 +115,23 @@ const badgeTones: Record<string, string> = {
     navy: 'bg-[var(--status-info-soft)] text-[var(--status-info)]',
 };
 
-export function Badge({ children, tone = 'slate', dot = false }: { children: ReactNode; tone?: string; dot?: boolean }) {
+export function Badge({
+    children,
+    tone = 'slate',
+    dot = false,
+    className = '',
+}: {
+    children: ReactNode;
+    tone?: string;
+    dot?: boolean | 'live';
+    className?: string;
+}) {
     return (
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${badgeTones[tone] ?? badgeTones.slate}`}>
-            {dot && <span className="size-1.5 rounded-full bg-current" />}
+        <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${badgeTones[tone] ?? badgeTones.slate} ${className}`}
+        >
+            {dot === 'live' && <span className="sims-live-dot bg-current" aria-hidden="true" />}
+            {dot === true && <span className="size-1.5 rounded-full bg-current" />}
             {children}
         </span>
     );
@@ -122,13 +140,15 @@ export function Badge({ children, tone = 'slate', dot = false }: { children: Rea
 /** Jenjang badge — SD blue, SMP violet, SMA teal, SMK amber. */
 export function JenjangBadge({ jenjang, className = '' }: { jenjang: string; className?: string }) {
     const styles: Record<string, string> = {
-        SD: 'bg-[#2563eb]/12 text-[#2563eb]',
-        SMP: 'bg-[#7c3aed]/12 text-[#7c3aed]',
-        SMA: 'bg-[#0d9488]/12 text-[#0d9488]',
-        SMK: 'bg-[#b45309]/14 text-[#b45309]',
+        SD: 'bg-[var(--jenjang-sd)]/12 text-[var(--jenjang-sd)] ring-1 ring-[var(--jenjang-sd)]/20',
+        SMP: 'bg-[var(--jenjang-smp)]/12 text-[var(--jenjang-smp)] ring-1 ring-[var(--jenjang-smp)]/20',
+        SMA: 'bg-[var(--jenjang-sma)]/12 text-[var(--jenjang-sma)] ring-1 ring-[var(--jenjang-sma)]/20',
+        SMK: 'bg-[var(--jenjang-smk)]/16 text-[var(--jenjang-smk)] ring-1 ring-[var(--gold-bright)]/35',
     };
     return (
-        <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${styles[jenjang] ?? styles.SD} ${className}`}>
+        <span
+            className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${styles[jenjang] ?? styles.SD} ${className}`}
+        >
             {jenjang}
         </span>
     );

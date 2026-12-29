@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import AppLayout from '../layouts/AppLayout';
 import { AiSummaryBar, KpiCard, Sparkline, type KpiCardProps } from '../components/DashboardWidgets';
-import { Badge, Card, Flash } from '../components/ui';
+import { GlassModal, LivePulseDot, Reveal } from '../components/Glass';
+import { Badge, Button, Card, Flash } from '../components/ui';
+import { useState } from 'react';
 import type { AcademicYear, AuthUser, SchoolUnit, Student } from '../types/sims';
 
 interface QueueItem {
@@ -70,6 +72,7 @@ function greetingFor(name?: string) {
 }
 
 export default function Dashboard({ unit, units, students, auth, summary, queue, aiLines, role: _role, roleLabel, widgets, setup, setupDone }: Props) {
+    const [queueModal, setQueueModal] = useState<QueueItem | null>(null);
     const attendancePct = summary.students > 0 ? Math.round((summary.attendance_today / summary.students) * 100) : 0;
     const collectionPct = summary.invoices > 0 ? Math.round(((summary.invoices - summary.unpaid_invoices) / summary.invoices) * 100) : 0;
 
@@ -171,7 +174,9 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
             {/* KPI — maksimal 4 */}
             <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {visibleKpis.slice(0, 4).map((kpi, i) => (
-                    <KpiCard key={i} {...kpi} />
+                    <Reveal key={i} delay={i * 0.05}>
+                        <KpiCard {...kpi} />
+                    </Reveal>
                 ))}
             </div>
 
@@ -199,7 +204,7 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                                     return (
                                         <li key={item.id}>
                                             <button
-                                                onClick={() => router.visit(item.href)}
+                                                onClick={() => setQueueModal(item)}
                                                 className="group flex w-full items-center gap-3 rounded-xl border border-subtle bg-[var(--surface-subtle)] px-4 py-3 text-left transition hover:bg-[var(--surface-muted)]"
                                             >
                                                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-card)] text-muted ring-1 ring-[var(--border-subtle)]">
@@ -276,6 +281,39 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                     </ul>
                 </Card>
             )}
+            <GlassModal
+                open={queueModal !== null}
+                onClose={() => setQueueModal(null)}
+                title={queueModal?.title ?? ""}
+                subtitle={queueModal?.detail}
+                size="sm"
+                footer={
+                    <>
+                        <Button type="button" variant="secondary" size="sm" onClick={() => setQueueModal(null)}>
+                            Nanti
+                        </Button>
+                        <Button
+                            type="button"
+                            size="sm"
+                            onClick={() => {
+                                const href = queueModal?.href ?? "/dashboard";
+                                setQueueModal(null);
+                                router.visit(href);
+                            }}
+                        >
+                            Tindak lanjut
+                        </Button>
+                    </>
+                }
+            >
+                <div className="flex items-center gap-2">
+                    <LivePulseDot tone="gold" />
+                    <p className="text-sm text-body">
+                        Item ini menunggu tindakan Anda di modul {queueModal?.kind ?? "terkait"}. Buka halaman untuk
+                        memprosesnya.
+                    </p>
+                </div>
+            </GlassModal>
         </AppLayout>
     );
 }

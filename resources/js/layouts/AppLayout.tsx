@@ -18,10 +18,12 @@ import {
     UserCheck,
     X,
 } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTheme } from '../lib/theme';
 import type { AbilityMap, AuthUser, MenuItem, SchoolUnit, Student } from '../types/sims';
 import CommandPalette from '../components/CommandPalette';
+import { AmbientCanvas, EASE_OUT } from '../components/Glass';
 import { JenjangBadge } from '../components/ui';
 
 interface SharedProps {
@@ -135,7 +137,7 @@ export default function AppLayout({
     const canSwitch = isSuper && (units?.length ?? 0) > 0;
 
     return (
-        <div className="flex min-h-screen bg-[var(--surface-canvas)] text-body">
+        <AmbientCanvas className="flex text-body">
             {/* Mobile backdrop */}
             {mobileOpen && (
                 <div className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden" onClick={() => setMobileOpen(false)} />
@@ -196,14 +198,19 @@ export default function AppLayout({
                                             key={item.href}
                                             href={item.href}
                                             title={collapsed ? item.label : undefined}
-                                            className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium transition ${
-                                                active
-                                                    ? 'bg-[#2e7d32] text-white'
-                                                    : 'text-slate-300 hover:bg-slate-700/60 hover:text-white'
+                                            className={`relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium transition ${
+                                                active ? 'text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'
                                             } ${collapsed ? 'justify-center' : ''}`}
                                         >
-                                            <Icon className="size-[18px] shrink-0" />
-                                            {!collapsed && <span className="truncate">{item.label}</span>}
+                                            {active && (
+                                                <motion.span
+                                                    layoutId="nav-active-pill"
+                                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                                    className="absolute inset-0 rounded-xl bg-[var(--accent)] shadow-[0_10px_24px_-10px_var(--accent-glow)] ring-1 ring-white/10"
+                                                />
+                                            )}
+                                            <Icon className="relative z-10 size-[18px] shrink-0" />
+                                            {!collapsed && <span className="relative z-10 truncate">{item.label}</span>}
                                         </Link>
                                     );
                                 })}
@@ -245,7 +252,7 @@ export default function AppLayout({
             {/* Main column */}
             <div className="flex min-w-0 flex-1 flex-col">
                 {/* Topbar — quiet chrome */}
-                <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-subtle bg-[var(--surface-card)]/90 px-3 backdrop-blur lg:px-6">
+                <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-white/10 bg-[var(--surface-card)]/70 px-3 backdrop-blur-xl lg:px-6">
                     <button
                         onClick={() => setMobileOpen(true)}
                         className="rounded-lg p-2 text-muted hover:bg-[var(--surface-muted)] lg:hidden"
@@ -279,7 +286,7 @@ export default function AppLayout({
                         {unitMenuOpen && canSwitch && units && (
                             <>
                                 <div className="fixed inset-0 z-40" onClick={() => setUnitMenuOpen(false)} />
-                                <div className="sims-animate-in absolute top-full left-0 z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-subtle bg-[var(--surface-card)] p-1.5 shadow-[var(--shadow-pop)]">
+                                <div className="sims-glass-heavy sims-animate-in absolute top-full left-0 z-50 mt-2 w-80 overflow-hidden p-1.5">
                                     <p className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-faint">
                                         Pindah Unit Sekolah
                                     </p>
@@ -331,10 +338,22 @@ export default function AppLayout({
                     </button>
                 </header>
 
-                <main className="sims-scroll flex-1 p-4 lg:p-6">{children}</main>
+                <main className="sims-scroll flex-1 p-4 lg:p-6">
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={url}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.25, ease: EASE_OUT }}
+                        >
+                            {children}
+                        </motion.div>
+                    </AnimatePresence>
+                </main>
             </div>
 
             <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} students={students} />
-        </div>
+        </AmbientCanvas>
     );
 }

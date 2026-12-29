@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import AppLayout from '../../layouts/AppLayout';
 import DataTable, { type Column } from '../../components/DataTable';
 import { Badge, Button, Card, Field, Flash, Input, Select } from '../../components/ui';
+import { NumberCounter, LivePulseDot } from '../../components/Glass';
 import type { SchoolUnit, WAGatewayConfig, WAMessageLog, WAMessageTemplate } from '../../types/sims';
 
 interface Props {
@@ -72,8 +73,9 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
             render: (l) => {
                 const meta = statusMeta[l.status] ?? { tone: 'slate', icon: Clock, label: l.status };
                 const Icon = meta.icon;
+                const live = l.status === 'delivered' || l.status === 'read' || l.status === 'sent';
                 return (
-                    <Badge tone={meta.tone}>
+                    <Badge tone={meta.tone} dot={live ? 'live' : false}>
                         <Icon className="size-3" /> {meta.label}
                     </Badge>
                 );
@@ -143,8 +145,13 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                                 <Icon className="size-4" />
                             </span>
                             <div>
-                                <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">{label}</p>
-                                <p className="text-lg font-extrabold tabular-nums text-strong">{countByStatus(key)}</p>
+                                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                    {label}
+                                    {(key === 'delivered' || key === 'read') && <LivePulseDot tone="emerald" />}
+                                </p>
+                                <p className="text-lg font-extrabold text-strong">
+                                    <NumberCounter value={countByStatus(key)} />
+                                </p>
                             </div>
                         </div>
                     );

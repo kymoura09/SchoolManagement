@@ -38,10 +38,10 @@ func Show(r *web.Request) *web.Response {
 	}
 
 	role := models.RoleAdminUnit
-	roleLabel := models.RoleLabels[role]
+	roleLabel := models.RoleLabelsFor(role, unit.Jenjang)
 	if user != nil {
 		role = user.Role
-		roleLabel = models.RoleLabels[user.Role]
+		roleLabel = models.RoleLabelsFor(user.Role, unit.Jenjang)
 	}
 
 	props := inertia.Props{

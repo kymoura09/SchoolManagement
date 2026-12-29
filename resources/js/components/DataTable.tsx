@@ -1,6 +1,7 @@
-import { ChevronDown, Download, Filter, Rows3, Search, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, Download, Filter, Search, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Button, EmptyState } from './ui';
+import { DensitySwitcher } from './Glass';
 
 export interface Column<T> {
     key: string;
@@ -134,7 +135,7 @@ export default function DataTable<T>({
     const rowPad = density === 'compact' ? 'py-1.5' : 'py-3';
 
     return (
-        <div className="sims-card overflow-hidden">
+        <div className="sims-glass-table overflow-hidden">
             {/* Toolbar */}
             <div className="flex flex-wrap items-center gap-2 border-b border-subtle px-4 py-3">
                 <div className="relative min-w-[180px] flex-1">
@@ -148,7 +149,7 @@ export default function DataTable<T>({
                 </div>
 
                 {savedViews.length > 0 && (
-                    <div className="flex items-center gap-1 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-1">
+                    <div className="sims-glass-pill flex items-center gap-1 p-1">
                         {savedViews.map((v) => (
                             <button
                                 key={v.id}
@@ -176,13 +177,15 @@ export default function DataTable<T>({
                     </button>
                 )}
 
-                <button
-                    onClick={() => setDensity(density === 'compact' ? 'comfortable' : 'compact')}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-subtle px-2.5 py-1.5 text-xs font-semibold text-muted hover:text-strong"
-                    title="Kepadatan baris"
-                >
-                    <Rows3 className="size-3.5" /> {density === 'compact' ? 'Rapat' : 'Nyaman'}
-                </button>
+                <DensitySwitcher
+                    groupId="datatable-density"
+                    value={density}
+                    onChange={(v) => setDensity(v as 'compact' | 'comfortable')}
+                    options={[
+                        { value: 'compact', label: 'Rapat' },
+                        { value: 'comfortable', label: 'Nyaman' },
+                    ]}
+                />
 
                 <Button type="button" size="sm" variant="secondary" onClick={exportCsv}>
                     <Download className="size-3.5" /> Ekspor

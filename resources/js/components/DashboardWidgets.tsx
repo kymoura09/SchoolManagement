@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Sparkles, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { NumberCounter, SpecularCard } from './Glass';
 
 export interface KpiCardProps {
     label: string;
@@ -19,15 +20,25 @@ const toneStyles: Record<string, string> = {
 };
 
 export function KpiCard({ label, value, hint, icon: Icon, tone = 'slate', delta }: KpiCardProps) {
+    const numeric = typeof value === 'number';
+    const pctMatch = typeof value === 'string' && /^(\d+(?:\.\d+)?)%$/.exec(value);
     return (
-        <div className="sims-card p-4">
+        <SpecularCard className="p-4">
             <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</p>
-                <span className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${toneStyles[tone]}`}>
+                <span className={`flex size-8 shrink-0 items-center justify-center rounded-xl backdrop-blur-sm ${toneStyles[tone]} ring-1 ring-inset ring-white/10`}>
                     <Icon className="size-4" />
                 </span>
             </div>
-            <p className="mt-2 text-2xl font-extrabold tabular-nums text-strong">{value}</p>
+            <div className="mt-2 text-2xl font-extrabold text-strong">
+                {numeric ? (
+                    <NumberCounter value={value as number} />
+                ) : pctMatch ? (
+                    <NumberCounter value={Number(pctMatch[1])} suffix="%" />
+                ) : (
+                    <span className="sims-num">{value}</span>
+                )}
+            </div>
             <div className="mt-1 flex items-center gap-2 text-xs text-muted">
                 {delta && (
                     <span
@@ -41,7 +52,7 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = 'slate', delta 
                 )}
                 {hint && <span className="truncate">{hint}</span>}
             </div>
-        </div>
+        </SpecularCard>
     );
 }
 
@@ -59,7 +70,7 @@ export function AiSummaryBar({
 }) {
     if (lines.length === 0) return null;
     return (
-        <div className="sims-animate-in relative overflow-hidden rounded-2xl border border-[var(--accent)]/25 bg-gradient-to-r from-[var(--accent-soft)] to-transparent p-4">
+        <div className="sims-animate-in relative overflow-hidden rounded-2xl border border-[var(--accent)]/25 bg-[var(--surface-card)] backdrop-blur-xl shadow-[var(--shadow-card),var(--glass-highlight)] p-4">
             <div className="flex items-start gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)]">
                     <Sparkles className="size-4.5" />

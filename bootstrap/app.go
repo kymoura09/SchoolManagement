@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"os"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -8,6 +10,7 @@ import (
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
 	"go.laravel.com/middleware"
+	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -17,9 +20,11 @@ import (
 	"app/jobs"
 	"app/listeners"
 	"app/models"
+	"app/rbac"
 	"app/resources"
 	"app/routes"
 	"app/services"
+	"app/tenancy"
 )
 
 func Options() laravel.Options {
@@ -38,15 +43,10 @@ func Options() laravel.Options {
 				ErrorPage: "Error",
 			})
 
-			if cfg.App.Env != config.Local && cfg.App.Env != config.Testing {
-				m.Replace(middleware.TrustHosts{
-					Hosts: []string{"localhost", "127.0.0.1", "*.trycloudflare.com", "*.loca.lt", "*.onrender.com", "*.fly.dev", "*.railway.app"},
-				})
-			}
-
 			// Cross-origin SPA support for the GitHub Pages portal.
 			m.Tokens = true
 			m.TokenPrefix = "sims-"
+			_, _ = os.Stderr.WriteString("MW_CALLED\n")
 			m.Replace(middleware.HandleCORS{
 				Paths:            []string{"api/*", "csrf-cookie", "login", "logout"},
 				AllowedOrigins:   []string{"https://kymoura09.github.io"},
@@ -75,15 +75,40 @@ func share(r *web.Request) (inertia.Props, error) {
 		"status": r.Session().Get("status"),
 	}
 
+	unit := tenancy.ActiveUnit(r)
+	if unit != nil {
+		props["sharedUnit"] = unit
+		props["students"] = studentsForPalette(r, unit.ID)
+	}
+
 	if user := models.CurrentUser(r); user != nil {
+		roleLabel := models.RoleLabels[user.Role]
+		if unit != nil {
+			roleLabel = models.RoleLabelsFor(user.Role, unit.Jenjang)
+		}
 		props["auth"] = map[string]any{
 			"id":        user.ID,
 			"name":      user.Name,
 			"email":     user.Email,
 			"role":      user.Role,
-			"roleLabel": models.RoleLabels[user.Role],
+			"roleLabel": roleLabel,
+		}
+		if unit != nil {
+			shared := rbac.SharedProps(r, user, unit)
+			props["abilities"] = shared["abilities"]
+			props["menu"] = shared["menu"]
+			props["roles"] = shared["roles"]
+			props["roleLabels"] = shared["roleLabels"]
 		}
 	}
 
 	return props, nil
+}
+
+func studentsForPalette(r *web.Request, unitID int64) []models.Student {
+	students, err := model.Query[models.Student]().WhereEq("unit_id", unitID).Limit(60).Get(r)
+	if err != nil {
+		return nil
+	}
+	return students
 }
