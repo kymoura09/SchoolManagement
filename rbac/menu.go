@@ -23,10 +23,11 @@ type menuEntry struct {
 	label  string
 	module models.ModuleKey
 	action Action
+	always bool
 }
 
 var menuEntries = []menuEntry{
-	{href: "/dashboard", label: "Dashboard", module: models.ModuleMasterData, action: ActionRead},
+	{href: "/dashboard", label: "Dashboard", module: models.ModuleMasterData, action: ActionRead, always: true},
 	{href: "/master-data", label: "Master Data & Rombel", module: models.ModuleMasterData, action: ActionRead},
 	{href: "/kesiswaan", label: "Kesiswaan & Presensi", module: models.ModuleKesiswaan, action: ActionRead},
 	{href: "/spmb", label: "SPMB", module: models.ModuleSPMB, action: ActionRead},
@@ -42,9 +43,11 @@ var menuEntries = []menuEntry{
 func (a *Authorizer) MenuFor(ctx context.Context) []MenuItem {
 	out := make([]MenuItem, 0, len(menuEntries))
 	for _, entry := range menuEntries {
-		req := Request{Module: entry.module, Action: entry.action, Scope: Scope{UnitID: a.unit.ID}}
-		if err := a.Can(ctx, req); err != nil {
-			continue
+		if !entry.always {
+			req := Request{Module: entry.module, Action: entry.action, Scope: Scope{UnitID: a.unit.ID}}
+			if err := a.Can(ctx, req); err != nil {
+				continue
+			}
 		}
 		out = append(out, MenuItem{Href: entry.href, Label: entry.label, Module: string(entry.module)})
 	}
@@ -75,12 +78,36 @@ func (a *Authorizer) Abilities(ctx context.Context) map[string]bool {
 	out := make(map[string]bool, 80)
 	for _, module := range AllModules {
 		for _, action := range AllActions {
-			if err := a.Can(ctx, Request{Module: module, Action: action, Scope: Scope{UnitID: a.unit.ID}}); err == nil {
+			if a.Capability(module, action) {
 				out[PermissionCode(module, action)] = true
 			}
 		}
 	}
 	return out
+}
+
+// Capability reports whether the user's roles grant module+action in this unit,
+// ignoring resource-level scope (which is checked per request).
+func (a *Authorizer) Capability(module models.ModuleKey, action Action) bool {
+	if a.user == nil || a.unit == nil {
+		return false
+	}
+	if err := a.ModuleEnabled(module, Scope{}); err != nil {
+		return false
+	}
+	if a.IsSuperAdmin() {
+		return true
+	}
+	today := a.now()
+	for _, as := range a.assigns {
+		if !a.assignmentActive(as, today) {
+			continue
+		}
+		if roleGrants(as.RoleCode, module, action) {
+			return true
+		}
+	}
+	return false
 }
 
 // RoleLabels returns the labels for the user's effective roles.

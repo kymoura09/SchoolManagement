@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/rbac"
 	"app/tenancy"
 )
 
@@ -57,6 +58,10 @@ func StoreYear(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[YearForm]()
@@ -111,6 +116,10 @@ func StoreMajor(r *web.Request) *web.Response {
 		return web.Invalid("code", "Jenjang ini tidak memiliki jurusan/peminatan.")
 	}
 
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
+	}
+
 	form, err := r.Validate[MajorForm]()
 	if err != nil {
 		return web.Fail(err)
@@ -149,6 +158,10 @@ func StoreClassroom(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[ClassroomForm]()
@@ -194,6 +207,10 @@ func StoreSubject(r *web.Request) *web.Response {
 		return web.Redirect("/onboarding")
 	}
 
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
+	}
+
 	form, err := r.Validate[SubjectForm]()
 	if err != nil {
 		return web.Fail(err)
@@ -232,6 +249,10 @@ func StoreTeacher(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[TeacherForm]()
@@ -275,6 +296,10 @@ func StoreStudent(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleMasterData, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[StudentForm]()

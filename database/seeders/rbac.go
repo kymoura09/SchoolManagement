@@ -200,7 +200,7 @@ func assignRole(ctx context.Context, userID, unitID int64, role models.Role, sco
 		UserID:         userID,
 		RoleID:         roleRow.ID,
 		UnitID:         unitID,
-		Scope:          db.NewJSON(models.Scope{RombelID: scope.RombelID, MajorID: scope.MajorID, MapelID: scope.MapelID, StudentID: scope.StudentID}),
+		ScopeJSON:      db.NewJSON(models.Scope{RombelID: scope.RombelID, MajorID: scope.MajorID, MapelID: scope.MapelID, StudentID: scope.StudentID}),
 		SKNumber:       &sk,
 		AcademicYearID: &yearID,
 		ValidFrom:      &validFrom,

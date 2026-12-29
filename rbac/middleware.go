@@ -18,7 +18,7 @@ func LoadAssignment(ctx context.Context, user *models.User, unitID int64) ([]Ass
 		WhereEq("user_id", user.ID).
 		WhereEq("unit_id", unitID).
 		WhereEq("is_active", true).
-		With("Role").
+		With("role").
 		Get(ctx)
 	if err != nil {
 		return nil, err
@@ -43,11 +43,11 @@ func LoadAssignment(ctx context.Context, user *models.User, unitID int64) ([]Ass
 			UnitID:   row.UnitID,
 			Scope: Scope{
 				UnitID:         row.UnitID,
-				AcademicYearID: row.Scope.V.AcademicYearID,
-				RombelID:       row.Scope.V.RombelID,
-				MajorID:        row.Scope.V.MajorID,
-				MapelID:        row.Scope.V.MapelID,
-				StudentID:      row.Scope.V.StudentID,
+				AcademicYearID: row.ScopeJSON.V.AcademicYearID,
+				RombelID:       row.ScopeJSON.V.RombelID,
+				MajorID:        row.ScopeJSON.V.MajorID,
+				MapelID:        row.ScopeJSON.V.MapelID,
+				StudentID:      row.ScopeJSON.V.StudentID,
 			},
 			AcademicYearID: int64PtrValue(row.AcademicYearID),
 			ValidFrom:      row.ValidFrom,

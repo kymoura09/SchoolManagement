@@ -91,6 +91,18 @@ type RoleRecord struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+func (r RoleRecord) TableName() string { return "roles" }
+
+func (p Permission) TableName() string { return "permissions" }
+
+func (rp RolePermission) TableName() string { return "role_permissions" }
+
+func (a UserRoleAssignment) TableName() string { return "user_role_assignments" }
+
+func (a AuditLog) TableName() string { return "audit_logs" }
+
+func (v OTPVerification) TableName() string { return "otp_verifications" }
+
 func (r RoleRecord) Label() string {
 	if label, ok := RoleLabels[Role(r.Code)]; ok {
 		return label
@@ -125,7 +137,7 @@ type UserRoleAssignment struct {
 	UserID         int64          `json:"user_id"`
 	RoleID         int64          `json:"role_id"`
 	UnitID         int64          `json:"unit_id"`
-	Scope          db.JSON[Scope] `json:"scope"`
+	ScopeJSON      db.JSON[Scope] `json:"scope_json"`
 	SKNumber       *string        `json:"sk_number"`
 	SKDocumentURL  *string        `json:"sk_document_url"`
 	AcademicYearID *int64         `json:"academic_year_id"`

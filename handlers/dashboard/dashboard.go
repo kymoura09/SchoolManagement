@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/rbac"
 	"app/support/dashsummary"
 	"app/tenancy"
 )
@@ -43,7 +44,7 @@ func Show(r *web.Request) *web.Response {
 		roleLabel = models.RoleLabels[user.Role]
 	}
 
-	return inertia.Render("Dashboard", inertia.Props{
+	props := inertia.Props{
 		"unit":      unit,
 		"years":     years,
 		"summary":   data.Summary,
@@ -54,5 +55,11 @@ func Show(r *web.Request) *web.Response {
 		"widgets":   dashsummary.WidgetsFor(role),
 		"setup":     setup,
 		"setupDone": setupDone,
-	})
+	}
+	if user != nil {
+		for k, v := range rbac.SharedProps(r, user, unit) {
+			props[k] = v
+		}
+	}
+	return inertia.Render("Dashboard", props)
 }
