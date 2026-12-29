@@ -118,7 +118,7 @@ Fallback peran SD: bila kode `*_lead` tidak di-assign, hak `kurikulum_lead`,
 > `—` berarti tidak ada izin pada modul tersebut.
 > `A` = Approve/verifikasi, `L` = Lock/Unlock (kepala sekolah & super admin).
 
-## 2. Matriks Detail per Modul (aksi × peran)
+### 3.2 Matriks Detail per Modul (aksi × peran)
 
 ### onboarding (unit / NPSN)
 | Aksi | Peran yang diizinkan |
@@ -244,7 +244,14 @@ Scope khusus:
 | Export | super_admin_yayasan, kepala_sekolah |
 | Create/Update/Delete | sistem (append-only, tidak lewat UI) |
 
-## 3. Scope & State — ringkasan aturan
+### 3.3 Scope & State — ringkasan aturan
+
+### 3.4 Mode transisi adaptif
+
+`rbac.TransitionModeFor(unit)` mengembalikan `direct_class_teacher` untuk SD dan
+`two_step` untuk SMP/SMA/SMK. `actions.TransitionReportCard` menerima `verify`
+dari `draft` hanya pada mode `direct_class_teacher`, sehingga guru kelas SD dapat
+memverifikasi langsung dan kepala sekolah mengunci.
 
 | Aturan | Implementasi |
 |---|---|
@@ -256,7 +263,13 @@ Scope khusus:
 | E-Rapor | `CanTransitionReportCard`: draft→submitted (guru_mapel), submitted→verified (wali_kelas), verified→locked (kepala_sekolah) |
 | Audit | `audit_logs` mencatat transisi rapor, verifikasi bayar, grant role, unlock request |
 
-## 4. Sidebar dinamis
+## 4. Sidebar dinamis & visibilitas per jenjang
+
+Menu difilter oleh `rbac.MenuFor(ctx)` dengan tiga lapis:
+1. **RBAC** — `module.read` (capability), 2. **gate jenjang** — `/smk` hanya
+SMK, `/master-data` memakai label “Data Induk & Rombel” saat `MajorsEnabled`
+false, 3. **peran operator** — `/whatsapp` & `/audit-log` hanya untuk
+super admin, kepala sekolah, operator unit, bendahara.
 
 `rbac.MenuFor(ctx)` menghasilkan `menu[]` yang dikirim sebagai shared props
 Inertia (`bootstrap/app.go`) dan payload `/api/me`. Frontend (`AppLayout.tsx`)
