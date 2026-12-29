@@ -7,36 +7,49 @@ import (
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
+	"go.laravel.com/hash"
 	"go.laravel.com/model"
 
 	"app/models"
+	"app/rbac"
 	"app/support"
 )
 
 // OnboardSchool creates a tenant unit, applies the per-jenjang configuration
 // profile, binds it to the founder user, and creates a first academic year.
-func OnboardSchool(ctx context.Context, user *models.User, name string, jenjang models.Jenjang, npsn string) (*models.SchoolUnit, error) {
+func OnboardSchool(ctx context.Context, user *models.User, name string, jenjang models.Jenjang, npsn string, adminPassword string) (*models.SchoolUnit, error) {
 	if existing, err := model.Query[models.SchoolUnit]().WhereEq("npsn", npsn).First(ctx); err == nil {
-		return nil, fmt.Errorf("NPSN %s sudah terdaftar pada unit %s", npsn, existing.Name)
+		return nil, &NPSNConflictError{Existing: existing}
 	}
 
 	now := date.Now(ctx)
 
+	code := support.RegistrationCode(jenjang, npsn, now)
 	unit := models.SchoolUnit{
 		Name:                  name,
 		NPSN:                  npsn,
 		Jenjang:               jenjang,
 		ConfigFlags:           support.FlagsFor(jenjang),
+		RegistrationCode:      &code,
 		OnboardingCompletedAt: &now,
 	}
 	if err := model.Create(ctx, &unit); err != nil {
 		return nil, fmt.Errorf("create school unit: %w", err)
 	}
 
-	if _, err := db.Table("users").WhereEq("id", user.ID).Update(ctx, db.Values{
+	updates := db.Values{
 		"unit_id": unit.ID,
 		"role":    founderRole(user.Role),
-	}); err != nil {
+	}
+	if adminPassword != "" {
+		hashed, err := hashPassword(ctx, adminPassword)
+		if err != nil {
+			return nil, err
+		}
+		updates["password"] = hashed
+		updates["password_changed_at"] = now
+	}
+	if _, err := db.Table("users").WhereEq("id", user.ID).Update(ctx, updates); err != nil {
 		return nil, fmt.Errorf("bind founder to unit: %w", err)
 	}
 
@@ -56,7 +69,26 @@ func OnboardSchool(ctx context.Context, user *models.User, name string, jenjang 
 		return nil, err
 	}
 
+	_ = rbac.Audit(ctx, &unit.ID, user, "create", "onboarding", "school_unit", &unit.ID,
+		"Registrasi unit sekolah "+name+" (NPSN "+npsn+", kode "+code+")", nil, map[string]any{
+			"npsn": npsn, "jenjang": string(jenjang), "registration_code": code,
+		})
+
 	return &unit, nil
+}
+
+// NPSNConflictError signals a duplicate NPSN; callers return 409 and route the
+// user to login/claim instead of issuing a new registration code.
+type NPSNConflictError struct {
+	Existing models.SchoolUnit
+}
+
+func (e *NPSNConflictError) Error() string {
+	return fmt.Sprintf("NPSN %s sudah terdaftar pada unit %s", e.Existing.NPSN, e.Existing.Name)
+}
+
+func hashPassword(ctx context.Context, plain string) (string, error) {
+	return hash.Make(ctx, plain)
 }
 
 func founderRole(current models.Role) models.Role {

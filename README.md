@@ -41,6 +41,15 @@ Aplikasi web **Sistem Informasi Manajemen Sekolah (SIMS)** terpadu dan *multi-te
 | **SMA** | E–F | + Peminatan / mapel pilihan, BK | `pkl_bkk` SMK tersembunyi (label opsional “Magang & Riset”) |
 | **SMK** | E–F | + Konsentrasi Keahlian, PKL/Prakerin, BKK | `waka_humas` menaungi PKL/BKK; `kepala_lab_perpus` → Kepala Bengkel/Lab (TEFA/UKK) |
 
+## Model Registrasi & Akun 3-Tier (Gaya Dapodik)
+
+- **Registrasi Sekolah (`/onboarding`)** — Nama Sekolah, **NPSN 8 digit unik**, **Jenjang (SD/SMP/SMA/SMK)**, dan **Password Admin/Operator Awal** (hash bcrypt). Sistem menerbitkan **Kode Registrasi Permanen** `SIMS-<JENJANG>-<NPSN>-<SUFFIX>` (tidak berubah antar tahun ajaran), mencatat audit log, mengaktifkan gating modul per jenjang, dan mengembalikan **409 `login_or_claim`** bila NPSN sudah terdaftar.
+- **Tanpa akun siswa / orang tua** — tidak ada self-signup atau kredensial murid/wali; data mereka hanya master data (E-Rapor, SPMB, presensi, SPP/WA).
+- **3 tier akun**: `yayasan` (pengawas multi-unit), `operator` (kelola akun/jabatan/reset password staf di unit NPSN-nya), `guru` (login dari akun yang dibuat operator).
+- **Reset password oleh operator** (`POST /api/users/{user}/reset-password`) — tanpa email/SMS OTP: verifikasi unit sama, tolak lintas NPSN, naikkan `token_version` + cabut token lama, set `must_change_password`, tulis `password_reset_logs` + `audit_logs`. Di `/login` tidak ada lupa password mandiri (hubungi Operator Sekolah).
+- **UI**: halaman `/users` (tabel akun staf, modal Tambah Akun Staf, drawer penugasan multi-jabatan + scope, modal Reset Password), form onboarding + modal Kode Registrasi Permanen, dan halaman `/change-password` wajib.
+- Detail skema SQL/Prisma, kontrak API, dan checklist pengujian: [`docs/accounts-and-registration.md`](docs/accounts-and-registration.md).
+
 ## Sistem Desain — Modern Glassmorphism
 
 Filosofi **Tactile, Layered Frosted Glass**: kedalaman visual elegan namun tenang dan *high legibility* untuk aplikasi operasional sekolah.

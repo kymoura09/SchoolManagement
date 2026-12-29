@@ -42,20 +42,24 @@ func userPayload(user *models.User) map[string]any {
 }
 
 type OnboardSchoolForm struct {
-	Name    string `json:"name"`
-	Jenjang string `json:"jenjang"`
-	NPSN    string `json:"npsn"`
+	Name          string `json:"name"`
+	Jenjang       string `json:"jenjang"`
+	NPSN          string `json:"npsn"`
+	AdminPassword string `json:"admin_password"`
 }
 
 func (f *OnboardSchoolForm) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Name, rule.Required, rule.Max(160)),
 		rule.Field(&f.Jenjang, rule.Required, rule.In("SD", "SMP", "SMA", "SMK")),
-		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`), model.Unique[models.SchoolUnit]()),
+		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`)),
+		rule.Field(&f.AdminPassword, rule.Required, rule.Min(8)),
 	)
 }
 
-// OnboardSchool creates a school unit via the REST API and returns its profile.
+// OnboardSchool creates a school unit via the REST API and returns its profile
+// including the permanent Dapodik-style registration code. A duplicate NPSN
+// returns 409 and points the caller to the login/claim flow.
 func OnboardSchool(r *web.Request) *web.Response {
 	form, err := r.Validate[OnboardSchoolForm]()
 	if err != nil {
@@ -67,8 +71,16 @@ func OnboardSchool(r *web.Request) *web.Response {
 		return web.Abort(401)
 	}
 
-	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN)
+	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN, form.AdminPassword)
 	if err != nil {
+		if conflict, ok := err.(*actions.NPSNConflictError); ok {
+			return web.JSON(map[string]any{
+				"message":     "NPSN sudah terdaftar. Silakan masuk atau klaim unit yang ada.",
+				"npsn":        conflict.Existing.NPSN,
+				"action":      "login_or_claim",
+				"redirect_to": "/login",
+			}).WithStatus(409)
+		}
 		return web.Invalid("npsn", err.Error())
 	}
 

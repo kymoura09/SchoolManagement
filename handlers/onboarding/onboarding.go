@@ -15,16 +15,19 @@ import (
 )
 
 type OnboardSchoolForm struct {
-	Name    string `json:"name"`
-	Jenjang string `json:"jenjang"`
-	NPSN    string `json:"npsn"`
+	Name            string `json:"name"`
+	Jenjang         string `json:"jenjang"`
+	NPSN            string `json:"npsn"`
+	AdminPassword   string `json:"admin_password"`
+	PasswordConfirm string `json:"password_confirmation"`
 }
 
 func (f *OnboardSchoolForm) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Name, rule.Required, rule.Max(160)),
 		rule.Field(&f.Jenjang, rule.Required, rule.In("SD", "SMP", "SMA", "SMK")),
-		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`), model.Unique[models.SchoolUnit]()),
+		rule.Field(&f.NPSN, rule.Required, rule.Regex(`^[0-9]{8}$`)),
+		rule.Field(&f.AdminPassword, rule.Required, rule.Min(8)),
 	)
 }
 
@@ -59,13 +62,24 @@ func Store(r *web.Request) *web.Response {
 		return web.Abort(401)
 	}
 
-	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN)
+	if form.PasswordConfirm != "" && form.PasswordConfirm != form.AdminPassword {
+		return web.Invalid("admin_password", "Konfirmasi kata sandi tidak sama.")
+	}
+
+	unit, err := actions.OnboardSchool(r, user, form.Name, models.Jenjang(form.Jenjang), form.NPSN, form.AdminPassword)
 	if err != nil {
+		if conflict, ok := err.(*actions.NPSNConflictError); ok {
+			inertia.Flash(r, "toast", "NPSN "+conflict.Existing.NPSN+" sudah terdaftar. Silakan masuk atau klaim unit yang ada.")
+			return web.Redirect("/login")
+		}
 		return web.Invalid("npsn", err.Error())
 	}
 
 	tenancy.SetActiveUnit(r, unit)
-	inertia.Flash(r, "toast", "Unit sekolah berhasil dibuat. Lengkapi checklist setup.")
+	if unit.RegistrationCode != nil {
+		inertia.Flash(r, "registration_code", *unit.RegistrationCode)
+	}
+	inertia.Flash(r, "toast", "Unit sekolah dibuat. Kode Registrasi Permanen: "+*unit.RegistrationCode)
 
 	return web.Redirect("/dashboard")
 }

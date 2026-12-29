@@ -21,9 +21,10 @@ func TestOnboardingCreatesTenantAndProfile(t *testing.T) {
 	}
 
 	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":    {"SD Negeri 1 Nusantara"},
-		"jenjang": {"SD"},
-		"npsn":    {"01234567"},
+		"name":           {"SD Negeri 1 Nusantara"},
+		"jenjang":        {"SD"},
+		"npsn":           {"01234567"},
+		"admin_password": {"secret123"},
 	}).AssertRedirect("/dashboard")
 
 	unit, err := model.Query[models.SchoolUnit]().WhereEq("npsn", "01234567").First(client.Context())
@@ -64,9 +65,10 @@ func TestOnboardingSMKEnablesConditionalModules(t *testing.T) {
 	_ = model.Create(client.Context(), &user)
 
 	client.ActingAs(&user).Post("/onboarding", url.Values{
-		"name":    {"SMK Negeri 1"},
-		"jenjang": {"SMK"},
-		"npsn":    {"00000001"},
+		"name":           {"SMK Negeri 1"},
+		"jenjang":        {"SMK"},
+		"npsn":           {"00000001"},
+		"admin_password": {"secret123"},
 	}).AssertRedirect("/dashboard")
 
 	unit, err := model.Query[models.SchoolUnit]().WhereEq("npsn", "00000001").First(client.Context())

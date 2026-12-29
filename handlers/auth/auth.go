@@ -2,10 +2,15 @@ package auth
 
 import (
 	"go.laravel.com/auth"
+	"go.laravel.com/date"
+	"go.laravel.com/db"
 	"go.laravel.com/inertia"
+	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
+
+	"app/models"
 )
 
 type LoginForm struct {
@@ -31,11 +36,30 @@ func Login(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	user, lookupErr := model.Query[models.User]().WhereEq("email", form.Email).First(r)
+	if lookupErr == nil && !user.IsActive {
+		return web.Invalid("email", "Akun dinonaktifkan. Hubungi Operator Sekolah.")
+	}
+
 	if err := auth.Attempt(r, form.Email, form.Password, form.Remember); err != nil {
 		return web.Fail(err)
 	}
 
+	signedIn := models.CurrentUser(r)
+	if signedIn != nil {
+		if signedIn.MustChangePassword {
+			// Send to change-password page first; rotate temporary password.
+			return web.Redirect("/change-password")
+		}
+		_ = updateLastLogin(r, signedIn.ID)
+	}
+
 	return web.Redirect("/dashboard")
+}
+
+func updateLastLogin(r *web.Request, userID int64) error {
+	_, err := db.Table("users").WhereEq("id", userID).Update(r, db.Values{"last_login_at": date.Now(r)})
+	return err
 }
 
 func Logout(r *web.Request) *web.Response {

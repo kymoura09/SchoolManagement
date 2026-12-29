@@ -18,6 +18,7 @@ import (
 	"app/handlers/onboarding"
 	"app/handlers/smk"
 	"app/handlers/spmb"
+	"app/handlers/users"
 	"app/handlers/whatsapp"
 	"app/models"
 	"app/tenancy"
@@ -45,12 +46,19 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	authed := route.Middleware(auth.Authenticate{})
 	authed.Post("/logout", authh.Logout)
+	authed.Get("/change-password", authh.ShowChangePassword)
+	authed.Post("/change-password", authh.ChangePassword)
 	authed.Get("/onboarding", onboarding.Show).Middleware(tenancy.GuestOnboarding{})
 	authed.Post("/onboarding", onboarding.Store).Middleware(tenancy.GuestOnboarding{})
 	authed.Post("/units/{unit}/switch", onboarding.Switch)
 
 	app := authed.Middleware(web.MiddlewareFunc(tenancy.ResolveUnit), tenancy.RequireUnit{})
 	app.Get("/dashboard", dashboard.Show).Name("dashboard")
+	app.Get("/users", users.Index)
+	app.Post("/users", users.Store)
+	app.Post("/users/roles/assign", users.Assign)
+	app.Post("/users/roles/{assignment}/revoke", users.Revoke)
+	app.Post("/users/{user}/reset-password", users.ResetPassword)
 	app.Get("/master-data", masterdata.Index)
 	app.Post("/master-data/years", masterdata.StoreYear)
 	app.Post("/master-data/majors", masterdata.StoreMajor)

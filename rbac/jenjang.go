@@ -117,3 +117,22 @@ func MajorsEnabled(unit *models.SchoolUnit) bool {
 		return false
 	}
 }
+
+// RolesForJenjang returns the assignable staff roles for a unit's jenjang (label-adapted).
+func RolesForJenjang(unit *models.SchoolUnit) []models.Role {
+	roles := []models.Role{
+		models.RoleSuperAdmin, models.RoleKepalaSekolah, models.RoleKurikulumLead, models.RoleKesiswaanLead,
+		models.RoleSarprasLead, models.RoleHumasPKL, models.RoleOperatorUnit, models.RoleBendahara,
+		models.RoleKoordinatorKoku, models.RoleGuruBK, models.RoleKepalaLabPerpus,
+	}
+	if unit == nil {
+		return roles
+	}
+	switch unit.Jenjang {
+	case models.JenjangSD:
+		roles = append(roles, models.RoleGuruKelas)
+	default:
+		roles = append(roles, models.RoleGuruMapel, models.RoleWaliKelas)
+	}
+	return roles
+}

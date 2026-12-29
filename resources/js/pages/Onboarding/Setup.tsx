@@ -1,6 +1,8 @@
 import { Head, useForm } from '@inertiajs/react';
-import { ArrowRight, Check, ChevronRight, ShieldCheck, Sparkles, X } from 'lucide-react';
-import { Badge, Field, Flash, Input, JenjangBadge, Select } from '../../components/ui';
+import { ArrowRight, Check, ChevronRight, Copy, KeyRound, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { useState } from 'react';
+import { Badge, Button, Field, Flash, Input, JenjangBadge } from '../../components/ui';
+import { GlassModal } from '../../components/Glass';
 import type { ConfigFlags } from '../../types/sims';
 
 interface Props {
@@ -30,11 +32,34 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
         name: '',
         jenjang: 'SD',
         npsn: '',
+        admin_password: '',
+        password_confirmation: '',
     });
+    const [codeOpen, setCodeOpen] = useState(false);
+    const [issuedCode, setIssuedCode] = useState('');
+    const [copied, setCopied] = useState(false);
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        post('/onboarding');
+        post('/onboarding', {
+            onSuccess: (page) => {
+                const flash = (page as unknown as { flash?: { registration_code?: string } }).flash;
+                if (flash?.registration_code) {
+                    setIssuedCode(flash.registration_code);
+                    setCodeOpen(true);
+                }
+            },
+        });
+    };
+
+    const copyCode = async () => {
+        try {
+            await navigator.clipboard.writeText(issuedCode);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1600);
+        } catch {
+            /* ignore */
+        }
     };
 
     const preview = flagsByLevel[data.jenjang];
@@ -124,6 +149,29 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                     className="font-mono tracking-widest"
                                 />
                             </Field>
+
+                            <div className="grid gap-3 sm:grid-cols-2">
+                                <Field label="Password Admin / Operator Awal" error={errors.admin_password} hint="Minimal 8 karakter, di-hash aman.">
+                                    <Input
+                                        type="password"
+                                        value={data.admin_password}
+                                        onChange={(e) => setData('admin_password', e.target.value)}
+                                        placeholder="••••••••"
+                                        required
+                                        autoComplete="new-password"
+                                    />
+                                </Field>
+                                <Field label="Konfirmasi Password" error={errors.password_confirmation}>
+                                    <Input
+                                        type="password"
+                                        value={data.password_confirmation}
+                                        onChange={(e) => setData('password_confirmation', e.target.value)}
+                                        placeholder="••••••••"
+                                        required
+                                        autoComplete="new-password"
+                                    />
+                                </Field>
+                            </div>
 
                             <div className="flex items-start gap-2 rounded-xl border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-3 text-xs text-[var(--status-warning)]">
                                 <ShieldCheck className="mt-0.5 size-4 shrink-0" />
@@ -220,6 +268,38 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                     </div>
                 </div>
             </div>
+
+            <GlassModal
+                open={codeOpen}
+                onClose={() => setCodeOpen(false)}
+                title="Kode Registrasi Permanen"
+                subtitle="Simpan kode ini — tidak berubah antar tahun ajaran"
+                size="sm"
+                footer={
+                    <Button type="button" size="sm" onClick={() => { setCodeOpen(false); window.location.href = '/dashboard'; }}>
+                        Lanjut ke Dashboard
+                    </Button>
+                }
+            >
+                <div className="flex items-center gap-2 text-[var(--accent)]">
+                    <KeyRound className="size-5" />
+                    <p className="text-xs text-muted">Kode registrasi unit sekolah Anda:</p>
+                </div>
+                <div className="mt-3 flex items-center gap-2 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-3">
+                    <code className="sims-num flex-1 break-all text-sm font-bold text-strong">{issuedCode}</code>
+                    <button
+                        type="button"
+                        onClick={copyCode}
+                        className="inline-flex items-center gap-1 rounded-lg border border-subtle bg-[var(--surface-card)] px-2 py-1.5 text-xs font-semibold text-body hover:text-strong"
+                    >
+                        <Copy className="size-3.5" /> {copied ? 'Tersalin' : 'Salin'}
+                    </button>
+                </div>
+                <p className="mt-3 text-xs text-muted">
+                    Kode ini dipakai untuk klaim unit, sinkronisasi Dapodik, dan dukungan yayasan. Jangan dibagikan ke pihak
+                    tidak berwenang.
+                </p>
+            </GlassModal>
         </>
     );
 }

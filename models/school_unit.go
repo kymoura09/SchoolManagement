@@ -48,6 +48,8 @@ type SchoolUnit struct {
 	NPSN                  string      `json:"npsn"`
 	Jenjang               Jenjang     `json:"jenjang"`
 	ConfigFlags           ConfigFlags `json:"config_flags"`
+	RegistrationCode      *string     `json:"registration_code"`
+	TransitionMode        string      `json:"transition_mode" db:",default"`
 	OnboardingCompletedAt *time.Time  `json:"onboarding_completed_at"`
 	CreatedAt             time.Time   `json:"created_at"`
 	UpdatedAt             time.Time   `json:"updated_at"`

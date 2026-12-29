@@ -42,6 +42,7 @@ const navSections: { label: string; items: { href: string; label: string; icon: 
         items: [
             { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
             { href: '/master-data', label: 'Master Data & Rombel', icon: School },
+            { href: '/users', label: 'Akun Guru & Staf', icon: UserCheck },
             { href: '/kesiswaan', label: 'Kesiswaan & Presensi', icon: ClipboardCheck },
         ],
     },

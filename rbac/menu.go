@@ -29,6 +29,7 @@ type menuEntry struct {
 var menuEntries = []menuEntry{
 	{href: "/dashboard", label: "Dashboard", module: models.ModuleMasterData, action: ActionRead, always: true},
 	{href: "/master-data", label: "Master Data & Rombel", module: models.ModuleMasterData, action: ActionRead},
+	{href: "/users", label: "Akun Guru & Staf", module: models.ModuleMasterData, action: ActionUpdate},
 	{href: "/kesiswaan", label: "Kesiswaan & Presensi", module: models.ModuleKesiswaan, action: ActionRead},
 	{href: "/spmb", label: "SPMB", module: models.ModuleSPMB, action: ActionRead},
 	{href: "/erapor", label: "E-Rapor", module: models.ModuleERaporIntra, action: ActionRead},

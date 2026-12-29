@@ -38,10 +38,10 @@ export function Reveal({
     children: ReactNode;
     delay?: number;
     className?: string;
-    as?: 'div' | 'li' | 'section';
+    as?: 'div' | 'li' | 'section' | 'tr';
 }) {
     const reduce = useReducedMotion();
-    const Comp = as === 'li' ? motion.li : as === 'section' ? motion.section : motion.div;
+    const Comp = as === 'li' ? motion.li : as === 'section' ? motion.section : as === 'tr' ? motion.tr : motion.div;
     return (
         <Comp
             initial={{ opacity: 0, y: reduce ? 0 : 10 }}
@@ -398,9 +398,8 @@ export function DensitySwitcher({
                         role="tab"
                         aria-selected={active}
                         onClick={() => onChange(opt.value)}
-                        className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-                            active ? 'text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
-                        }`}
+                        className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${active ? 'text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
+                            }`}
                     >
                         {active && (
                             <motion.span
@@ -442,9 +441,8 @@ export function GlassTabs({
                         role="tab"
                         aria-selected={active}
                         onClick={() => onChange(tab.value)}
-                        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                            active ? 'text-strong' : 'text-muted hover:text-strong'
-                        }`}
+                        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${active ? 'text-strong' : 'text-muted hover:text-strong'
+                            }`}
                     >
                         {active && (
                             <motion.span

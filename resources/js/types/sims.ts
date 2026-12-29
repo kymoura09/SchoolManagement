@@ -243,3 +243,29 @@ export interface PklPlacement {
     ends_on: string | null;
     status: string;
 }
+
+export interface StaffAccount {
+    id: number;
+    name: string;
+    email: string;
+    phone: string | null;
+    role: string;
+    unit_id: number | null;
+    must_change_password: boolean;
+    is_active: boolean;
+    token_version: number;
+    last_login_at: string | null;
+}
+
+export interface RoleAssignment {
+    id: number;
+    user_id: number;
+    role_id: number;
+    unit_id: number;
+    scope_json: { academic_year_id?: number; rombel_id?: number; major_id?: number; mapel_id?: number; student_id?: number };
+    sk_number: string | null;
+    valid_from: string | null;
+    valid_until: string | null;
+    is_active: boolean;
+    role?: { code: string; name: string } | null;
+}

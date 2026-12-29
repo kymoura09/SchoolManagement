@@ -77,6 +77,12 @@ export default function Login() {
                             {processing ? 'Memproses...' : 'Masuk'}
                         </button>
                     </form>
+
+                    <div className="mt-5 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-3 text-xs leading-relaxed text-muted">
+                        <strong className="text-body">Tidak ada lupa password mandiri / akun murid atau orang tua.</strong> Reset
+                        password hanya dilakukan oleh <strong>Operator Sekolah</strong> (Kepala TU) di unit Anda melalui menu Akun
+                        Staf. Hubungi operator sekolah untuk mendapatkan kata sandi sementara.
+                    </div>
                 </div>
             </div>
         </>
