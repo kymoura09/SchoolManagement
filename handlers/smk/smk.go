@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/rbac"
 	"app/tenancy"
 )
 
@@ -22,6 +23,10 @@ func Index(r *web.Request) *web.Response {
 	placements, _ := model.Query[models.PKLPlacement]().WhereEq("unit_id", unit.ID).Get(r)
 	majors, _ := model.Query[models.Major]().WhereEq("unit_id", unit.ID).Get(r)
 	students, _ := model.Query[models.Student]().WhereEq("unit_id", unit.ID).Get(r)
+
+	if err := rbac.Guard(r, unit, models.ModulePKLBKK, rbac.ActionRead, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
+	}
 
 	return inertia.Render("Smk/Index", inertia.Props{
 		"unit":       unit,
@@ -55,6 +60,9 @@ func StorePlacement(r *web.Request) *web.Response {
 	}
 	if !unit.ConfigFlags.PKLEnabled {
 		return web.Abort(404)
+	}
+	if err := rbac.Guard(r, unit, models.ModulePKLBKK, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[PlacementForm]()

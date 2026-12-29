@@ -99,12 +99,16 @@ func TransitionReportCard(ctx context.Context, report *models.ReportCard, action
 		}
 		next = models.ReportVerified
 	case "lock", "publish":
-		if current != models.ReportVerified && current != models.ReportSubmitted {
+		if current != models.ReportVerified {
 			return fmt.Errorf("rapor berstatus %s tidak dapat dikunci", current)
 		}
 		next = models.ReportLocked
 	default:
 		return fmt.Errorf("aksi %q tidak dikenal", action)
+	}
+
+	if err := authorizeTransition(ctx, report, next); err != nil {
+		return err
 	}
 
 	values := db.Values{"status": next}

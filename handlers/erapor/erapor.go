@@ -13,6 +13,7 @@ import (
 
 	"app/actions"
 	"app/models"
+	"app/rbac"
 	"app/tenancy"
 )
 
@@ -20,6 +21,10 @@ func Index(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleERaporIntra, rbac.ActionRead, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	years, _ := model.Query[models.AcademicYear]().WhereEq("unit_id", unit.ID).Get(r)
@@ -75,6 +80,9 @@ func StoreObjective(r *web.Request) *web.Response {
 		Code:        form.Code,
 		Description: form.Description,
 	}
+	if err := rbac.Guard(r, unit, models.ModuleERaporIntra, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID, MapelID: form.SubjectID}); err != nil {
+		return rbac.Fail(err)
+	}
 	if err := model.Create(r, &objective); err != nil {
 		return web.Fail(err)
 	}
@@ -113,6 +121,9 @@ func StoreScore(r *web.Request) *web.Response {
 	}
 
 	final := (form.Formative + form.Summative) / 2
+	if err := rbac.Guard(r, unit, models.ModuleERaporIntra, rbac.ActionUpdate, rbac.Scope{UnitID: unit.ID, MapelID: form.SubjectID}); err != nil {
+		return rbac.Fail(err)
+	}
 	score := models.AssessmentScore{
 		UnitID:              unit.ID,
 		StudentID:           form.StudentID,
@@ -160,6 +171,14 @@ func Transition(r *web.Request) *web.Response {
 	report, err := model.Find[models.ReportCard](r, id)
 	if err != nil {
 		return web.Fail(err)
+	}
+
+	unit := tenancy.ActiveUnit(r)
+	if unit == nil {
+		return web.Redirect("/onboarding")
+	}
+	if report.UnitID != unit.ID {
+		return web.Abort(404)
 	}
 
 	form, err := r.Validate[TransitionForm]()

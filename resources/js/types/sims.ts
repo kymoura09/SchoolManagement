@@ -6,6 +6,15 @@ export interface AuthUser {
     roleLabel: string;
 }
 
+/** Sidebar entry filtered server-side by RBAC permission + jenjang gates. */
+export interface MenuItem {
+    href: string;
+    label: string;
+    module: string;
+}
+
+export type AbilityMap = Record<string, boolean>;
+
 export interface ConfigFlags {
     fases: string[];
     jurusan_enabled: boolean;

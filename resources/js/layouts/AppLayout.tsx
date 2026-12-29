@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTheme } from '../lib/theme';
-import type { AuthUser, SchoolUnit, Student } from '../types/sims';
+import type { AbilityMap, AuthUser, MenuItem, SchoolUnit, Student } from '../types/sims';
 import CommandPalette from '../components/CommandPalette';
 import { JenjangBadge } from '../components/ui';
 
@@ -28,6 +28,9 @@ interface SharedProps {
     name: string;
     status: string | null;
     auth?: AuthUser;
+    abilities?: AbilityMap;
+    menu?: MenuItem[];
+    roles?: string[];
     [key: string]: unknown;
 }
 
@@ -57,6 +60,25 @@ const navSections: { label: string; items: { href: string; label: string; icon: 
     },
 ];
 
+/**
+ * Sidebar entries visible to the user. The server is the source of truth:
+ * `props.menu` is already filtered by RBAC permission and jenjang gates. When
+ * `menu` is absent (legacy payload) we fall back to the full nav.
+ */
+function visibleNav(menu: MenuItem[] | undefined, unit?: SchoolUnit | null) {
+    if (!Array.isArray(menu) || menu.length === 0) return navSections;
+    const allowed = new Set(menu.map((m) => m.href));
+    return navSections
+        .map((section) => ({
+            ...section,
+            items: section.items.filter((item) => {
+                if (item.href === '/smk' && unit && unit.jenjang !== 'SMK') return false;
+                return allowed.has(item.href);
+            }),
+        }))
+        .filter((section) => section.items.length > 0);
+}
+
 const COLLAPSE_KEY = 'sims-sidebar-collapsed';
 
 export default function AppLayout({
@@ -72,6 +94,7 @@ export default function AppLayout({
 }) {
     const { props, url } = usePage<SharedProps>();
     const user = props.auth;
+    const sections = visibleNav(props.menu, unit);
     const { isDark, toggle } = useTheme();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(() => {
@@ -159,7 +182,7 @@ export default function AppLayout({
 
                 {/* Nav */}
                 <nav className="sims-scroll flex-1 space-y-4 overflow-y-auto px-3 py-4">
-                    {navSections.map((section) => (
+                    {sections.map((section) => (
                         <div key={section.label}>
                             {!collapsed && (
                                 <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">{section.label}</p>

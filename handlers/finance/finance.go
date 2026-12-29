@@ -16,6 +16,7 @@ import (
 
 	"app/actions"
 	"app/models"
+	"app/rbac"
 	"app/tenancy"
 )
 
@@ -23,6 +24,10 @@ func Index(r *web.Request) *web.Response {
 	unit := tenancy.ActiveUnit(r)
 	if unit == nil {
 		return web.Redirect("/onboarding")
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleKeuanganWA, rbac.ActionRead, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	invoices, _ := model.Query[models.Invoice]().WhereEq("unit_id", unit.ID).Latest("id").Get(r)
@@ -62,6 +67,10 @@ func Generate(r *web.Request) *web.Response {
 	form, err := r.Validate[GenerateForm]()
 	if err != nil {
 		return web.Fail(err)
+	}
+
+	if err := rbac.Guard(r, unit, models.ModuleKeuanganWA, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID, RombelID: form.ClassroomID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	due, err := time.Parse("2006-01-02", form.DueDate)
@@ -106,6 +115,10 @@ func StorePayment(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if err := rbac.Guard(r, unit, models.ModuleKeuanganWA, rbac.ActionCreate, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
+	}
+
 	payment := models.Payment{
 		UnitID:    unit.ID,
 		InvoiceID: form.InvoiceID,
@@ -142,6 +155,14 @@ func VerifyPayment(r *web.Request) *web.Response {
 	payment, err := model.Find[models.Payment](r, id)
 	if err != nil {
 		return web.Fail(err)
+	}
+
+	unit := tenancy.ActiveUnit(r)
+	if unit == nil {
+		return web.Redirect("/onboarding")
+	}
+	if err := rbac.Guard(r, unit, models.ModuleKeuanganWA, rbac.ActionApprove, rbac.Scope{UnitID: unit.ID}); err != nil {
+		return rbac.Fail(err)
 	}
 
 	form, err := r.Validate[VerifyPaymentForm]()

@@ -16,4 +16,5 @@ var All = []db.Migration{
 	{Name: "0001_01_01_000016_create_erapor_tables", Run: createEraporTables},
 	{Name: "0001_01_01_000017_create_finance_wa_tables", Run: createFinanceWaTables},
 	{Name: "0001_01_01_000018_create_personal_access_tokens_table", Run: createPersonalAccessTokensTable},
+	{Name: "0001_01_01_000019_create_rbac_tables", Run: createRbacTables},
 }

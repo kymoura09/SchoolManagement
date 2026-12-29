@@ -13,13 +13,21 @@ import (
 	"app/handlers/whatsapp"
 	"app/jobs"
 	"app/models"
+	"app/rbac"
 	"app/support"
 	"app/tenancy"
 )
 
-// Me returns the signed-in user for the SPA.
+// Me returns the signed-in user plus the RBAC abilities/menu for the active unit.
 func Me(r *web.Request) *web.Response {
-	return web.JSON(userPayload(models.CurrentUser(r)))
+	payload := userPayload(models.CurrentUser(r))
+	if unit := tenancy.ActiveUnit(r); unit != nil {
+		shared := rbac.SharedProps(r, models.CurrentUser(r), unit)
+		payload["abilities"] = shared["abilities"]
+		payload["menu"] = shared["menu"]
+		payload["roles"] = shared["roles"]
+	}
+	return web.JSON(payload)
 }
 
 func userPayload(user *models.User) map[string]any {

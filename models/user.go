@@ -6,36 +6,18 @@ import (
 	"time"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/model"
 )
 
-type Role string
-
+// Legacy role values kept for rows created before the 15-role RBAC model.
 const (
-	RoleSuperAdmin  Role = "super_admin"
-	RoleAdminUnit   Role = "admin_unit"
-	RoleGuruMapel   Role = "guru_mapel"
-	RoleWaliKelas   Role = "wali_kelas"
-	RoleKoordinator Role = "koordinator_kokurikuler"
-	RoleGuruBK      Role = "guru_bk"
-	RoleBendahara   Role = "bendahara"
-	RoleMurid       Role = "murid"
-	RoleOrangTua    Role = "orang_tua"
+	RoleSuperAdminLegacy Role = "super_admin"
+	RoleAdminUnitLegacy  Role = "admin_unit"
 )
-
-// RoleLabels for display.
-var RoleLabels = map[Role]string{
-	RoleSuperAdmin:  "Super Admin Yayasan",
-	RoleAdminUnit:   "Admin Unit / Operator",
-	RoleGuruMapel:   "Guru Mapel",
-	RoleWaliKelas:   "Wali Kelas",
-	RoleKoordinator: "Koordinator Kokurikuler",
-	RoleGuruBK:      "Guru BK",
-	RoleBendahara:   "Bendahara / TU",
-	RoleMurid:       "Murid",
-	RoleOrangTua:    "Orang Tua / Wali",
-}
 
 type User struct {
+	model.Model
+
 	ID              int64      `json:"id"`
 	UnitID          *int64     `json:"unit_id"`
 	Name            string     `json:"name"`
@@ -49,7 +31,10 @@ type User struct {
 	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
-func (u User) IsSuperAdmin() bool { return u.Role == RoleSuperAdmin }
+// IsSuperAdmin treats both the new RBAC code and the legacy seed value as tenant-wide.
+func (u User) IsSuperAdmin() bool {
+	return u.Role == RoleSuperAdmin || u.Role == RoleSuperAdminLegacy
+}
 
 func (u User) HasAnyRole(roles ...Role) bool {
 	for _, r := range roles {
