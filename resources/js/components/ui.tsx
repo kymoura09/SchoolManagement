@@ -1,5 +1,11 @@
 import { usePage } from '@inertiajs/react';
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type {
+    ButtonHTMLAttributes,
+    InputHTMLAttributes,
+    ReactNode,
+    SelectHTMLAttributes,
+    TextareaHTMLAttributes,
+} from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE_OUT } from './Glass';
 
@@ -25,7 +31,9 @@ export function Card({
     return (
         <section className={`sims-card ${padded ? 'p-5' : ''} ${className}`}>
             {(title || actions) && (
-                <div className={`flex items-start justify-between gap-3 ${padded ? 'mb-4' : 'border-b border-subtle px-5 py-4'}`}>
+                <div
+                    className={`flex items-start justify-between gap-3 ${padded ? 'mb-4' : 'border-b border-subtle px-5 py-4'}`}
+                >
                     <div>
                         {title && <h2 className="text-sm font-bold tracking-tight text-strong">{title}</h2>}
                         {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
@@ -54,7 +62,17 @@ export function Stat({ label, value, tone = 'slate' }: { label: string; value: s
     );
 }
 
-export function Field({ label, error, hint, children }: { label: string; error?: string; hint?: string; children: ReactNode }) {
+export function Field({
+    label,
+    error,
+    hint,
+    children,
+}: {
+    label: string;
+    error?: string;
+    hint?: string;
+    children: ReactNode;
+}) {
     return (
         <label className="block">
             <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</span>
@@ -82,11 +100,16 @@ export function Button({
     variant = 'primary',
     size = 'md',
     ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'gold' | 'ghost'; size?: 'sm' | 'md' }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: 'primary' | 'secondary' | 'danger' | 'gold' | 'ghost';
+    size?: 'sm' | 'md';
+}) {
     const reduce = useReducedMotion();
     const variants: Record<string, string> = {
-        primary: 'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] shadow-[0_8px_20px_-8px_var(--accent-glow)]',
-        secondary: 'border border-subtle bg-[var(--surface-subtle)] text-strong hover:bg-[var(--surface-muted)] backdrop-blur-xl',
+        primary:
+            'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] shadow-[0_8px_20px_-8px_var(--accent-glow)]',
+        secondary:
+            'border border-subtle bg-[var(--surface-subtle)] text-strong hover:bg-[var(--surface-muted)] backdrop-blur-xl',
         danger: 'bg-[var(--status-danger)] text-white hover:opacity-90',
         gold: 'bg-[var(--gold)] text-slate-900 hover:brightness-95',
         ghost: 'text-body hover:bg-[var(--surface-muted)]',

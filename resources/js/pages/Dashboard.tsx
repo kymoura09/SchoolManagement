@@ -67,14 +67,29 @@ const queueIcons: Record<string, typeof ListChecks> = {
 
 function greetingFor(name?: string) {
     const hour = new Date().getHours();
-    const part = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+    const part =
+        hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
     return name ? `${part}, ${name} 👋` : `${part} 👋`;
 }
 
-export default function Dashboard({ unit, units, students, auth, summary, queue, aiLines, role: _role, roleLabel, widgets, setup, setupDone }: Props) {
+export default function Dashboard({
+    unit,
+    units,
+    students,
+    auth,
+    summary,
+    queue,
+    aiLines,
+    role: _role,
+    roleLabel,
+    widgets,
+    setup,
+    setupDone,
+}: Props) {
     const [queueModal, setQueueModal] = useState<QueueItem | null>(null);
     const attendancePct = summary.students > 0 ? Math.round((summary.attendance_today / summary.students) * 100) : 0;
-    const collectionPct = summary.invoices > 0 ? Math.round(((summary.invoices - summary.unpaid_invoices) / summary.invoices) * 100) : 0;
+    const collectionPct =
+        summary.invoices > 0 ? Math.round(((summary.invoices - summary.unpaid_invoices) / summary.invoices) * 100) : 0;
 
     const kpis: Record<string, KpiCardProps> = {
         kehadiran: {
@@ -101,7 +116,8 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
         kolektibilitas: {
             label: 'Kolektibilitas SPP',
             value: `${collectionPct}%`,
-            hint: summary.unpaid_invoices > 0 ? `${summary.unpaid_invoices} tagihan belum lunas` : 'Semua tagihan lunas',
+            hint:
+                summary.unpaid_invoices > 0 ? `${summary.unpaid_invoices} tagihan belum lunas` : 'Semua tagihan lunas',
             icon: Wallet,
             tone: collectionPct >= 80 ? 'emerald' : collectionPct >= 50 ? 'gold' : 'danger',
         },
@@ -188,14 +204,24 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                         subtitle="Ringkasan pekerjaan yang butuh perhatian"
                         className="lg:col-span-2"
                         actions={
-                            queue.length > 0 ? <Badge tone="gold" dot>{queue.length} item</Badge> : <Badge tone="emerald" dot>Bersih</Badge>
+                            queue.length > 0 ? (
+                                <Badge tone="gold" dot>
+                                    {queue.length} item
+                                </Badge>
+                            ) : (
+                                <Badge tone="emerald" dot>
+                                    Bersih
+                                </Badge>
+                            )
                         }
                     >
                         {queue.length === 0 ? (
                             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-strong bg-[var(--surface-subtle)] px-6 py-8 text-center">
                                 <CheckCircle2 className="size-8 text-[var(--status-success)]" />
                                 <p className="mt-2 text-sm font-semibold text-strong">Semua beres!</p>
-                                <p className="text-xs text-muted">Tidak ada antrean verifikasi atau tindakan mendesak saat ini.</p>
+                                <p className="text-xs text-muted">
+                                    Tidak ada antrean verifikasi atau tindakan mendesak saat ini.
+                                </p>
                             </div>
                         ) : (
                             <ul className="space-y-2">
@@ -211,8 +237,12 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                                                     <Icon className="size-4.5" />
                                                 </span>
                                                 <span className="min-w-0 flex-1">
-                                                    <span className="block truncate text-sm font-semibold text-strong">{item.title}</span>
-                                                    <span className="block truncate text-xs text-muted">{item.detail}</span>
+                                                    <span className="block truncate text-sm font-semibold text-strong">
+                                                        {item.title}
+                                                    </span>
+                                                    <span className="block truncate text-xs text-muted">
+                                                        {item.detail}
+                                                    </span>
                                                 </span>
                                                 <Badge tone={item.tone}>{item.badge}</Badge>
                                                 <ArrowRight className="size-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted" />
@@ -241,7 +271,9 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                         </Badge>
                     </div>
                     <div className="mt-4 border-t border-subtle pt-3">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Kolektibilitas SPP</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                            Kolektibilitas SPP
+                        </p>
                         <div className="mt-1 text-[var(--status-info)]">
                             <Sparkline points={collectionTrend} />
                         </div>
@@ -284,7 +316,7 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
             <GlassModal
                 open={queueModal !== null}
                 onClose={() => setQueueModal(null)}
-                title={queueModal?.title ?? ""}
+                title={queueModal?.title ?? ''}
                 subtitle={queueModal?.detail}
                 size="sm"
                 footer={
@@ -296,7 +328,7 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                             type="button"
                             size="sm"
                             onClick={() => {
-                                const href = queueModal?.href ?? "/dashboard";
+                                const href = queueModal?.href ?? '/dashboard';
                                 setQueueModal(null);
                                 router.visit(href);
                             }}
@@ -309,7 +341,7 @@ export default function Dashboard({ unit, units, students, auth, summary, queue,
                 <div className="flex items-center gap-2">
                     <LivePulseDot tone="gold" />
                     <p className="text-sm text-body">
-                        Item ini menunggu tindakan Anda di modul {queueModal?.kind ?? "terkait"}. Buka halaman untuk
+                        Item ini menunggu tindakan Anda di modul {queueModal?.kind ?? 'terkait'}. Buka halaman untuk
                         memprosesnya.
                     </p>
                 </div>

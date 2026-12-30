@@ -29,11 +29,40 @@ export default function SmkIndex({ unit, units, students, placements, majors }: 
     const bkkEnabled = unit.config_flags.bkk_enabled;
 
     const columns: Column<PklPlacement>[] = [
-        { key: 'company', header: 'DUDI', sortable: true, value: (p) => p.company_name, render: (p) => <span className="font-medium text-strong">{p.company_name}</span> },
+        {
+            key: 'company',
+            header: 'DUDI',
+            sortable: true,
+            value: (p) => p.company_name,
+            render: (p) => <span className="font-medium text-strong">{p.company_name}</span>,
+        },
         { key: 'student', header: 'Murid', value: (p) => p.student_id, render: (p) => `#${p.student_id}` },
-        { key: 'supervisor', header: 'Pembimbing', value: (p) => p.supervisor_name ?? '', render: (p) => p.supervisor_name ?? '—', hideOnMobile: true },
-        { key: 'period', header: 'Periode', value: (p) => p.starts_on ?? '', render: (p) => `${p.starts_on ? String(p.starts_on).slice(0, 10) : '—'} – ${p.ends_on ? String(p.ends_on).slice(0, 10) : '—'}`, hideOnMobile: true },
-        { key: 'status', header: 'Status', sortable: true, value: (p) => p.status, render: (p) => <Badge tone={p.status === 'planned' ? 'gold' : 'emerald'} dot>{p.status}</Badge> },
+        {
+            key: 'supervisor',
+            header: 'Pembimbing',
+            value: (p) => p.supervisor_name ?? '',
+            render: (p) => p.supervisor_name ?? '—',
+            hideOnMobile: true,
+        },
+        {
+            key: 'period',
+            header: 'Periode',
+            value: (p) => p.starts_on ?? '',
+            render: (p) =>
+                `${p.starts_on ? String(p.starts_on).slice(0, 10) : '—'} – ${p.ends_on ? String(p.ends_on).slice(0, 10) : '—'}`,
+            hideOnMobile: true,
+        },
+        {
+            key: 'status',
+            header: 'Status',
+            sortable: true,
+            value: (p) => p.status,
+            render: (p) => (
+                <Badge tone={p.status === 'planned' ? 'gold' : 'emerald'} dot>
+                    {p.status}
+                </Badge>
+            ),
+        },
     ];
 
     return (
@@ -47,7 +76,9 @@ export default function SmkIndex({ unit, units, students, placements, majors }: 
                 </span>
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-strong">Modul Khusus SMK</h1>
-                    <p className="text-sm text-muted">PKL / Prakerin (DUDI, penempatan, jurnal) dan BKK / Tracer Study.</p>
+                    <p className="text-sm text-muted">
+                        PKL / Prakerin (DUDI, penempatan, jurnal) dan BKK / Tracer Study.
+                    </p>
                 </div>
             </div>
 
@@ -74,35 +105,63 @@ export default function SmkIndex({ unit, units, students, placements, majors }: 
                             }}
                         >
                             <Field label="Murid">
-                                <Select value={form.data.student_id} onChange={(e) => form.setData('student_id', Number(e.target.value))}>
+                                <Select
+                                    value={form.data.student_id}
+                                    onChange={(e) => form.setData('student_id', Number(e.target.value))}
+                                >
                                     {studentsList.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <Field label="Kompetensi Keahlian">
-                                <Select value={form.data.major_id} onChange={(e) => form.setData('major_id', e.target.value)}>
+                                <Select
+                                    value={form.data.major_id}
+                                    onChange={(e) => form.setData('major_id', e.target.value)}
+                                >
                                     <option value="">—</option>
                                     {majors.map((m) => (
-                                        <option key={m.id} value={m.id}>{m.name}</option>
+                                        <option key={m.id} value={m.id}>
+                                            {m.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <Field label="Nama DUDI">
-                                <Input value={form.data.company_name} onChange={(e) => form.setData('company_name', e.target.value)} required />
+                                <Input
+                                    value={form.data.company_name}
+                                    onChange={(e) => form.setData('company_name', e.target.value)}
+                                    required
+                                />
                             </Field>
                             <Field label="Alamat DUDI">
-                                <Input value={form.data.company_address} onChange={(e) => form.setData('company_address', e.target.value)} />
+                                <Input
+                                    value={form.data.company_address}
+                                    onChange={(e) => form.setData('company_address', e.target.value)}
+                                />
                             </Field>
                             <Field label="Pembimbing Lapangan">
-                                <Input value={form.data.supervisor_name} onChange={(e) => form.setData('supervisor_name', e.target.value)} />
+                                <Input
+                                    value={form.data.supervisor_name}
+                                    onChange={(e) => form.setData('supervisor_name', e.target.value)}
+                                />
                             </Field>
                             <div className="grid grid-cols-2 gap-3">
                                 <Field label="Mulai">
-                                    <Input type="date" value={form.data.starts_on} onChange={(e) => form.setData('starts_on', e.target.value)} />
+                                    <Input
+                                        type="date"
+                                        value={form.data.starts_on}
+                                        onChange={(e) => form.setData('starts_on', e.target.value)}
+                                    />
                                 </Field>
                                 <Field label="Selesai">
-                                    <Input type="date" value={form.data.ends_on} onChange={(e) => form.setData('ends_on', e.target.value)} />
+                                    <Input
+                                        type="date"
+                                        value={form.data.ends_on}
+                                        onChange={(e) => form.setData('ends_on', e.target.value)}
+                                    />
                                 </Field>
                             </div>
                             <Button type="submit">
@@ -133,12 +192,21 @@ export default function SmkIndex({ unit, units, students, placements, majors }: 
                                     ].map(([label, value, Icon, tone]) => {
                                         const IconCmp = Icon as typeof FileCheck2;
                                         return (
-                                            <div key={label as string} className="rounded-xl border border-subtle bg-[var(--surface-subtle)] p-4">
-                                                <span className={`inline-flex size-8 items-center justify-center rounded-xl ${tone === 'emerald' ? 'bg-[var(--status-success-soft)] text-[var(--status-success)]' : tone === 'navy' ? 'bg-[var(--status-info-soft)] text-[var(--status-info)]' : 'bg-[var(--status-warning-soft)] text-[var(--status-warning)]'}`}>
+                                            <div
+                                                key={label as string}
+                                                className="rounded-xl border border-subtle bg-[var(--surface-subtle)] p-4"
+                                            >
+                                                <span
+                                                    className={`inline-flex size-8 items-center justify-center rounded-xl ${tone === 'emerald' ? 'bg-[var(--status-success-soft)] text-[var(--status-success)]' : tone === 'navy' ? 'bg-[var(--status-info-soft)] text-[var(--status-info)]' : 'bg-[var(--status-warning-soft)] text-[var(--status-warning)]'}`}
+                                                >
                                                     <IconCmp className="size-4" />
                                                 </span>
-                                                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{label as string}</p>
-                                                <p className="text-xl font-extrabold tabular-nums text-strong">{value as string}</p>
+                                                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                                    {label as string}
+                                                </p>
+                                                <p className="text-xl font-extrabold tabular-nums text-strong">
+                                                    {value as string}
+                                                </p>
                                             </div>
                                         );
                                     })}

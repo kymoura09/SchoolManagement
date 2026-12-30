@@ -262,7 +262,13 @@ export interface RoleAssignment {
     user_id: number;
     role_id: number;
     unit_id: number;
-    scope_json: { academic_year_id?: number; rombel_id?: number; major_id?: number; mapel_id?: number; student_id?: number };
+    scope_json: {
+        academic_year_id?: number;
+        rombel_id?: number;
+        major_id?: number;
+        mapel_id?: number;
+        student_id?: number;
+    };
     sk_number: string | null;
     valid_from: string | null;
     valid_until: string | null;

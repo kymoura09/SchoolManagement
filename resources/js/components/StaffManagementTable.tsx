@@ -20,17 +20,33 @@ export interface StaffManagementTableProps {
 
 /** Role catalogue label + jenjang visibility (mirrors backend `rbac.RolesForJenjang`). */
 export const roleMeta: Record<string, { label: string; hint: string; levels: string[] }> = {
-    super_admin_yayasan: { label: 'Super Admin Yayasan', hint: 'Lintas unit / NPSN', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
+    super_admin_yayasan: {
+        label: 'Super Admin Yayasan',
+        hint: 'Lintas unit / NPSN',
+        levels: ['SD', 'SMP', 'SMA', 'SMK'],
+    },
     kepala_sekolah: { label: 'Kepala Sekolah', hint: 'Pimpinan unit', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
     kurikulum_lead: { label: 'Waka Kurikulum', hint: 'Kurikulum & E-Rapor', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
     kesiswaan_lead: { label: 'Waka Kesiswaan', hint: 'Kesiswaan & BK', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
     sarpras_lead: { label: 'Waka Sarpras', hint: 'Sarana prasarana', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
     humas_pkl_lead: { label: 'Waka Humas / HUBIN / PKL / BKK', hint: 'PKL & BKK (SMK)', levels: ['SMK'] },
-    operator_unit: { label: 'Kepala TU / Operator Unit', hint: 'Kelola akun & data', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
+    operator_unit: {
+        label: 'Kepala TU / Operator Unit',
+        hint: 'Kelola akun & data',
+        levels: ['SD', 'SMP', 'SMA', 'SMK'],
+    },
     bendahara: { label: 'Bendahara', hint: 'Keuangan SPP & WA', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
-    koordinator_kokurikuler: { label: 'Koordinator Kokurikuler', hint: 'Projek / P5', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
+    koordinator_kokurikuler: {
+        label: 'Koordinator Kokurikuler',
+        hint: 'Projek / P5',
+        levels: ['SD', 'SMP', 'SMA', 'SMK'],
+    },
     guru_bk: { label: 'Guru BK', hint: 'Bimbingan konseling', levels: ['SMP', 'SMA', 'SMK'] },
-    kepala_lab_perpus: { label: 'Kepala Lab / Bengkel / Perpus', hint: 'TEFA / UKK / Perpus', levels: ['SD', 'SMP', 'SMA', 'SMK'] },
+    kepala_lab_perpus: {
+        label: 'Kepala Lab / Bengkel / Perpus',
+        hint: 'TEFA / UKK / Perpus',
+        levels: ['SD', 'SMP', 'SMA', 'SMK'],
+    },
     guru_kelas: { label: 'Guru Kelas', hint: 'Mapel + wali kelas + kokurikuler', levels: ['SD'] },
     guru_mapel: { label: 'Guru Mata Pelajaran', hint: 'Intrakurikuler', levels: ['SMP', 'SMA', 'SMK'] },
     wali_kelas: { label: 'Wali Kelas', hint: 'Verifikasi rapor', levels: ['SMP', 'SMA', 'SMK'] },
@@ -93,7 +109,11 @@ export default function StaffManagementTable({
                         />
                     </div>
                 )}
-                <Select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="max-w-[220px] py-1.5 text-sm">
+                <Select
+                    value={roleFilter}
+                    onChange={(e) => setRoleFilter(e.target.value)}
+                    className="max-w-[220px] py-1.5 text-sm"
+                >
                     <option value="all">Semua jabatan ({unit.jenjang})</option>
                     {visibleRoles.map((code) => (
                         <option key={code} value={code}>
@@ -127,15 +147,24 @@ export default function StaffManagementTable({
                         {filtered.map((user, i) => {
                             const list = assignmentsByUser.get(user.id) ?? [];
                             return (
-                                <Reveal as="tr" key={user.id} delay={i * 0.03} className="border-b border-subtle last:border-0">
+                                <Reveal
+                                    as="tr"
+                                    key={user.id}
+                                    delay={i * 0.03}
+                                    className="border-b border-subtle last:border-0"
+                                >
                                     <td className="px-4 py-3">
                                         <span className="block font-semibold text-strong">{user.name}</span>
                                         <span className="block text-xs text-muted">{user.email}</span>
-                                        {user.phone && <span className="sims-num block text-[11px] text-faint">{user.phone}</span>}
+                                        {user.phone && (
+                                            <span className="sims-num block text-[11px] text-faint">{user.phone}</span>
+                                        )}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex flex-wrap gap-1.5">
-                                            {list.length === 0 && <span className="text-xs text-faint">Belum ada penugasan</span>}
+                                            {list.length === 0 && (
+                                                <span className="text-xs text-faint">Belum ada penugasan</span>
+                                            )}
                                             {list.map((a) => (
                                                 <span
                                                     key={a.id}
@@ -177,11 +206,21 @@ export default function StaffManagementTable({
                                     <td className="px-4 py-3">
                                         <div className="flex justify-end gap-1.5">
                                             {onAssignRole && (
-                                                <Button type="button" size="sm" variant="secondary" onClick={() => onAssignRole(user)}>
+                                                <Button
+                                                    type="button"
+                                                    size="sm"
+                                                    variant="secondary"
+                                                    onClick={() => onAssignRole(user)}
+                                                >
                                                     <Plus className="size-3.5" /> Jabatan
                                                 </Button>
                                             )}
-                                            <Button type="button" size="sm" variant="gold" onClick={() => onResetPassword(user)}>
+                                            <Button
+                                                type="button"
+                                                size="sm"
+                                                variant="gold"
+                                                onClick={() => onResetPassword(user)}
+                                            >
                                                 Reset Password
                                             </Button>
                                         </div>

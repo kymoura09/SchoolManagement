@@ -18,7 +18,7 @@ import {
     UserCheck,
     X,
 } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTheme } from '../lib/theme';
 import type { AbilityMap, AuthUser, MenuItem, SchoolUnit, Student } from '../types/sims';
@@ -36,7 +36,10 @@ interface SharedProps {
     [key: string]: unknown;
 }
 
-const navSections: { label: string; items: { href: string; label: string; icon: typeof School; roles?: string[] }[] }[] = [
+const navSections: {
+    label: string;
+    items: { href: string; label: string; icon: typeof School; roles?: string[] }[];
+}[] = [
     {
         label: 'Utama',
         items: [
@@ -151,12 +154,20 @@ export default function AppLayout({
                 } ${collapsed ? 'w-[76px]' : 'w-64'}`}
             >
                 {/* Brand */}
-                <div className={`flex h-16 shrink-0 items-center gap-2 border-b border-slate-700/60 ${collapsed ? 'justify-center px-2' : 'px-4'}`}>
-                    <img src="/logo-sims-64.png" alt="Logo SIMS" className="size-9 shrink-0 rounded-xl bg-white object-contain p-1" />
+                <div
+                    className={`flex h-16 shrink-0 items-center gap-2 border-b border-slate-700/60 ${collapsed ? 'justify-center px-2' : 'px-4'}`}
+                >
+                    <img
+                        src="/logo-sims-64.png"
+                        alt="Logo SIMS"
+                        className="size-9 shrink-0 rounded-xl bg-white object-contain p-1"
+                    />
                     {!collapsed && (
                         <div className="min-w-0 leading-tight">
                             <p className="text-base font-extrabold tracking-tight text-white">SIMS</p>
-                            <p className="truncate text-[10px] uppercase tracking-wider text-slate-400">Manajemen Sekolah</p>
+                            <p className="truncate text-[10px] uppercase tracking-wider text-slate-400">
+                                Manajemen Sekolah
+                            </p>
                         </div>
                     )}
                     <button
@@ -167,7 +178,11 @@ export default function AppLayout({
                     >
                         <ChevronLeft className="size-4" />
                     </button>
-                    <button className="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white lg:hidden" onClick={() => setMobileOpen(false)} aria-label="Tutup menu">
+                    <button
+                        className="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white lg:hidden"
+                        onClick={() => setMobileOpen(false)}
+                        aria-label="Tutup menu"
+                    >
                         <X className="size-4" />
                     </button>
                 </div>
@@ -188,7 +203,9 @@ export default function AppLayout({
                     {sections.map((section) => (
                         <div key={section.label}>
                             {!collapsed && (
-                                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">{section.label}</p>
+                                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                                    {section.label}
+                                </p>
                             )}
                             <div className="space-y-0.5">
                                 {section.items.map((item) => {
@@ -200,7 +217,9 @@ export default function AppLayout({
                                             href={item.href}
                                             title={collapsed ? item.label : undefined}
                                             className={`relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium transition ${
-                                                active ? 'text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                                                active
+                                                    ? 'text-white'
+                                                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
                                             } ${collapsed ? 'justify-center' : ''}`}
                                         >
                                             {active && (
@@ -223,7 +242,9 @@ export default function AppLayout({
                 {/* User footer */}
                 <div className="border-t border-slate-700/60 p-3">
                     {user && (
-                        <div className={`mb-2 flex items-center gap-2.5 rounded-xl bg-slate-800/70 px-2.5 py-2 ${collapsed ? 'justify-center' : ''}`}>
+                        <div
+                            className={`mb-2 flex items-center gap-2.5 rounded-xl bg-slate-800/70 px-2.5 py-2 ${collapsed ? 'justify-center' : ''}`}
+                        >
                             <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2e7d32] text-xs font-bold text-white">
                                 {user.name.slice(0, 1).toUpperCase()}
                             </div>
@@ -273,7 +294,9 @@ export default function AppLayout({
                             >
                                 <JenjangBadge jenjang={unit.jenjang} />
                                 <div className="min-w-0 leading-tight">
-                                    <p className="max-w-[42vw] truncate text-sm font-semibold text-strong lg:max-w-xs">{unit.name}</p>
+                                    <p className="max-w-[42vw] truncate text-sm font-semibold text-strong lg:max-w-xs">
+                                        {unit.name}
+                                    </p>
                                     <p className="truncate text-[11px] text-muted">
                                         NPSN {unit.npsn} · Fase {unit.config_flags.fases.join('-') || '-'}
                                     </p>
@@ -304,7 +327,9 @@ export default function AppLayout({
                                             >
                                                 <JenjangBadge jenjang={u.jenjang} />
                                                 <span className="min-w-0 flex-1">
-                                                    <span className="block truncate font-medium text-strong">{u.name}</span>
+                                                    <span className="block truncate font-medium text-strong">
+                                                        {u.name}
+                                                    </span>
                                                     <span className="block text-[11px] text-muted">NPSN {u.npsn}</span>
                                                 </span>
                                             </button>

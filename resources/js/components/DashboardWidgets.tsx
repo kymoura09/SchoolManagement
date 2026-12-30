@@ -26,7 +26,9 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = 'slate', delta 
         <SpecularCard className="p-4">
             <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</p>
-                <span className={`flex size-8 shrink-0 items-center justify-center rounded-xl backdrop-blur-sm ${toneStyles[tone]} ring-1 ring-inset ring-white/10`}>
+                <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-xl backdrop-blur-sm ${toneStyles[tone]} ring-1 ring-inset ring-white/10`}
+                >
                     <Icon className="size-4" />
                 </span>
             </div>
@@ -46,7 +48,11 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = 'slate', delta 
                             delta.positive ? 'text-[var(--status-success)]' : 'text-[var(--status-danger)]'
                         }`}
                     >
-                        {delta.direction === 'up' ? <ArrowUpRight className="size-3.5" /> : <ArrowDownRight className="size-3.5" />}
+                        {delta.direction === 'up' ? (
+                            <ArrowUpRight className="size-3.5" />
+                        ) : (
+                            <ArrowDownRight className="size-3.5" />
+                        )}
                         {delta.value}
                     </span>
                 )}
@@ -59,15 +65,7 @@ export function KpiCard({ label, value, hint, icon: Icon, tone = 'slate', delta 
 /**
  * AI-native executive summary bar: concise, actionable, inline (bukan chatbot).
  */
-export function AiSummaryBar({
-    greeting,
-    lines,
-    action,
-}: {
-    greeting: string;
-    lines: string[];
-    action?: ReactNode;
-}) {
+export function AiSummaryBar({ greeting, lines, action }: { greeting: string; lines: string[]; action?: ReactNode }) {
     if (lines.length === 0) return null;
     return (
         <div className="sims-animate-in relative overflow-hidden rounded-2xl border border-[var(--accent)]/25 bg-[var(--surface-card)] backdrop-blur-xl shadow-[var(--shadow-card),var(--glass-highlight)] p-4">
@@ -109,9 +107,21 @@ export function Sparkline({ points, className = '' }: { points: number[]; classN
     const path = `M${coords.join(' L')}`;
     const area = `M0,${h} L${coords.join(' L')} L${w},${h} Z`;
     return (
-        <svg viewBox={`0 0 ${w} ${h}`} className={`h-9 w-full ${className}`} preserveAspectRatio="none" aria-hidden="true">
+        <svg
+            viewBox={`0 0 ${w} ${h}`}
+            className={`h-9 w-full ${className}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+        >
             <path d={area} fill="currentColor" opacity="0.12" />
-            <path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+                d={path}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
         </svg>
     );
 }

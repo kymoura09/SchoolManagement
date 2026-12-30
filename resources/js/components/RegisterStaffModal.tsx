@@ -42,7 +42,12 @@ export default function RegisterStaffModal({ open, onClose, unit, roles, onDone 
                 onSuccess: (page) => {
                     const flash = (page as unknown as { flash?: { temporary_password?: string } }).flash;
                     setTemp(flash?.temporary_password ?? '');
-                    setForm({ name: '', email: '', phone: '', role: unit.jenjang === 'SD' ? 'guru_kelas' : 'guru_mapel' });
+                    setForm({
+                        name: '',
+                        email: '',
+                        phone: '',
+                        role: unit.jenjang === 'SD' ? 'guru_kelas' : 'guru_mapel',
+                    });
                     if (!flash?.temporary_password) {
                         onClose();
                         onDone?.();
@@ -93,15 +98,27 @@ export default function RegisterStaffModal({ open, onClose, unit, roles, onDone 
             ) : (
                 <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
                     <Field label="Nama Lengkap">
-                        <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                        <Input
+                            value={form.name}
+                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            required
+                        />
                     </Field>
                     <Field label="Email">
-                        <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+                        <Input
+                            type="email"
+                            value={form.email}
+                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            required
+                        />
                     </Field>
                     <Field label="Telepon (opsional)">
                         <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                     </Field>
-                    <Field label={`Jabatan (${unit.jenjang})`} hint="Satu guru bisa dirangkap beberapa jabatan setelah dibuat.">
+                    <Field
+                        label={`Jabatan (${unit.jenjang})`}
+                        hint="Satu guru bisa dirangkap beberapa jabatan setelah dibuat."
+                    >
                         <Select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
                             {options.map((code) => (
                                 <option key={code} value={code}>

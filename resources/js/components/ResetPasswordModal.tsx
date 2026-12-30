@@ -65,9 +65,10 @@ export default function ResetPasswordModal({ open, user, onClose }: ResetPasswor
                 <div className="flex items-start gap-2 text-sm text-body">
                     <KeyRound className="mt-0.5 size-4 shrink-0 text-[var(--gold)]" />
                     <p>
-                        Sistem membuat <strong>password sementara</strong>, mencabut seluruh sesi/token lama
-                        (<code className="text-xs">token_version</code>), dan menandai akun <strong>wajib ganti sandi</strong>{' '}
-                        pada login berikutnya. Hanya operator unit yang sama (atau yayasan) yang dapat melakukan reset.
+                        Sistem membuat <strong>password sementara</strong>, mencabut seluruh sesi/token lama (
+                        <code className="text-xs">token_version</code>), dan menandai akun{' '}
+                        <strong>wajib ganti sandi</strong> pada login berikutnya. Hanya operator unit yang sama (atau
+                        yayasan) yang dapat melakukan reset.
                     </p>
                 </div>
             ) : (

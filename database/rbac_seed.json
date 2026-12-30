@@ -1,434 +1,448 @@
 {
-  "version": "1.0",
-  "description": "Seed uji RBAC+ABAC SIMS: 15 jabatan, perangkapan tugas, scope, dan state transition E-Rapor.",
-  "units": [
-    {
-      "npsn": "00000001",
-      "name": "SMK Negeri 1 Nusantara",
-      "jenjang": "SMK",
-      "config_flags": {
-        "fases": [
-          "E",
-          "F"
-        ],
-        "jurusan_enabled": true,
-        "pkl_enabled": true,
-        "bkk_enabled": true,
-        "peminatan_enabled": true,
-        "pilihan_mapel_enabled": true,
-        "spmb_no_calistung": false
-      }
-    },
-    {
-      "npsn": "01234567",
-      "name": "SD Negeri 1 Nusantara",
-      "jenjang": "SD",
-      "config_flags": {
-        "fases": [
-          "A",
-          "B",
-          "C"
-        ],
-        "jurusan_enabled": false,
-        "pkl_enabled": false,
-        "bkk_enabled": false,
-        "peminatan_enabled": false,
-        "pilihan_mapel_enabled": false,
-        "spmb_no_calistung": true
-      }
-    }
-  ],
-  "roles": [
-    {
-      "code": "super_admin_yayasan",
-      "name": "Super Admin Yayasan"
-    },
-    {
-      "code": "kepala_sekolah",
-      "name": "Kepala Sekolah"
-    },
-    {
-      "code": "kurikulum_lead", "label": "Waka Kurikulum",
-      "name": "Waka Kurikulum"
-    },
-    {
-      "code": "kesiswaan_lead", "label": "Waka Kesiswaan",
-      "name": "Waka Kesiswaan"
-    },
-    {
-      "code": "sarpras_lead", "label": "Waka Sarana & Prasarana",
-      "name": "Waka Sarana & Prasarana"
-    },
-    {
-      "code": "humas_pkl_lead", "label": "Waka Humas & HUBIN / PKL / BKK",
-      "name": "Waka Humas & HUBIN / PKL / BKK"
-    },
-    {
-      "code": "operator_unit", "label": "Kepala TU / Operator Unit",
-      "name": "Kepala TU / Operator Unit"
-    },
-    {
-      "code": "bendahara",
-      "name": "Bendahara / Keuangan SPP"
-    },
-    {
-      "code": "wali_kelas",
-      "name": "Wali Kelas"
-    },
-    {
-      "code": "guru_mapel",
-      "name": "Guru Mata Pelajaran"
-    },
-    {
-      "code": "guru_kelas",
-      "name": "Guru Kelas (SD)"
-    },
-    {
-      "code": "koordinator_kokurikuler",
-      "name": "Koordinator Kokurikuler / Projek"
-    },
-    {
-      "code": "guru_bk",
-      "name": "Guru BK"
-    },
-    {
-      "code": "kepala_lab_perpus",
-      "name": "Kepala Lab / Bengkel / Perpustakaan"
-    },
-    {
-      "code": "murid",
-      "name": "Murid"
-    },
-    {
-      "code": "orang_tua",
-      "name": "Orang Tua / Wali Murid"
-    }
-  ],
-  "users": [
-    {
-      "email": "super@sims.sch.id",
-      "name": "Super Admin Yayasan",
-      "password": "password",
-      "primary_role": "super_admin_yayasan",
-      "unit_npsn": null
-    },
-    {
-      "email": "demo.kepsek@sims.sch.id",
-      "name": "Dr. Hj. Siti Aminah",
-      "password": "password",
-      "primary_role": "kepala_sekolah",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.wakakur@sims.sch.id",
-      "name": "Budi Santoso, M.Pd",
-      "password": "password",
-      "primary_role": "waka_kurikulum",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.wakasis@sims.sch.id",
-      "name": "Rina Kusuma, S.Pd",
-      "password": "password",
-      "primary_role": "waka_kesiswaan",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.wakasarpras@sims.sch.id",
-      "name": "Agus Setiawan, S.T",
-      "password": "password",
-      "primary_role": "waka_sarpras",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.wakahumas@sims.sch.id",
-      "name": "Dewi Lestari, S.Pd",
-      "password": "password",
-      "primary_role": "waka_humas",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.ktu@sims.sch.id",
-      "name": "Hendra Gunawan",
-      "password": "password",
-      "primary_role": "ktu_operator",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.bendahara@sims.sch.id",
-      "name": "Yuni Astuti",
-      "password": "password",
-      "primary_role": "bendahara",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.guru@sims.sch.id",
-      "name": "Andi Pratama, S.Pd",
-      "password": "password",
-      "primary_role": "guru_mapel",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.wali@sims.sch.id",
-      "name": "Maya Sari, S.Pd",
-      "password": "password",
-      "primary_role": "wali_kelas",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.koku@sims.sch.id",
-      "name": "Panitia Projek",
-      "password": "password",
-      "primary_role": "koordinator_kokurikuler",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.bk@sims.sch.id",
-      "name": "Drs. Wahyudi",
-      "password": "password",
-      "primary_role": "guru_bk",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.lab@sims.sch.id",
-      "name": "Teguh Prasetyo, S.T",
-      "password": "password",
-      "primary_role": "kepala_lab_perpus",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.murid@sims.sch.id",
-      "name": "Ahmad Fauzi",
-      "password": "password",
-      "primary_role": "murid",
-      "unit_npsn": "00000001"
-    },
-    {
-      "email": "demo.ortu@sims.sch.id",
-      "name": "Ibu Fauzi",
-      "password": "password",
-      "primary_role": "orang_tua",
-      "unit_npsn": "00000001"
-    }
-  ],
-  "assignments": [
-    {
-      "user": "super@sims.sch.id",
-      "unit_npsn": null,
-      "role": "super_admin_yayasan",
-      "scope": {},
-      "sk_number": "SK-YYS/001/2026",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.kepsek@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "kepala_sekolah",
-      "scope": {},
-      "sk_number": "SK/2026/001",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.wakakur@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "kurikulum_lead",
-      "scope": {},
-      "sk_number": "SK/2026/002",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.wakasis@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "kesiswaan_lead",
-      "scope": {},
-      "sk_number": "SK/2026/003",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.wakasarpras@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "sarpras_lead",
-      "scope": {},
-      "sk_number": "SK/2026/004",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.wakahumas@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "humas_pkl_lead",
-      "scope": {},
-      "sk_number": "SK/2026/005",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.ktu@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "operator_unit",
-      "scope": {},
-      "sk_number": "SK/2026/006",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.bendahara@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "bendahara",
-      "scope": {},
-      "sk_number": "SK/2026/007",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.wali@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "wali_kelas",
-      "scope": {
-        "rombel_id": 1
-      },
-      "sk_number": "SK/2026/008",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.koku@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "koordinator_kokurikuler",
-      "scope": {
-        "rombel_id": 1
-      },
-      "sk_number": "SK/2026/009",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.bk@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "guru_bk",
-      "scope": {},
-      "sk_number": "SK/2026/010",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.lab@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "kepala_lab_perpus",
-      "scope": {},
-      "sk_number": "SK/2026/011",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.murid@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "murid",
-      "scope": {
-        "student_id": 1
-      },
-      "sk_number": "SK/2026/012",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.ortu@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "orang_tua",
-      "scope": {
-        "student_id": 1
-      },
-      "sk_number": "SK/2026/013",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.guru@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "guru_mapel",
-      "scope": {
-        "mapel_id": 1,
-        "rombel_id": 1
-      },
-      "sk_number": "SK/2026/014",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.guru@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "wali_kelas",
-      "scope": {
-        "rombel_id": 1
-      },
-      "sk_number": "SK/2026/015",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    },
-    {
-      "user": "demo.guru@sims.sch.id",
-      "unit_npsn": "00000001",
-      "role": "koordinator_kokurikuler",
-      "scope": {
-        "rombel_id": 1
-      },
-      "sk_number": "SK/2026/016",
-      "valid_from": "2026-07-01",
-      "valid_until": "2027-06-30"
-    }
-  ],
-  "sd_assignments": [
-    { "user": "demo.gurukelas@sims.sch.id", "unit_npsn": "01234567", "role": "guru_kelas", "scope": { "rombel_id": 1 }, "sk_number": "SK/2026/SD/001", "valid_from": "2026-07-01", "valid_until": "2027-06-30" },
-    { "user": "demo.kepsek@sims.sch.id", "unit_npsn": "01234567", "role": "kepala_sekolah", "scope": {}, "sk_number": "SK/2026/SD/002", "valid_from": "2026-07-01", "valid_until": "2027-06-30" }
-  ],
-  "transition_modes": { "SD": "direct_class_teacher", "SMP": "two_step", "SMA": "two_step", "SMK": "two_step" },
-  "state_machine_samples": [
-    {
-      "report_id": 1,
-      "status": "draft",
-      "actor": "demo.guru@sims.sch.id",
-      "action": "submit",
-      "expected": "submitted"
-    },
-    {
-      "report_id": 1,
-      "status": "submitted",
-      "actor": "demo.guru@sims.sch.id",
-      "action": "verify",
-      "expected": "DENIED_WRONG_ACTOR"
-    },
-    {
-      "report_id": 1,
-      "status": "submitted",
-      "actor": "demo.guru@sims.sch.id",
-      "action": "verify",
-      "note": "stacked wali_kelas may verify own rombel",
-      "expected": "verified"
-    },
-    {
-      "report_id": 1,
-      "status": "verified",
-      "actor": "demo.guru@sims.sch.id",
-      "action": "lock",
-      "expected": "DENIED_PERMISSION"
-    },
-    {
-      "report_id": 1,
-      "status": "verified",
-      "actor": "demo.kepsek@sims.sch.id",
-      "action": "lock",
-      "expected": "locked"
-    },
-    {
-      "report_id": 1,
-      "status": "locked",
-      "actor": "demo.kepsek@sims.sch.id",
-      "action": "unlock_request",
-      "expected": "AUDITED_ONLY"
-    }
-  ]
+    "version": "1.0",
+    "description": "Seed uji RBAC+ABAC SIMS: 15 jabatan, perangkapan tugas, scope, dan state transition E-Rapor.",
+    "units": [
+        {
+            "npsn": "00000001",
+            "name": "SMK Negeri 1 Nusantara",
+            "jenjang": "SMK",
+            "config_flags": {
+                "fases": ["E", "F"],
+                "jurusan_enabled": true,
+                "pkl_enabled": true,
+                "bkk_enabled": true,
+                "peminatan_enabled": true,
+                "pilihan_mapel_enabled": true,
+                "spmb_no_calistung": false
+            }
+        },
+        {
+            "npsn": "01234567",
+            "name": "SD Negeri 1 Nusantara",
+            "jenjang": "SD",
+            "config_flags": {
+                "fases": ["A", "B", "C"],
+                "jurusan_enabled": false,
+                "pkl_enabled": false,
+                "bkk_enabled": false,
+                "peminatan_enabled": false,
+                "pilihan_mapel_enabled": false,
+                "spmb_no_calistung": true
+            }
+        }
+    ],
+    "roles": [
+        {
+            "code": "super_admin_yayasan",
+            "name": "Super Admin Yayasan"
+        },
+        {
+            "code": "kepala_sekolah",
+            "name": "Kepala Sekolah"
+        },
+        {
+            "code": "kurikulum_lead",
+            "label": "Waka Kurikulum",
+            "name": "Waka Kurikulum"
+        },
+        {
+            "code": "kesiswaan_lead",
+            "label": "Waka Kesiswaan",
+            "name": "Waka Kesiswaan"
+        },
+        {
+            "code": "sarpras_lead",
+            "label": "Waka Sarana & Prasarana",
+            "name": "Waka Sarana & Prasarana"
+        },
+        {
+            "code": "humas_pkl_lead",
+            "label": "Waka Humas & HUBIN / PKL / BKK",
+            "name": "Waka Humas & HUBIN / PKL / BKK"
+        },
+        {
+            "code": "operator_unit",
+            "label": "Kepala TU / Operator Unit",
+            "name": "Kepala TU / Operator Unit"
+        },
+        {
+            "code": "bendahara",
+            "name": "Bendahara / Keuangan SPP"
+        },
+        {
+            "code": "wali_kelas",
+            "name": "Wali Kelas"
+        },
+        {
+            "code": "guru_mapel",
+            "name": "Guru Mata Pelajaran"
+        },
+        {
+            "code": "guru_kelas",
+            "name": "Guru Kelas (SD)"
+        },
+        {
+            "code": "koordinator_kokurikuler",
+            "name": "Koordinator Kokurikuler / Projek"
+        },
+        {
+            "code": "guru_bk",
+            "name": "Guru BK"
+        },
+        {
+            "code": "kepala_lab_perpus",
+            "name": "Kepala Lab / Bengkel / Perpustakaan"
+        },
+        {
+            "code": "murid",
+            "name": "Murid"
+        },
+        {
+            "code": "orang_tua",
+            "name": "Orang Tua / Wali Murid"
+        }
+    ],
+    "users": [
+        {
+            "email": "super@sims.sch.id",
+            "name": "Super Admin Yayasan",
+            "password": "password",
+            "primary_role": "super_admin_yayasan",
+            "unit_npsn": null
+        },
+        {
+            "email": "demo.kepsek@sims.sch.id",
+            "name": "Dr. Hj. Siti Aminah",
+            "password": "password",
+            "primary_role": "kepala_sekolah",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.wakakur@sims.sch.id",
+            "name": "Budi Santoso, M.Pd",
+            "password": "password",
+            "primary_role": "waka_kurikulum",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.wakasis@sims.sch.id",
+            "name": "Rina Kusuma, S.Pd",
+            "password": "password",
+            "primary_role": "waka_kesiswaan",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.wakasarpras@sims.sch.id",
+            "name": "Agus Setiawan, S.T",
+            "password": "password",
+            "primary_role": "waka_sarpras",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.wakahumas@sims.sch.id",
+            "name": "Dewi Lestari, S.Pd",
+            "password": "password",
+            "primary_role": "waka_humas",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.ktu@sims.sch.id",
+            "name": "Hendra Gunawan",
+            "password": "password",
+            "primary_role": "ktu_operator",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.bendahara@sims.sch.id",
+            "name": "Yuni Astuti",
+            "password": "password",
+            "primary_role": "bendahara",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.guru@sims.sch.id",
+            "name": "Andi Pratama, S.Pd",
+            "password": "password",
+            "primary_role": "guru_mapel",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.wali@sims.sch.id",
+            "name": "Maya Sari, S.Pd",
+            "password": "password",
+            "primary_role": "wali_kelas",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.koku@sims.sch.id",
+            "name": "Panitia Projek",
+            "password": "password",
+            "primary_role": "koordinator_kokurikuler",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.bk@sims.sch.id",
+            "name": "Drs. Wahyudi",
+            "password": "password",
+            "primary_role": "guru_bk",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.lab@sims.sch.id",
+            "name": "Teguh Prasetyo, S.T",
+            "password": "password",
+            "primary_role": "kepala_lab_perpus",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.murid@sims.sch.id",
+            "name": "Ahmad Fauzi",
+            "password": "password",
+            "primary_role": "murid",
+            "unit_npsn": "00000001"
+        },
+        {
+            "email": "demo.ortu@sims.sch.id",
+            "name": "Ibu Fauzi",
+            "password": "password",
+            "primary_role": "orang_tua",
+            "unit_npsn": "00000001"
+        }
+    ],
+    "assignments": [
+        {
+            "user": "super@sims.sch.id",
+            "unit_npsn": null,
+            "role": "super_admin_yayasan",
+            "scope": {},
+            "sk_number": "SK-YYS/001/2026",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.kepsek@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "kepala_sekolah",
+            "scope": {},
+            "sk_number": "SK/2026/001",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.wakakur@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "kurikulum_lead",
+            "scope": {},
+            "sk_number": "SK/2026/002",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.wakasis@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "kesiswaan_lead",
+            "scope": {},
+            "sk_number": "SK/2026/003",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.wakasarpras@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "sarpras_lead",
+            "scope": {},
+            "sk_number": "SK/2026/004",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.wakahumas@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "humas_pkl_lead",
+            "scope": {},
+            "sk_number": "SK/2026/005",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.ktu@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "operator_unit",
+            "scope": {},
+            "sk_number": "SK/2026/006",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.bendahara@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "bendahara",
+            "scope": {},
+            "sk_number": "SK/2026/007",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.wali@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "wali_kelas",
+            "scope": {
+                "rombel_id": 1
+            },
+            "sk_number": "SK/2026/008",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.koku@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "koordinator_kokurikuler",
+            "scope": {
+                "rombel_id": 1
+            },
+            "sk_number": "SK/2026/009",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.bk@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "guru_bk",
+            "scope": {},
+            "sk_number": "SK/2026/010",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.lab@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "kepala_lab_perpus",
+            "scope": {},
+            "sk_number": "SK/2026/011",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.murid@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "murid",
+            "scope": {
+                "student_id": 1
+            },
+            "sk_number": "SK/2026/012",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.ortu@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "orang_tua",
+            "scope": {
+                "student_id": 1
+            },
+            "sk_number": "SK/2026/013",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.guru@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "guru_mapel",
+            "scope": {
+                "mapel_id": 1,
+                "rombel_id": 1
+            },
+            "sk_number": "SK/2026/014",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.guru@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "wali_kelas",
+            "scope": {
+                "rombel_id": 1
+            },
+            "sk_number": "SK/2026/015",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.guru@sims.sch.id",
+            "unit_npsn": "00000001",
+            "role": "koordinator_kokurikuler",
+            "scope": {
+                "rombel_id": 1
+            },
+            "sk_number": "SK/2026/016",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        }
+    ],
+    "sd_assignments": [
+        {
+            "user": "demo.gurukelas@sims.sch.id",
+            "unit_npsn": "01234567",
+            "role": "guru_kelas",
+            "scope": { "rombel_id": 1 },
+            "sk_number": "SK/2026/SD/001",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        },
+        {
+            "user": "demo.kepsek@sims.sch.id",
+            "unit_npsn": "01234567",
+            "role": "kepala_sekolah",
+            "scope": {},
+            "sk_number": "SK/2026/SD/002",
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-06-30"
+        }
+    ],
+    "transition_modes": { "SD": "direct_class_teacher", "SMP": "two_step", "SMA": "two_step", "SMK": "two_step" },
+    "state_machine_samples": [
+        {
+            "report_id": 1,
+            "status": "draft",
+            "actor": "demo.guru@sims.sch.id",
+            "action": "submit",
+            "expected": "submitted"
+        },
+        {
+            "report_id": 1,
+            "status": "submitted",
+            "actor": "demo.guru@sims.sch.id",
+            "action": "verify",
+            "expected": "DENIED_WRONG_ACTOR"
+        },
+        {
+            "report_id": 1,
+            "status": "submitted",
+            "actor": "demo.guru@sims.sch.id",
+            "action": "verify",
+            "note": "stacked wali_kelas may verify own rombel",
+            "expected": "verified"
+        },
+        {
+            "report_id": 1,
+            "status": "verified",
+            "actor": "demo.guru@sims.sch.id",
+            "action": "lock",
+            "expected": "DENIED_PERMISSION"
+        },
+        {
+            "report_id": 1,
+            "status": "verified",
+            "actor": "demo.kepsek@sims.sch.id",
+            "action": "lock",
+            "expected": "locked"
+        },
+        {
+            "report_id": 1,
+            "status": "locked",
+            "actor": "demo.kepsek@sims.sch.id",
+            "action": "unlock_request",
+            "expected": "AUDITED_ONLY"
+        }
+    ]
 }

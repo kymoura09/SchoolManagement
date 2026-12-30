@@ -124,21 +124,14 @@ export function NumberCounter({
 /* ------------------------------------------------------------------
    SpecularCard — pointer-tracking glass highlight on KPI cards
    ------------------------------------------------------------------ */
-export function SpecularCard({
-    children,
-    className = '',
-}: {
-    children: ReactNode;
-    className?: string;
-}) {
+export function SpecularCard({ children, className = '' }: { children: ReactNode; className?: string }) {
     const reduce = useReducedMotion();
     const ref = useRef<HTMLDivElement | null>(null);
     const mx = useMotionValue(50);
     const my = useMotionValue(0);
     const spotlight = useTransform(
         [mx, my],
-        ([x, y]: number[]) =>
-            `radial-gradient(320px circle at ${x}% ${y}%, rgba(255,255,255,0.16), transparent 46%)`
+        ([x, y]: number[]) => `radial-gradient(320px circle at ${x}% ${y}%, rgba(255,255,255,0.16), transparent 46%)`,
     );
 
     const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -215,10 +208,7 @@ export function GlassModal({
                     aria-modal="true"
                     aria-label={title}
                 >
-                    <div
-                        className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-sm"
-                        onClick={onClose}
-                    />
+                    <div className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-sm" onClick={onClose} />
                     <motion.div
                         initial={{ opacity: 0, y: reduce ? 0 : 14, scale: reduce ? 1 : 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -236,7 +226,15 @@ export function GlassModal({
                                 aria-label="Tutup dialog"
                                 className="rounded-lg p-1.5 text-muted transition hover:bg-[var(--surface-muted)] hover:text-strong"
                             >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                >
                                     <path d="M18 6 6 18M6 6l12 12" />
                                 </svg>
                             </button>
@@ -301,7 +299,15 @@ export function GlassDrawer({
                                 aria-label="Tutup panel"
                                 className="rounded-lg p-1.5 text-muted hover:bg-[var(--surface-muted)] hover:text-strong"
                             >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                >
                                     <path d="M18 6 6 18M6 6l12 12" />
                                 </svg>
                             </button>
@@ -389,7 +395,11 @@ export function DensitySwitcher({
 }) {
     const reduce = useReducedMotion();
     return (
-        <div className="sims-glass-pill inline-flex items-center gap-0.5 p-1" role="tablist" aria-label="Kepadatan tabel">
+        <div
+            className="sims-glass-pill inline-flex items-center gap-0.5 p-1"
+            role="tablist"
+            aria-label="Kepadatan tabel"
+        >
             {options.map((opt) => {
                 const active = value === opt.value;
                 return (
@@ -398,8 +408,9 @@ export function DensitySwitcher({
                         role="tab"
                         aria-selected={active}
                         onClick={() => onChange(opt.value)}
-                        className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${active ? 'text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
-                            }`}
+                        className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                            active ? 'text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
+                        }`}
                     >
                         {active && (
                             <motion.span
@@ -441,8 +452,9 @@ export function GlassTabs({
                         role="tab"
                         aria-selected={active}
                         onClick={() => onChange(tab.value)}
-                        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${active ? 'text-strong' : 'text-muted hover:text-strong'
-                            }`}
+                        className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                            active ? 'text-strong' : 'text-muted hover:text-strong'
+                        }`}
                     >
                         {active && (
                             <motion.span

@@ -29,8 +29,8 @@
                 --warning-soft: #fef3c7;
                 --danger-soft: #fee2e2;
                 --info-soft: #dbeafe;
-                --shadow-card: 0 1px 2px rgba(15, 23, 42, .04);
-                --shadow-pop: 0 12px 32px rgba(15, 23, 42, .16);
+                --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+                --shadow-pop: 0 12px 32px rgba(15, 23, 42, 0.16);
             }
             .dark {
                 --canvas: #0b1220;
@@ -48,131 +48,760 @@
                 --warning-soft: #33290a;
                 --danger-soft: #3a1313;
                 --info-soft: #12263f;
-                --shadow-pop: 0 16px 40px rgba(0, 0, 0, .55);
+                --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55);
             }
-            * { box-sizing: border-box; }
-            body { margin: 0; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--canvas); color: var(--text-body); }
-            button, input, select, textarea { font: inherit; }
-            a { color: inherit; text-decoration: none; }
-            .hidden { display: none !important; }
-            .tabular { font-variant-numeric: tabular-nums; }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family:
+                    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                background: var(--canvas);
+                color: var(--text-body);
+            }
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .hidden {
+                display: none !important;
+            }
+            .tabular {
+                font-variant-numeric: tabular-nums;
+            }
 
-            .layout { display: flex; min-height: 100vh; }
-            aside { width: 256px; background: var(--slate); color: #e2e8f0; display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40; transition: width .2s, transform .2s; }
-            aside.collapsed { width: 76px; }
-            aside .brand { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 16px; font-weight: 800; border-bottom: 1px solid #334155; }
-            aside .brand img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; flex-shrink: 0; }
-            aside .brand span.badge { margin-left: auto; font-size: 9px; background: var(--emerald); color: #fff; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
-            aside.collapsed .brand span.badge, aside.collapsed .brand .name { display: none; }
-            aside nav { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; }
-            aside nav .sec { padding: 8px 10px 2px; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
-            aside.collapsed nav .sec { display: none; }
-            aside nav button { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: transparent; color: #cbd5e1; border: 0; cursor: pointer; text-align: left; font-weight: 500; font-size: 13px; }
-            aside nav button:hover { background: rgba(51, 65, 85, 0.6); color: #fff; }
-            aside nav button.active { background: var(--emerald); color: #fff; }
-            aside.collapsed nav button { justify-content: center; }
-            aside.collapsed nav button .label { display: none; }
-            aside .foot { border-top: 1px solid #334155; padding: 12px; }
-            aside .foot .who { background: rgba(30, 41, 59, 0.7); border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; font-size: 12px; }
-            aside .foot .who strong { display: block; color: #fff; }
-            aside .foot .who small { color: #94a3b8; }
-            aside.collapsed .foot .who { display: none; }
-            aside .foot button { width: 100%; border: 0; border-radius: 12px; padding: 8px 10px; background: #334155; color: #e2e8f0; cursor: pointer; font-weight: 600; font-size: 12px; }
-            aside .foot button:hover { background: #dc2626; color: #fff; }
-            aside .collapse-btn { position: absolute; top: 74px; right: 10px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: #334155; color: #cbd5e1; cursor: pointer; font-size: 12px; }
-            aside .collapse-btn:hover { background: #475569; color: #fff; }
+            .layout {
+                display: flex;
+                min-height: 100vh;
+            }
+            aside {
+                width: 256px;
+                background: var(--slate);
+                color: #e2e8f0;
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 40;
+                transition:
+                    width 0.2s,
+                    transform 0.2s;
+            }
+            aside.collapsed {
+                width: 76px;
+            }
+            aside .brand {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 16px;
+                font-size: 16px;
+                font-weight: 800;
+                border-bottom: 1px solid #334155;
+            }
+            aside .brand img {
+                width: 34px;
+                height: 34px;
+                object-fit: contain;
+                background: #fff;
+                border-radius: 10px;
+                padding: 3px;
+                flex-shrink: 0;
+            }
+            aside .brand span.badge {
+                margin-left: auto;
+                font-size: 9px;
+                background: var(--emerald);
+                color: #fff;
+                padding: 2px 6px;
+                border-radius: 4px;
+                text-transform: uppercase;
+            }
+            aside.collapsed .brand span.badge,
+            aside.collapsed .brand .name {
+                display: none;
+            }
+            aside nav {
+                padding: 12px;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                overflow-y: auto;
+            }
+            aside nav .sec {
+                padding: 8px 10px 2px;
+                font-size: 9px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #64748b;
+            }
+            aside.collapsed nav .sec {
+                display: none;
+            }
+            aside nav button {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 10px;
+                border-radius: 12px;
+                background: transparent;
+                color: #cbd5e1;
+                border: 0;
+                cursor: pointer;
+                text-align: left;
+                font-weight: 500;
+                font-size: 13px;
+            }
+            aside nav button:hover {
+                background: rgba(51, 65, 85, 0.6);
+                color: #fff;
+            }
+            aside nav button.active {
+                background: var(--emerald);
+                color: #fff;
+            }
+            aside.collapsed nav button {
+                justify-content: center;
+            }
+            aside.collapsed nav button .label {
+                display: none;
+            }
+            aside .foot {
+                border-top: 1px solid #334155;
+                padding: 12px;
+            }
+            aside .foot .who {
+                background: rgba(30, 41, 59, 0.7);
+                border-radius: 12px;
+                padding: 9px 10px;
+                margin-bottom: 8px;
+                font-size: 12px;
+            }
+            aside .foot .who strong {
+                display: block;
+                color: #fff;
+            }
+            aside .foot .who small {
+                color: #94a3b8;
+            }
+            aside.collapsed .foot .who {
+                display: none;
+            }
+            aside .foot button {
+                width: 100%;
+                border: 0;
+                border-radius: 12px;
+                padding: 8px 10px;
+                background: #334155;
+                color: #e2e8f0;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 12px;
+            }
+            aside .foot button:hover {
+                background: #dc2626;
+                color: #fff;
+            }
+            aside .collapse-btn {
+                position: absolute;
+                top: 74px;
+                right: 10px;
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                border: 0;
+                background: #334155;
+                color: #cbd5e1;
+                cursor: pointer;
+                font-size: 12px;
+            }
+            aside .collapse-btn:hover {
+                background: #475569;
+                color: #fff;
+            }
 
-            .main { margin-left: 256px; flex: 1; min-width: 0; display: flex; flex-direction: column; transition: margin-left .2s; }
-            .main.collapsed { margin-left: 76px; }
-            header { height: 64px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; padding: 0 20px; position: sticky; top: 0; z-index: 30; }
-            header .title { font-weight: 700; font-size: 13px; color: var(--text-strong); }
-            header .sub { font-size: 11px; color: var(--text-muted); }
-            header .unit-switch { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--subtle); cursor: pointer; }
-            header .unit-switch .jb { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
-            header .unit-switch .jb.SD { background: rgba(37,99,235,.12); color: #2563eb; }
-            header .unit-switch .jb.SMP { background: rgba(124,58,237,.12); color: #7c3aed; }
-            header .unit-switch .jb.SMA { background: rgba(13,148,136,.12); color: #0d9488; }
-            header .unit-switch .jb.SMK { background: rgba(180,83,9,.14); color: #b45309; }
-            header .unit-switch select { border: 0; background: transparent; color: var(--text-strong); font-size: 13px; font-weight: 600; outline: none; max-width: 260px; }
-            header .search-btn { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--subtle); color: var(--text-muted); cursor: pointer; font-size: 13px; }
-            header .search-btn kbd { border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; font-size: 10px; font-weight: 700; background: var(--card); }
-            header .icon-btn { padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--subtle); color: var(--text-muted); cursor: pointer; line-height: 1; }
-            main { padding: 22px; flex: 1; }
-            h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -.01em; }
-            .muted { color: var(--text-muted); font-size: 13px; margin: 0; }
+            .main {
+                margin-left: 256px;
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                transition: margin-left 0.2s;
+            }
+            .main.collapsed {
+                margin-left: 76px;
+            }
+            header {
+                height: 64px;
+                background: var(--card);
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 0 20px;
+                position: sticky;
+                top: 0;
+                z-index: 30;
+            }
+            header .title {
+                font-weight: 700;
+                font-size: 13px;
+                color: var(--text-strong);
+            }
+            header .sub {
+                font-size: 11px;
+                color: var(--text-muted);
+            }
+            header .unit-switch {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 10px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--subtle);
+                cursor: pointer;
+            }
+            header .unit-switch .jb {
+                font-size: 9px;
+                font-weight: 800;
+                padding: 2px 6px;
+                border-radius: 5px;
+            }
+            header .unit-switch .jb.SD {
+                background: rgba(37, 99, 235, 0.12);
+                color: #2563eb;
+            }
+            header .unit-switch .jb.SMP {
+                background: rgba(124, 58, 237, 0.12);
+                color: #7c3aed;
+            }
+            header .unit-switch .jb.SMA {
+                background: rgba(13, 148, 136, 0.12);
+                color: #0d9488;
+            }
+            header .unit-switch .jb.SMK {
+                background: rgba(180, 83, 9, 0.14);
+                color: #b45309;
+            }
+            header .unit-switch select {
+                border: 0;
+                background: transparent;
+                color: var(--text-strong);
+                font-size: 13px;
+                font-weight: 600;
+                outline: none;
+                max-width: 260px;
+            }
+            header .search-btn {
+                margin-left: auto;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 10px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--subtle);
+                color: var(--text-muted);
+                cursor: pointer;
+                font-size: 13px;
+            }
+            header .search-btn kbd {
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 1px 5px;
+                font-size: 10px;
+                font-weight: 700;
+                background: var(--card);
+            }
+            header .icon-btn {
+                padding: 8px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--subtle);
+                color: var(--text-muted);
+                cursor: pointer;
+                line-height: 1;
+            }
+            main {
+                padding: 22px;
+                flex: 1;
+            }
+            h1 {
+                margin: 0 0 4px;
+                font-size: 22px;
+                font-weight: 800;
+                color: var(--text-strong);
+                letter-spacing: -0.01em;
+            }
+            .muted {
+                color: var(--text-muted);
+                font-size: 13px;
+                margin: 0;
+            }
 
-            .grid { display: grid; gap: 16px; }
-            .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            @media (max-width: 1000px) { .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } aside { transform: translateX(-100%); width: 256px !important; } aside.open { transform: none; } .main { margin-left: 0 !important; } aside .collapse-btn { display: none; } }
-            .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-card); }
-            .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text-strong); }
-            .card .hint { font-size: 12px; color: var(--text-muted); margin: 0 0 12px; }
-            .stat { border-radius: 16px; padding: 18px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
-            .stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); font-weight: 700; }
-            .stat .value { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--text-strong); }
-            .stat .delta { font-size: 11px; font-weight: 600; margin-top: 2px; }
-            .stat.good .delta { color: #2e7d32; } .stat.warn .delta { color: #b45309; }
-            .ai-bar { border-radius: 16px; padding: 16px; border: 1px solid color-mix(in srgb, var(--emerald) 30%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--emerald) 10%, transparent), transparent); display: flex; gap: 12px; align-items: flex-start; }
-            .ai-bar .spark { width: 36px; height: 36px; border-radius: 12px; background: var(--emerald); color: #fff; display: grid; place-items: center; flex-shrink: 0; font-size: 16px; }
-            .ai-bar .tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--emerald); }
-            .ai-bar ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-            .ai-bar li { font-size: 13px; color: var(--text-body); display: flex; gap: 8px; }
-            .ai-bar li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); margin-top: 7px; flex-shrink: 0; }
-            .queue-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); background: var(--subtle); border-radius: 12px; padding: 10px 14px; cursor: pointer; text-align: left; width: 100%; }
-            .queue-item:hover { background: var(--muted-bg); }
-            .queue-item .qi-title { font-size: 13px; font-weight: 600; color: var(--text-strong); }
-            .queue-item .qi-detail { font-size: 11px; color: var(--text-muted); }
+            .grid {
+                display: grid;
+                gap: 16px;
+            }
+            .grid.cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .grid.cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .grid.cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            @media (max-width: 1000px) {
+                .grid.cols-2,
+                .grid.cols-3,
+                .grid.cols-4 {
+                    grid-template-columns: 1fr;
+                }
+                aside {
+                    transform: translateX(-100%);
+                    width: 256px !important;
+                }
+                aside.open {
+                    transform: none;
+                }
+                .main {
+                    margin-left: 0 !important;
+                }
+                aside .collapse-btn {
+                    display: none;
+                }
+            }
+            .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 20px;
+                box-shadow: var(--shadow-card);
+            }
+            .card h2 {
+                margin: 0 0 4px;
+                font-size: 14px;
+                font-weight: 700;
+                color: var(--text-strong);
+            }
+            .card .hint {
+                font-size: 12px;
+                color: var(--text-muted);
+                margin: 0 0 12px;
+            }
+            .stat {
+                border-radius: 16px;
+                padding: 18px;
+                background: var(--card);
+                border: 1px solid var(--border);
+                box-shadow: var(--shadow-card);
+            }
+            .stat .label {
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--text-muted);
+                font-weight: 700;
+            }
+            .stat .value {
+                font-size: 24px;
+                font-weight: 800;
+                margin-top: 6px;
+                color: var(--text-strong);
+            }
+            .stat .delta {
+                font-size: 11px;
+                font-weight: 600;
+                margin-top: 2px;
+            }
+            .stat.good .delta {
+                color: #2e7d32;
+            }
+            .stat.warn .delta {
+                color: #b45309;
+            }
+            .ai-bar {
+                border-radius: 16px;
+                padding: 16px;
+                border: 1px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+                background: linear-gradient(90deg, color-mix(in srgb, var(--emerald) 10%, transparent), transparent);
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            .ai-bar .spark {
+                width: 36px;
+                height: 36px;
+                border-radius: 12px;
+                background: var(--emerald);
+                color: #fff;
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+                font-size: 16px;
+            }
+            .ai-bar .tag {
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--emerald);
+            }
+            .ai-bar ul {
+                margin: 6px 0 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            .ai-bar li {
+                font-size: 13px;
+                color: var(--text-body);
+                display: flex;
+                gap: 8px;
+            }
+            .ai-bar li::before {
+                content: '';
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--emerald);
+                margin-top: 7px;
+                flex-shrink: 0;
+            }
+            .queue-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border: 1px solid var(--border);
+                background: var(--subtle);
+                border-radius: 12px;
+                padding: 10px 14px;
+                cursor: pointer;
+                text-align: left;
+                width: 100%;
+            }
+            .queue-item:hover {
+                background: var(--muted-bg);
+            }
+            .queue-item .qi-title {
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text-strong);
+            }
+            .queue-item .qi-detail {
+                font-size: 11px;
+                color: var(--text-muted);
+            }
 
-            form.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            label.field { display: block; font-size: 12px; }
-            label.field span { display: block; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
-            input, select, textarea { width: 100%; border: 1px solid var(--border-strong); border-radius: 12px; padding: 8px 10px; background: var(--card); font-size: 13px; color: var(--text-strong); outline: none; }
-            input:focus, select:focus, textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(46, 125, 50, .15); }
-            .span-2 { grid-column: span 2; }
-            .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
-            .btn.primary { background: var(--emerald); color: #fff; }
-            .btn.primary:hover { filter: brightness(.92); }
-            .btn.gold { background: var(--gold); color: #0f172a; }
-            .btn.navy { background: var(--navy); color: #fff; }
-            .btn.ghost { background: var(--subtle); color: var(--text-body); border: 1px solid var(--border); }
-            .btn.danger { background: #dc2626; color: #fff; }
-            .btn:disabled { opacity: .6; cursor: not-allowed; }
+            form.row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            label.field {
+                display: block;
+                font-size: 12px;
+            }
+            label.field span {
+                display: block;
+                font-weight: 700;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                margin-bottom: 4px;
+            }
+            input,
+            select,
+            textarea {
+                width: 100%;
+                border: 1px solid var(--border-strong);
+                border-radius: 12px;
+                padding: 8px 10px;
+                background: var(--card);
+                font-size: 13px;
+                color: var(--text-strong);
+                outline: none;
+            }
+            input:focus,
+            select:focus,
+            textarea:focus {
+                border-color: var(--emerald);
+                box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+            }
+            .span-2 {
+                grid-column: span 2;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                border: 0;
+                border-radius: 12px;
+                padding: 8px 14px;
+                font-weight: 600;
+                font-size: 13px;
+                cursor: pointer;
+            }
+            .btn.primary {
+                background: var(--emerald);
+                color: #fff;
+            }
+            .btn.primary:hover {
+                filter: brightness(0.92);
+            }
+            .btn.gold {
+                background: var(--gold);
+                color: #0f172a;
+            }
+            .btn.navy {
+                background: var(--navy);
+                color: #fff;
+            }
+            .btn.ghost {
+                background: var(--subtle);
+                color: var(--text-body);
+                border: 1px solid var(--border);
+            }
+            .btn.danger {
+                background: #dc2626;
+                color: #fff;
+            }
+            .btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
 
-            table { width: 100%; border-collapse: collapse; font-size: 13px; }
-            th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); padding: 8px; position: sticky; top: 0; background: var(--card); z-index: 2; }
-            td { padding: 8px; border-top: 1px solid var(--border); color: var(--text-body); }
-            tbody tr:hover { background: var(--subtle); }
-            .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--muted-bg); color: var(--text-body); }
-            .badge.emerald { background: var(--success-soft); color: #2e7d32; }
-            .badge.gold { background: var(--warning-soft); color: #b45309; }
-            .badge.red { background: var(--danger-soft); color: #b91c1c; }
-            .badge.navy { background: var(--info-soft); color: #1d4ed8; }
-            .list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-            .list li { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-            .toast { position: fixed; bottom: 20px; right: 20px; z-index: 100; border-radius: 12px; padding: 12px 16px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-pop); max-width: 380px; }
-            .toast.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-            .toast.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+            th {
+                text-align: left;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--text-muted);
+                padding: 8px;
+                position: sticky;
+                top: 0;
+                background: var(--card);
+                z-index: 2;
+            }
+            td {
+                padding: 8px;
+                border-top: 1px solid var(--border);
+                color: var(--text-body);
+            }
+            tbody tr:hover {
+                background: var(--subtle);
+            }
+            .badge {
+                display: inline-block;
+                padding: 2px 8px;
+                border-radius: 999px;
+                font-size: 10px;
+                font-weight: 700;
+                background: var(--muted-bg);
+                color: var(--text-body);
+            }
+            .badge.emerald {
+                background: var(--success-soft);
+                color: #2e7d32;
+            }
+            .badge.gold {
+                background: var(--warning-soft);
+                color: #b45309;
+            }
+            .badge.red {
+                background: var(--danger-soft);
+                color: #b91c1c;
+            }
+            .badge.navy {
+                background: var(--info-soft);
+                color: #1d4ed8;
+            }
+            .list {
+                list-style: none;
+                margin: 12px 0 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .list li {
+                background: var(--subtle);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 8px 12px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+            }
+            .toast {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 100;
+                border-radius: 12px;
+                padding: 12px 16px;
+                font-size: 13px;
+                font-weight: 600;
+                box-shadow: var(--shadow-pop);
+                max-width: 380px;
+            }
+            .toast.ok {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+            .toast.err {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
 
-            .auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(135deg, var(--navy), var(--slate) 45%, var(--emerald)); }
-            .auth .box { width: 100%; max-width: 420px; background: var(--card); border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(15, 23, 42, .25); }
-            .auth .box.wide { max-width: 900px; }
-            .auth h1 { font-size: 20px; }
-            .auth .logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--border); display: grid; place-items: center; padding: 4px; flex-shrink: 0; }
-            .auth .logo img { width: 100%; height: 100%; object-fit: contain; }
-            .hero { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-            .checklist li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; margin-bottom: 8px; }
-            .checklist .done { color: var(--text-muted); text-decoration: line-through; }
-            .palette-overlay { position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 23, .45); display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; }
-            .palette { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-pop); overflow: hidden; }
-            .palette input { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); padding: 14px 16px; font-size: 14px; }
-            .palette input:focus { box-shadow: none; }
-            .palette .results { max-height: 50vh; overflow-y: auto; padding: 8px; }
-            .palette .group { padding: 8px 10px 4px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--text-faint); }
-            .palette .result { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text-body); cursor: pointer; font-size: 13px; text-align: left; }
-            .palette .result:hover, .palette .result.active { background: var(--muted-bg); color: var(--text-strong); }
-            .palette .result small { display: block; color: var(--text-faint); font-size: 11px; }
+            .auth {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                background: linear-gradient(135deg, var(--navy), var(--slate) 45%, var(--emerald));
+            }
+            .auth .box {
+                width: 100%;
+                max-width: 420px;
+                background: var(--card);
+                border-radius: 24px;
+                padding: 32px;
+                box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+            }
+            .auth .box.wide {
+                max-width: 900px;
+            }
+            .auth h1 {
+                font-size: 20px;
+            }
+            .auth .logo {
+                width: 56px;
+                height: 56px;
+                border-radius: 14px;
+                background: #fff;
+                box-shadow: 0 0 0 1px var(--border);
+                display: grid;
+                place-items: center;
+                padding: 4px;
+                flex-shrink: 0;
+            }
+            .auth .logo img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+            .hero {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            .checklist li {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 14px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+            .checklist .done {
+                color: var(--text-muted);
+                text-decoration: line-through;
+            }
+            .palette-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 120;
+                background: rgba(2, 6, 23, 0.45);
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                padding: 10vh 16px 16px;
+            }
+            .palette {
+                width: 100%;
+                max-width: 560px;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                box-shadow: var(--shadow-pop);
+                overflow: hidden;
+            }
+            .palette input {
+                border: 0;
+                border-radius: 0;
+                border-bottom: 1px solid var(--border);
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+            .palette input:focus {
+                box-shadow: none;
+            }
+            .palette .results {
+                max-height: 50vh;
+                overflow-y: auto;
+                padding: 8px;
+            }
+            .palette .group {
+                padding: 8px 10px 4px;
+                font-size: 9px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                color: var(--text-faint);
+            }
+            .palette .result {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 9px 10px;
+                border: 0;
+                border-radius: 10px;
+                background: transparent;
+                color: var(--text-body);
+                cursor: pointer;
+                font-size: 13px;
+                text-align: left;
+            }
+            .palette .result:hover,
+            .palette .result.active {
+                background: var(--muted-bg);
+                color: var(--text-strong);
+            }
+            .palette .result small {
+                display: block;
+                color: var(--text-faint);
+                font-size: 11px;
+            }
         </style>
     </head>
     <body>
@@ -180,11 +809,19 @@
         <script>
             // ===== Konfigurasi deploy =====
             const API_BASE = (window.SIMS_API_BASE || window.location.origin).replace(/\/$/, '');
-                        const TOKEN_KEY = 'sims_token';
+            const TOKEN_KEY = 'sims_token';
             const UNIT_KEY = 'sims_unit_id';
 
             // ===== State & helpers =====
-            const state = { user: null, units: [], unit: null, page: 'dashboard', data: null, error: null, busy: false };
+            const state = {
+                user: null,
+                units: [],
+                unit: null,
+                page: 'dashboard',
+                data: null,
+                error: null,
+                busy: false,
+            };
             let toastTimer = null;
 
             function toast(msg, type = 'ok') {
@@ -197,10 +834,18 @@
                 toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
             }
 
-            function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
-            function unitId() { return localStorage.getItem(UNIT_KEY) || ''; }
-            function setToken(v) { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); }
-            function setUnitId(v) { v ? localStorage.setItem(UNIT_KEY, v) : localStorage.removeItem(UNIT_KEY); }
+            function token() {
+                return localStorage.getItem(TOKEN_KEY) || '';
+            }
+            function unitId() {
+                return localStorage.getItem(UNIT_KEY) || '';
+            }
+            function setToken(v) {
+                v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY);
+            }
+            function setUnitId(v) {
+                v ? localStorage.setItem(UNIT_KEY, v) : localStorage.removeItem(UNIT_KEY);
+            }
 
             async function api(path, opts = {}) {
                 const headers = { Accept: 'application/json', ...(opts.headers || {}) };
@@ -213,29 +858,50 @@
                     headers,
                     body: opts.body ? JSON.stringify(opts.body) : undefined,
                 });
-                if (res.status === 401) { setToken(''); state.user = null; render(); throw new Error('Sesi berakhir. Silakan hubungkan ulang.'); }
+                if (res.status === 401) {
+                    setToken('');
+                    state.user = null;
+                    render();
+                    throw new Error('Sesi berakhir. Silakan hubungkan ulang.');
+                }
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
-                    const first = data.errors && Object.values(data.errors)[0] || data.message || 'Terjadi kesalahan.';
+                    const first =
+                        (data.errors && Object.values(data.errors)[0]) || data.message || 'Terjadi kesalahan.';
                     throw new Error(Array.isArray(first) ? first[0] : first);
                 }
                 return data;
             }
 
-            function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-            function rupiah(n) { return 'Rp' + Number(n ?? 0).toLocaleString('id-ID'); }
-            function badge(tone, text) { return `<span class="badge ${tone}">${esc(text)}</span>`; }
+            function esc(v) {
+                return String(v ?? '').replace(
+                    /[&<>"']/g,
+                    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+                );
+            }
+            function rupiah(n) {
+                return 'Rp' + Number(n ?? 0).toLocaleString('id-ID');
+            }
+            function badge(tone, text) {
+                return `<span class="badge ${tone}">${esc(text)}</span>`;
+            }
 
             // ===== Auth flow: Bearer token diterbitkan backend SIMS (/api/auth/token) =====
             async function boot() {
-                if (!token()) { render(); return; }
+                if (!token()) {
+                    render();
+                    return;
+                }
 
                 try {
                     state.user = await api('/me');
                     state.units = await api('/units');
                     if (state.user.unit_id) setUnitId(state.user.unit_id);
-                    const active = state.units.find(u => String(u.id) === unitId()) || state.units[0];
-                    if (active) { state.unit = active; setUnitId(active.id); }
+                    const active = state.units.find((u) => String(u.id) === unitId()) || state.units[0];
+                    if (active) {
+                        state.unit = active;
+                        setUnitId(active.id);
+                    }
                     await loadPage(state.unit ? 'dashboard' : 'onboarding');
                 } catch (e) {
                     toast(e.message, 'err');
@@ -247,7 +913,17 @@
                 state.page = page;
                 state.error = null;
                 try {
-                    const routes = { dashboard: '/dashboard', onboarding: '/me', 'master-data': '/master-data', spmb: '/spmb', kesiswaan: '/kesiswaan', erapor: '/erapor', finance: '/finance', whatsapp: '/whatsapp', smk: '/smk' };
+                    const routes = {
+                        dashboard: '/dashboard',
+                        onboarding: '/me',
+                        'master-data': '/master-data',
+                        spmb: '/spmb',
+                        kesiswaan: '/kesiswaan',
+                        erapor: '/erapor',
+                        finance: '/finance',
+                        whatsapp: '/whatsapp',
+                        smk: '/smk',
+                    };
                     state.data = await api(routes[page] || '/dashboard');
                     if (page === 'dashboard' && state.data && state.data.unit) {
                         state.unit = state.data.unit;
@@ -261,7 +937,13 @@
             }
 
             function logout() {
-                setToken(''); setUnitId(''); state.user = null; state.unit = null; state.units = []; state.data = null; state.page = 'dashboard';
+                setToken('');
+                setUnitId('');
+                state.user = null;
+                state.unit = null;
+                state.units = [];
+                state.data = null;
+                state.page = 'dashboard';
                 render();
             }
 
@@ -280,13 +962,19 @@
             const THEME_KEY = 'sims-theme';
             function applyTheme() {
                 let t = 'light';
-                try { t = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+                try {
+                    t =
+                        localStorage.getItem(THEME_KEY) ||
+                        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                } catch (e) {}
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 return t;
             }
             function toggleTheme() {
                 const dark = document.documentElement.classList.contains('dark');
-                try { localStorage.setItem(THEME_KEY, dark ? 'light' : 'dark'); } catch (e) {}
+                try {
+                    localStorage.setItem(THEME_KEY, dark ? 'light' : 'dark');
+                } catch (e) {}
                 applyTheme();
                 render();
             }
@@ -297,15 +985,30 @@
 
             function render() {
                 const app = document.getElementById('app');
-                if (!token() || !state.user) { app.innerHTML = renderAuth(); attachAuth(); return; }
-                const collapsed = (() => { try { return localStorage.getItem('sims-sidebar-collapsed') === '1'; } catch (e) { return false; } })();
+                if (!token() || !state.user) {
+                    app.innerHTML = renderAuth();
+                    attachAuth();
+                    return;
+                }
+                const collapsed = (() => {
+                    try {
+                        return localStorage.getItem('sims-sidebar-collapsed') === '1';
+                    } catch (e) {
+                        return false;
+                    }
+                })();
                 const isDark = document.documentElement.classList.contains('dark');
                 let lastSec = '';
-                const navHtml = navItems.map(([key, label, sec]) => {
-                    let secHtml = '';
-                    if (sec !== lastSec) { secHtml = `<div class="sec">${sec}</div>`; lastSec = sec; }
-                    return `${secHtml}<button data-page="${key}" title="${label}" class="${state.page === key ? 'active' : ''}"><span>•</span><span class="label">${label}</span></button>`;
-                }).join('');
+                const navHtml = navItems
+                    .map(([key, label, sec]) => {
+                        let secHtml = '';
+                        if (sec !== lastSec) {
+                            secHtml = `<div class="sec">${sec}</div>`;
+                            lastSec = sec;
+                        }
+                        return `${secHtml}<button data-page="${key}" title="${label}" class="${state.page === key ? 'active' : ''}"><span>•</span><span class="label">${label}</span></button>`;
+                    })
+                    .join('');
                 app.innerHTML = `
                     <div id="toast" class="toast ok hidden"></div>
                     <div class="layout">
@@ -322,7 +1025,7 @@
                             <header>
                                 <div class="unit-switch">
                                     ${state.unit ? `<span class="jb ${esc(state.unit.jenjang)}">${esc(state.unit.jenjang)}</span>` : ''}
-                                    ${state.units.length > 0 ? `<select id="unit-switch">${state.units.map(u => `<option value="${u.id}" ${state.unit && u.id === state.unit.id ? 'selected' : ''}>${esc(u.name)} · ${esc(u.npsn)}</option>`).join('')}</select>` : `<div class="title">Belum ada unit aktif</div>`}
+                                    ${state.units.length > 0 ? `<select id="unit-switch">${state.units.map((u) => `<option value="${u.id}" ${state.unit && u.id === state.unit.id ? 'selected' : ''}>${esc(u.name)} · ${esc(u.npsn)}</option>`).join('')}</select>` : `<div class="title">Belum ada unit aktif</div>`}
                                 </div>
                                 <button class="search-btn" id="open-palette">🔎 <span>Cari cepat...</span> <kbd>Ctrl K</kbd></button>
                                 <button class="icon-btn" id="theme-toggle" title="Ganti tema">${isDark ? '☀' : '☾'}</button>
@@ -335,24 +1038,57 @@
             }
 
             function paletteItems() {
-                const nav = navItems.map(([key, label]) => ({ group: 'Navigasi', label, run: () => { paletteOpen = false; loadPage(key); } }));
+                const nav = navItems.map(([key, label]) => ({
+                    group: 'Navigasi',
+                    label,
+                    run: () => {
+                        paletteOpen = false;
+                        loadPage(key);
+                    },
+                }));
                 const actions = [
-                    { group: 'Aksi Cepat', label: 'Catat Pembayaran SPP', run: () => { paletteOpen = false; loadPage('finance'); } },
-                    { group: 'Aksi Cepat', label: 'Input Nilai E-Rapor', run: () => { paletteOpen = false; loadPage('erapor'); } },
-                    { group: 'Aksi Cepat', label: 'Catat Presensi Harian', run: () => { paletteOpen = false; loadPage('kesiswaan'); } },
+                    {
+                        group: 'Aksi Cepat',
+                        label: 'Catat Pembayaran SPP',
+                        run: () => {
+                            paletteOpen = false;
+                            loadPage('finance');
+                        },
+                    },
+                    {
+                        group: 'Aksi Cepat',
+                        label: 'Input Nilai E-Rapor',
+                        run: () => {
+                            paletteOpen = false;
+                            loadPage('erapor');
+                        },
+                    },
+                    {
+                        group: 'Aksi Cepat',
+                        label: 'Catat Presensi Harian',
+                        run: () => {
+                            paletteOpen = false;
+                            loadPage('kesiswaan');
+                        },
+                    },
                 ];
                 return [...nav, ...actions];
             }
 
             function renderPalette() {
                 const q = paletteQuery.trim().toLowerCase();
-                const items = paletteItems().filter(i => !q || i.label.toLowerCase().includes(q));
+                const items = paletteItems().filter((i) => !q || i.label.toLowerCase().includes(q));
                 let last = '';
-                const rows = items.map((i, idx) => {
-                    let g = '';
-                    if (i.group !== last) { g = `<div class="group">${i.group}</div>`; last = i.group; }
-                    return `${g}<button class="result" data-idx="${idx}"><span>${esc(i.label)}</span></button>`;
-                }).join('');
+                const rows = items
+                    .map((i, idx) => {
+                        let g = '';
+                        if (i.group !== last) {
+                            g = `<div class="group">${i.group}</div>`;
+                            last = i.group;
+                        }
+                        return `${g}<button class="result" data-idx="${idx}"><span>${esc(i.label)}</span></button>`;
+                    })
+                    .join('');
                 return `<div class="palette-overlay" id="palette-overlay"><div class="palette"><input id="palette-input" placeholder="Cari halaman atau aksi cepat..." value="${esc(paletteQuery)}" /><div class="results">${rows || '<div class="group">Tidak ada hasil</div>'}</div></div></div>`;
             }
 
@@ -407,63 +1143,133 @@
             }
 
             function attachShell() {
-                document.querySelectorAll('aside nav button').forEach(b => b.onclick = () => { document.getElementById('sidebar').classList.remove('open'); loadPage(b.dataset.page); });
+                document.querySelectorAll('aside nav button').forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            document.getElementById('sidebar').classList.remove('open');
+                            loadPage(b.dataset.page);
+                        }),
+                );
                 document.getElementById('logout').onclick = logout;
                 const collapse = document.getElementById('collapse');
-                if (collapse) collapse.onclick = () => {
-                    const cur = (() => { try { return localStorage.getItem('sims-sidebar-collapsed') === '1'; } catch (e) { return false; } })();
-                    try { localStorage.setItem('sims-sidebar-collapsed', cur ? '0' : '1'); } catch (e) {}
-                    render();
-                };
+                if (collapse)
+                    collapse.onclick = () => {
+                        const cur = (() => {
+                            try {
+                                return localStorage.getItem('sims-sidebar-collapsed') === '1';
+                            } catch (e) {
+                                return false;
+                            }
+                        })();
+                        try {
+                            localStorage.setItem('sims-sidebar-collapsed', cur ? '0' : '1');
+                        } catch (e) {}
+                        render();
+                    };
                 const themeBtn = document.getElementById('theme-toggle');
                 if (themeBtn) themeBtn.onclick = toggleTheme;
                 const palBtn = document.getElementById('open-palette');
-                if (palBtn) palBtn.onclick = () => { paletteOpen = true; paletteQuery = ''; render(); setTimeout(() => document.getElementById('palette-input')?.focus(), 20); };
+                if (palBtn)
+                    palBtn.onclick = () => {
+                        paletteOpen = true;
+                        paletteQuery = '';
+                        render();
+                        setTimeout(() => document.getElementById('palette-input')?.focus(), 20);
+                    };
                 const overlay = document.getElementById('palette-overlay');
                 if (overlay) {
-                    overlay.onmousedown = (e) => { if (e.target === overlay) { paletteOpen = false; render(); } };
+                    overlay.onmousedown = (e) => {
+                        if (e.target === overlay) {
+                            paletteOpen = false;
+                            render();
+                        }
+                    };
                     const input = document.getElementById('palette-input');
-                    input.oninput = () => { paletteQuery = input.value; const pos = input.selectionStart; render(); const el = document.getElementById('palette-input'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } };
-                    overlay.querySelectorAll('.result').forEach((b, idx) => { b.onclick = () => paletteItems().filter(i => !paletteQuery.trim() || i.label.toLowerCase().includes(paletteQuery.trim().toLowerCase()))[idx]?.run(); });
+                    input.oninput = () => {
+                        paletteQuery = input.value;
+                        const pos = input.selectionStart;
+                        render();
+                        const el = document.getElementById('palette-input');
+                        if (el) {
+                            el.focus();
+                            el.setSelectionRange(pos, pos);
+                        }
+                    };
+                    overlay.querySelectorAll('.result').forEach((b, idx) => {
+                        b.onclick = () =>
+                            paletteItems()
+                                .filter(
+                                    (i) =>
+                                        !paletteQuery.trim() ||
+                                        i.label.toLowerCase().includes(paletteQuery.trim().toLowerCase()),
+                                )
+                                [idx]?.run();
+                    });
                 }
                 const sw = document.getElementById('unit-switch');
-                if (sw) sw.onchange = async () => {
-                    const id = Number(sw.value);
-                    try { await api('/units/' + id + '/switch', { method: 'POST', body: { unit_id: id } }); } catch (e) { /* fallback local switcher below */ }
-                    setUnitId(id);
-                    state.unit = state.units.find(u => u.id === id) || state.unit;
-                    await loadPage(state.page);
-                };
+                if (sw)
+                    sw.onchange = async () => {
+                        const id = Number(sw.value);
+                        try {
+                            await api('/units/' + id + '/switch', { method: 'POST', body: { unit_id: id } });
+                        } catch (e) {
+                            /* fallback local switcher below */
+                        }
+                        setUnitId(id);
+                        state.unit = state.units.find((u) => u.id === id) || state.unit;
+                        await loadPage(state.page);
+                    };
                 const erSubject = document.getElementById('er-subject');
-                if (erSubject) erSubject.onchange = () => { state.simsErSubject = Number(erSubject.value); render(); };
-                document.querySelectorAll('[data-fin-select]').forEach(li => { li.onclick = () => { state.simsFinSelected = Number(li.dataset.finSelect); render(); }; });
+                if (erSubject)
+                    erSubject.onchange = () => {
+                        state.simsErSubject = Number(erSubject.value);
+                        render();
+                    };
+                document.querySelectorAll('[data-fin-select]').forEach((li) => {
+                    li.onclick = () => {
+                        state.simsFinSelected = Number(li.dataset.finSelect);
+                        render();
+                    };
+                });
             }
 
             document.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                     e.preventDefault();
-                    paletteOpen = true; paletteQuery = '';
+                    paletteOpen = true;
+                    paletteQuery = '';
                     render();
                     setTimeout(() => document.getElementById('palette-input')?.focus(), 20);
                 } else if (e.key === 'Escape' && paletteOpen) {
-                    paletteOpen = false; render();
+                    paletteOpen = false;
+                    render();
                 }
             });
 
             function renderPage() {
-                if (state.error) return `<div class="card"><h2>Gagal memuat</h2><p class="hint">${esc(state.error)}</p></div>`;
+                if (state.error)
+                    return `<div class="card"><h2>Gagal memuat</h2><p class="hint">${esc(state.error)}</p></div>`;
                 if (!state.data) return `<div class="card"><p class="hint">Memuat...</p></div>`;
                 if (state.data.needs_onboarding) return renderOnboarding();
                 switch (state.page) {
-                    case 'dashboard': return renderDashboard();
-                    case 'master-data': return renderMasterData();
-                    case 'spmb': return renderSpmb();
-                    case 'kesiswaan': return renderKesiswaan();
-                    case 'erapor': return renderErapor();
-                    case 'finance': return renderFinance();
-                    case 'whatsapp': return renderWhatsapp();
-                    case 'smk': return renderSmk();
-                    default: return renderDashboard();
+                    case 'dashboard':
+                        return renderDashboard();
+                    case 'master-data':
+                        return renderMasterData();
+                    case 'spmb':
+                        return renderSpmb();
+                    case 'kesiswaan':
+                        return renderKesiswaan();
+                    case 'erapor':
+                        return renderErapor();
+                    case 'finance':
+                        return renderFinance();
+                    case 'whatsapp':
+                        return renderWhatsapp();
+                    case 'smk':
+                        return renderSmk();
+                    default:
+                        return renderDashboard();
                 }
             }
 
@@ -476,7 +1282,9 @@
                         <form id="onboard-form" class="row">
                             <label class="field span-2"><span>Nama Sekolah</span><input name="name" required placeholder="SD Negeri 1 Nusantara" /></label>
                             <label class="field"><span>Jenjang</span>
-                                <select name="jenjang">${Object.keys(levels).map(j => `<option value="${j}">${j} — Fase ${levels[j].join('-')}</option>`).join('')}</select>
+                                <select name="jenjang">${Object.keys(levels)
+                                    .map((j) => `<option value="${j}">${j} — Fase ${levels[j].join('-')}</option>`)
+                                    .join('')}</select>
                             </label>
                             <label class="field"><span>NPSN (8 digit)</span><input name="npsn" required maxlength="8" inputmode="numeric" placeholder="01234567" /></label>
                             <button class="btn primary span-2" type="submit">Buat Unit &amp; Lanjutkan</button>
@@ -489,12 +1297,28 @@
                 const s = state.data.summary || {};
                 const d = state.data;
                 const attPct = s.students > 0 ? Math.round(((s.attendance_today || 0) / s.students) * 100) : 0;
-                const collPct = s.invoices > 0 ? Math.round(((s.invoices - (s.unpaid_invoices || 0)) / s.invoices) * 100) : 0;
+                const collPct =
+                    s.invoices > 0 ? Math.round(((s.invoices - (s.unpaid_invoices || 0)) / s.invoices) * 100) : 0;
                 const kpis = [
-                    ['Kehadiran Hari Ini', attPct + '%', `${s.attendance_today || 0} dari ${s.students || 0} murid`, attPct >= 90 ? 'good' : 'warn'],
-                    ['Status E-Rapor', s.report_cards || 0, `${s.pending_reports || 0} draft menunggu`, (s.pending_reports || 0) > 0 ? 'warn' : 'good'],
+                    [
+                        'Kehadiran Hari Ini',
+                        attPct + '%',
+                        `${s.attendance_today || 0} dari ${s.students || 0} murid`,
+                        attPct >= 90 ? 'good' : 'warn',
+                    ],
+                    [
+                        'Status E-Rapor',
+                        s.report_cards || 0,
+                        `${s.pending_reports || 0} draft menunggu`,
+                        (s.pending_reports || 0) > 0 ? 'warn' : 'good',
+                    ],
                     ['Pendaftar SPMB', s.registrations || 0, `${s.pending_docs || 0} berkas menunggu`, 'warn'],
-                    ['Kolektibilitas SPP', collPct + '%', (s.unpaid_invoices || 0) > 0 ? `${s.unpaid_invoices} tagihan belum lunas` : 'Semua lunas', collPct >= 80 ? 'good' : 'warn'],
+                    [
+                        'Kolektibilitas SPP',
+                        collPct + '%',
+                        (s.unpaid_invoices || 0) > 0 ? `${s.unpaid_invoices} tagihan belum lunas` : 'Semua lunas',
+                        collPct >= 80 ? 'good' : 'warn',
+                    ],
                 ];
                 const queue = d.queue || [];
                 const ai = d.aiLines || [];
@@ -514,15 +1338,15 @@
                         <div style="min-width:0;flex:1">
                             <div class="tag">Ringkasan Harian AI · otomatis</div>
                             <div style="font-size:13px;font-weight:700;color:var(--text-strong);margin-top:2px">${esc(greeting)}</div>
-                            <ul>${(ai.length ? ai : ['Semua operasional berjalan lancar.']).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+                            <ul>${(ai.length ? ai : ['Semua operasional berjalan lancar.']).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
                         </div>
                     </div>
                     <div class="grid cols-4" style="margin-bottom:16px">${kpis.map(([l, v, h, tone]) => `<div class="stat ${tone}"><div class="label">${l}</div><div class="value tabular">${v}</div><div class="delta">${esc(h)}</div></div>`).join('')}</div>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Antrean Tindakan</h2><p class="hint">${queue.length} item membutuhkan perhatian</p>
-                            ${queue.length ? `<ul class="list" style="margin-top:0">${queue.map(q => `<li><button class="queue-item" data-go="${esc(q.href || '/dashboard')}"><span style="min-width:0;flex:1"><span class="qi-title" style="display:block">${esc(q.title)}</span><span class="qi-detail">${esc(q.detail)}</span></span>${badge(q.tone, q.badge)}</button></li>`).join('')}</ul>` : '<p class="muted">Semua beres. Tidak ada antrean mendesak.</p>'}
+                            ${queue.length ? `<ul class="list" style="margin-top:0">${queue.map((q) => `<li><button class="queue-item" data-go="${esc(q.href || '/dashboard')}"><span style="min-width:0;flex:1"><span class="qi-title" style="display:block">${esc(q.title)}</span><span class="qi-detail">${esc(q.detail)}</span></span>${badge(q.tone, q.badge)}</button></li>`).join('')}</ul>` : '<p class="muted">Semua beres. Tidak ada antrean mendesak.</p>'}
                         </div>
-                        <div class="card"><h2>Checklist Setup Lanjutan</h2><p class="hint">${setup.filter(x => x[1]).length}/${setup.length} selesai</p>
+                        <div class="card"><h2>Checklist Setup Lanjutan</h2><p class="hint">${setup.filter((x) => x[1]).length}/${setup.length} selesai</p>
                             <ul class="list">${setup.map(([l, done]) => `<li><span class="${done ? 'done' : ''}">${l}</span>${done ? badge('emerald', 'Selesai') : badge('gold', 'Belum')}</li>`).join('')}</ul>
                         </div>
                     </div>`;
@@ -530,7 +1354,8 @@
 
             function renderMasterData() {
                 const d = state.data;
-                const list = (arr, fn) => (arr || []).map(fn).join('') || '<li><span class="muted">Belum ada data.</span></li>';
+                const list = (arr, fn) =>
+                    (arr || []).map(fn).join('') || '<li><span class="muted">Belum ada data.</span></li>';
                 return `
                     <h1>Master Data &amp; Rombel</h1><p class="muted" style="margin-bottom:16px">Kelola tahun ajaran, rombel, mapel, guru, dan data induk murid.</p>
                     <div class="grid cols-2">
@@ -542,26 +1367,26 @@
                                 <label class="field"><span>Selesai</span><input type="date" name="ends_on" required /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Tahun Ajaran</button>
                             </form>
-                            <ul class="list">${list(d.years, y => `<li><span>${esc(y.name)} · ${esc(y.semester)}</span>${y.is_active ? badge('emerald', 'Aktif') : ''}</li>`)}</ul>
+                            <ul class="list">${list(d.years, (y) => `<li><span>${esc(y.name)} · ${esc(y.semester)}</span>${y.is_active ? badge('emerald', 'Aktif') : ''}</li>`)}</ul>
                         </div>
-                        <div class="card"><h2>Jurusan / Peminatan</h2><p class="hint">${(d.unit?.config_flags?.jurusan_enabled || d.unit?.config_flags?.peminatan_enabled) ? 'Aktif untuk jenjang ini' : 'Nonaktif untuk SD/SMP'}</p>
+                        <div class="card"><h2>Jurusan / Peminatan</h2><p class="hint">${d.unit?.config_flags?.jurusan_enabled || d.unit?.config_flags?.peminatan_enabled ? 'Aktif untuk jenjang ini' : 'Nonaktif untuk SD/SMP'}</p>
                             <form id="mf-major" class="row">
                                 <label class="field"><span>Kode</span><input name="code" required placeholder="TKJ" /></label>
                                 <label class="field"><span>Nama</span><input name="name" required placeholder="Teknik Komputer &amp; Jaringan" /></label>
                                 <label class="field span-2"><span>Tipe</span><select name="program_type"><option value="kompetensi_keahlian">Kompetensi Keahlian</option><option value="peminatan">Peminatan</option><option value="umum">Umum</option></select></label>
                                 <button class="btn primary span-2" type="submit">Tambah Jurusan</button>
                             </form>
-                            <ul class="list">${list(d.majors, m => `<li><span><strong>${esc(m.code)}</strong> · ${esc(m.name)}</span></li>`)}</ul>
+                            <ul class="list">${list(d.majors, (m) => `<li><span><strong>${esc(m.code)}</strong> · ${esc(m.name)}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Rombel</h2>
                             <form id="mf-class" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Jurusan</span><select name="major_id"><option value="">—</option>${(d.majors || []).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jurusan</span><select name="major_id"><option value="">—</option>${(d.majors || []).map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama Rombel</span><input name="name" required placeholder="X TKJ 1" /></label>
                                 <label class="field"><span>Fase / Tingkat</span><input name="phase" placeholder="E" /><input name="grade" placeholder="10" style="margin-top:4px" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Rombel</button>
                             </form>
-                            <ul class="list">${list(d.classrooms, c => `<li><span>${esc(c.name)}</span><span class="muted">${esc(c.major?.name || 'Tanpa jurusan')}</span></li>`)}</ul>
+                            <ul class="list">${list(d.classrooms, (c) => `<li><span>${esc(c.name)}</span><span class="muted">${esc(c.major?.name || 'Tanpa jurusan')}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Mata Pelajaran</h2>
                             <form id="mf-subject" class="row">
@@ -571,7 +1396,7 @@
                                 <label class="field"><span>Jam / Minggu</span><input type="number" name="hours_per_week" value="2" min="1" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Mapel</button>
                             </form>
-                            <ul class="list">${list(d.subjects, s => `<li><span><strong>${esc(s.code)}</strong> · ${esc(s.name)}</span></li>`)}</ul>
+                            <ul class="list">${list(d.subjects, (s) => `<li><span><strong>${esc(s.code)}</strong> · ${esc(s.name)}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Guru / Operator</h2>
                             <form id="mf-teacher" class="row">
@@ -581,19 +1406,19 @@
                                 <label class="field"><span>Telepon</span><input name="phone" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Guru</button>
                             </form>
-                            <ul class="list">${list(d.teachers, t => `<li><span>${esc(t.name)}</span>${badge('slate', t.position)}</li>`)}</ul>
+                            <ul class="list">${list(d.teachers, (t) => `<li><span>${esc(t.name)}</span>${badge('slate', t.position)}</li>`)}</ul>
                         </div>
                         <div class="card"><h2>Data Induk Murid</h2>
                             <form id="mf-student" class="row">
                                 <label class="field"><span>Nama</span><input name="name" required /></label>
-                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>NISN</span><input name="nisn" maxlength="10" /></label>
                                 <label class="field"><span>NIPD</span><input name="nipd" /></label>
                                 <label class="field"><span>L/P</span><select name="gender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label>
                                 <label class="field"><span>No. WhatsApp</span><input name="phone" placeholder="0812..." /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Murid</button>
                             </form>
-                            <div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>NISN</th><th>Rombel</th></tr></thead><tbody>${(d.students || []).map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.nisn || '-')}</td><td>${esc(s.classroom?.name || '-')}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada murid.</td></tr>'}</tbody></table></div>
+                            <div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>NISN</th><th>Rombel</th></tr></thead><tbody>${(d.students || []).map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.nisn || '-')}</td><td>${esc(s.classroom?.name || '-')}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada murid.</td></tr>'}</tbody></table></div>
                         </div>
                     </div>`;
             }
@@ -605,20 +1430,20 @@
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Kuota per Jalur</h2>
                             <form id="spmb-quota" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map(j => `<option>${j}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map((j) => `<option>${j}</option>`).join('')}</select></label>
                                 <label class="field"><span>Jenjang</span><input name="jenjang" value="${esc(d.unit?.jenjang || 'SD')}" /></label>
                                 <label class="field"><span>Kuota</span><input type="number" name="quota" value="32" min="0" /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Kuota</button>
                             </form>
-                            <ul class="list">${(d.quotas || []).map(q => `<li><span style="text-transform:capitalize">${esc(q.jalur)}</span><span>${q.quota} kursi</span></li>`).join('') || '<li><span class="muted">Belum ada kuota.</span></li>'}</ul>
+                            <ul class="list">${(d.quotas || []).map((q) => `<li><span style="text-transform:capitalize">${esc(q.jalur)}</span><span>${q.quota} kursi</span></li>`).join('') || '<li><span class="muted">Belum ada kuota.</span></li>'}</ul>
                         </div>
                         <div class="card"><h2>Pendaftaran Baru</h2>
                             <form id="spmb-reg" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama Lengkap</span><input name="full_name" required /></label>
                                 <label class="field"><span>NISN</span><input name="nisn" maxlength="10" /></label>
-                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map(j => `<option>${j}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map((j) => `<option>${j}</option>`).join('')}</select></label>
                                 <label class="field"><span>Kelas Tujuan</span><input name="target_grade" value="1" /></label>
                                 <label class="field"><span>No. WhatsApp</span><input name="phone" placeholder="0812..." /></label>
                                 <button class="btn primary span-2" type="submit">Daftarkan</button>
@@ -627,10 +1452,18 @@
                     </div>
                     <div class="card"><h2>Pendaftar</h2><p class="hint">${(d.registrations || []).length} pendaftar</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>No. Registrasi</th><th>Nama</th><th>Jalur</th><th>Berkas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.registrations || []).map(r => `<tr><td><code>${esc(r.registration_number)}</code></td><td>${esc(r.full_name)}</td><td>${esc(r.jalur)}</td><td>${badge(r.document_status === 'verified' ? 'emerald' : r.document_status === 'rejected' ? 'red' : 'gold', r.document_status)}</td><td>${esc(r.status)}</td><td>
+                        ${
+                            (d.registrations || [])
+                                .map(
+                                    (
+                                        r,
+                                    ) => `<tr><td><code>${esc(r.registration_number)}</code></td><td>${esc(r.full_name)}</td><td>${esc(r.jalur)}</td><td>${badge(r.document_status === 'verified' ? 'emerald' : r.document_status === 'rejected' ? 'red' : 'gold', r.document_status)}</td><td>${esc(r.status)}</td><td>
                             ${r.document_status !== 'verified' ? `<button class="btn emerald" style="background:var(--emerald);color:#fff;padding:4px 10px;font-size:12px" data-verify="${r.id}">Verifikasi</button>` : ''}
                             ${r.document_status === 'verified' && r.status !== 'promoted' ? `<button class="btn primary" style="padding:4px 10px;font-size:12px" data-promote="${r.id}">Promote ke Murid</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada pendaftar.</td></tr>'}
+                        </td></tr>`,
+                                )
+                                .join('') || '<tr><td colspan="6" class="muted">Belum ada pendaftar.</td></tr>'
+                        }
                         </tbody></table></div>
                     </div>`;
             }
@@ -642,73 +1475,93 @@
                     <div class="grid cols-2">
                         <div class="card"><h2>Presensi Harian</h2>
                             <form id="ks-att" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Tanggal</span><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}" /></label>
                                 <label class="field"><span>Status</span><select name="status"><option value="hadir">Hadir</option><option value="sakit">Sakit</option><option value="izin">Izin</option><option value="alpha">Tanpa Keterangan</option></select></label>
                                 <label class="field"><span>Metode</span><select name="method"><option value="manual">Manual</option><option value="qr">QR Code</option></select></label>
                                 <button class="btn primary span-2" type="submit">Simpan Presensi</button>
                             </form>
-                            <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${(d.attendances || []).map(a => `<tr><td>#${a.student_id}</td><td>${esc(a.date.slice(0, 10))}</td><td>${badge(a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold', a.status)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada presensi.</td></tr>'}</tbody></table></div>
+                            <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${(d.attendances || []).map((a) => `<tr><td>#${a.student_id}</td><td>${esc(a.date.slice(0, 10))}</td><td>${badge(a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold', a.status)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada presensi.</td></tr>'}</tbody></table></div>
                         </div>
                         <div class="card"><h2>Jurnal KBM</h2>
                             <form id="ks-journal" class="row">
-                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Tanggal</span><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}" /></label>
                                 <label class="field span-2"><span>Topik / Materi</span><textarea name="topic" rows="2" required></textarea></label>
                                 <button class="btn primary span-2" type="submit">Simpan Jurnal</button>
                             </form>
-                            <ul class="list">${(d.journals || []).map(j => `<li><span>${esc(j.topic)}</span><span class="muted">${esc(j.date.slice(0, 10))}</span></li>`).join('') || '<li><span class="muted">Belum ada jurnal.</span></li>'}</ul>
+                            <ul class="list">${(d.journals || []).map((j) => `<li><span>${esc(j.topic)}</span><span class="muted">${esc(j.date.slice(0, 10))}</span></li>`).join('') || '<li><span class="muted">Belum ada jurnal.</span></li>'}</ul>
                         </div>
                     </div>`;
             }
 
             function renderErapor() {
                 const d = state.data;
-                const tone = { draft: 'slate', submitted: 'gold', verified: 'navy', locked: 'emerald', published: 'emerald' };
+                const tone = {
+                    draft: 'slate',
+                    submitted: 'gold',
+                    verified: 'navy',
+                    locked: 'emerald',
+                    published: 'emerald',
+                };
                 const subjects = d.subjects || [];
                 const objectives = d.objectives || [];
                 const students = d.students || [];
                 const scores = d.scores || [];
-                const subjectId = state.simsErSubject || (subjects.find(s => objectives.some(o => o.subject_id === s.id)) || subjects[0] || {}).id;
-                const subjObjs = objectives.filter(o => o.subject_id === subjectId);
-                const scoreIdx = new Map(scores.map(s => [`${s.student_id}:${s.learning_objective_id}`, s]));
-                const rows = students.map(st => {
-                    const cells = subjObjs.map(o => {
-                        const sc = scoreIdx.get(`${st.id}:${o.id}`);
-                        const val = sc ? `${Math.round(Number(sc.formative))}/${Math.round(Number(sc.summative))}` : '—';
-                        return `<td class="tabular" style="text-align:center">${val}</td>`;
-                    }).join('');
-                    const vals = subjObjs.map(o => scoreIdx.get(`${st.id}:${o.id}`)).filter(Boolean);
-                    const avgRaw = vals.length ? vals.reduce((a, b) => a + Number(b.final_score), 0) / vals.length : null;
-                    const avg = avgRaw === null ? '—' : Math.round(avgRaw);
-                    return `<tr><td style="font-weight:600;color:var(--text-strong)">${esc(st.name)}<br><span style="font-size:10px;color:var(--text-faint)">${esc(st.nisn || '-')}</span></td>${cells}<td class="tabular" style="text-align:center;font-weight:700">${avg}</td></tr>`;
-                }).join('');
+                const subjectId =
+                    state.simsErSubject ||
+                    (subjects.find((s) => objectives.some((o) => o.subject_id === s.id)) || subjects[0] || {}).id;
+                const subjObjs = objectives.filter((o) => o.subject_id === subjectId);
+                const scoreIdx = new Map(scores.map((s) => [`${s.student_id}:${s.learning_objective_id}`, s]));
+                const rows = students
+                    .map((st) => {
+                        const cells = subjObjs
+                            .map((o) => {
+                                const sc = scoreIdx.get(`${st.id}:${o.id}`);
+                                const val = sc
+                                    ? `${Math.round(Number(sc.formative))}/${Math.round(Number(sc.summative))}`
+                                    : '—';
+                                return `<td class="tabular" style="text-align:center">${val}</td>`;
+                            })
+                            .join('');
+                        const vals = subjObjs.map((o) => scoreIdx.get(`${st.id}:${o.id}`)).filter(Boolean);
+                        const avgRaw = vals.length
+                            ? vals.reduce((a, b) => a + Number(b.final_score), 0) / vals.length
+                            : null;
+                        const avg = avgRaw === null ? '—' : Math.round(avgRaw);
+                        return `<tr><td style="font-weight:600;color:var(--text-strong)">${esc(st.name)}<br><span style="font-size:10px;color:var(--text-faint)">${esc(st.nisn || '-')}</span></td>${cells}<td class="tabular" style="text-align:center;font-weight:700">${avg}</td></tr>`;
+                    })
+                    .join('');
                 return `
                     <h1>E-Rapor</h1><p class="muted" style="margin-bottom:16px">Intrakurikuler per Tujuan Pembelajaran, kokurikuler naratif, dan state machine rapor.</p>
                     <div class="card" style="margin-bottom:16px">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
                             <div><h2>Workspace Input Nilai Intrakurikuler</h2><p class="hint" style="margin:0">Formatif / Sumatif per TP — nilai akhir otomatis</p></div>
-                            <select id="er-subject" style="max-width:200px">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+                            <select id="er-subject" style="max-width:200px">${subjects.map((s) => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
                         </div>
-                        ${subjObjs.length === 0 || students.length === 0 ? '<p class="muted">Tambahkan murid dan Tujuan Pembelajaran untuk mulai menilai.</p>' : `
-                        <div style="overflow-x:auto"><table><thead><tr><th>Murid</th>${subjObjs.map(o => `<th style="text-align:center">${esc(o.code)}</th>`).join('')}<th style="text-align:center">Akhir</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+                        ${
+                            subjObjs.length === 0 || students.length === 0
+                                ? '<p class="muted">Tambahkan murid dan Tujuan Pembelajaran untuk mulai menilai.</p>'
+                                : `
+                        <div style="overflow-x:auto"><table><thead><tr><th>Murid</th>${subjObjs.map((o) => `<th style="text-align:center">${esc(o.code)}</th>`).join('')}<th style="text-align:center">Akhir</th></tr></thead><tbody>${rows}</tbody></table></div>`
+                        }
                     </div>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Tujuan Pembelajaran</h2>
                             <form id="er-objective" class="row">
-                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map((s) => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Fase</span><input name="phase" placeholder="E" /></label>
                                 <label class="field"><span>Kode TP</span><input name="code" required placeholder="TP-03" /></label>
                                 <label class="field"><span>Deskripsi</span><input name="description" required /></label>
                                 <button class="btn primary span-2" type="submit">Tambah TP</button>
                             </form>
-                            <ul class="list">${objectives.map(o => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
+                            <ul class="list">${objectives.map((o) => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
                         </div>
                         <div class="card"><h2>Input Nilai Intrakurikuler</h2>
                             <form id="er-score" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map(s => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${objectives.map(o => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${students.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${subjects.map((s) => `<option value="${s.id}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${objectives.map((o) => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
                                 <label class="field"><span>Formatif</span><input type="number" name="formative" value="80" min="0" max="100" /></label>
                                 <label class="field"><span>Sumatif</span><input type="number" name="summative" value="85" min="0" max="100" /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Nilai</button>
@@ -717,11 +1570,19 @@
                     </div>
                     <div class="card"><h2>State Machine Rapor</h2><p class="hint">Draft → Submitted (Guru Mapel) → Verified (Wali Kelas) → Locked/Published</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Semester</th><th>Status</th><th>Transisi</th></tr></thead><tbody>
-                        ${(d.reports || []).map(r => `<tr><td>#${r.student_id}</td><td>${esc(r.semester)}</td><td>${badge(tone[r.status] || 'slate', r.status)}</td><td>
+                        ${
+                            (d.reports || [])
+                                .map(
+                                    (
+                                        r,
+                                    ) => `<tr><td>#${r.student_id}</td><td>${esc(r.semester)}</td><td>${badge(tone[r.status] || 'slate', r.status)}</td><td>
                             ${r.status === 'draft' ? `<button class="btn gold" data-transition="submit" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Submit</button>` : ''}
                             ${r.status === 'submitted' ? `<button class="btn navy" data-transition="verify" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Verify</button>` : ''}
-                            ${(r.status === 'verified' || r.status === 'submitted') ? `<button class="btn primary" data-transition="lock" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Lock / Publish</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="4" class="muted">Belum ada rapor.</td></tr>'}
+                            ${r.status === 'verified' || r.status === 'submitted' ? `<button class="btn primary" data-transition="lock" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Lock / Publish</button>` : ''}
+                        </td></tr>`,
+                                )
+                                .join('') || '<tr><td colspan="4" class="muted">Belum ada rapor.</td></tr>'
+                        }
                         </tbody></table></div>
                     </div>`;
             }
@@ -730,25 +1591,29 @@
                 const d = state.data;
                 const payments = d.payments || [];
                 const invoices = d.invoices || [];
-                const selId = state.simsFinSelected || (payments.find(p => p.status === 'pending') || payments[0] || {}).id;
-                const sel = payments.find(p => p.id === selId);
-                const selInv = sel ? (invoices.find(i => i.id === sel.invoice_id) || sel.invoice) : null;
-                const pending = payments.filter(p => p.status === 'pending');
-                const paidCount = invoices.filter(i => i.status === 'paid').length;
+                const selId =
+                    state.simsFinSelected || (payments.find((p) => p.status === 'pending') || payments[0] || {}).id;
+                const sel = payments.find((p) => p.id === selId);
+                const selInv = sel ? invoices.find((i) => i.id === sel.invoice_id) || sel.invoice : null;
+                const pending = payments.filter((p) => p.status === 'pending');
+                const paidCount = invoices.filter((i) => i.status === 'paid').length;
                 const collPct = invoices.length ? Math.round((paidCount / invoices.length) * 100) : 0;
                 return `
                     <h1>Keuangan / E-Billing</h1><p class="muted" style="margin-bottom:16px">Rekonsiliasi pembayaran, tagihan SPP massal, kwitansi digital, dan tunggakan.</p>
                     <div class="grid cols-3" style="margin-bottom:16px">
                         <div class="stat ${collPct >= 80 ? 'good' : 'warn'}"><div class="label">Kolektibilitas</div><div class="value tabular">${collPct}%</div><div class="delta">${paidCount} dari ${invoices.length} tagihan lunas</div></div>
                         <div class="stat warn"><div class="label">Menunggu Verifikasi</div><div class="value tabular">${pending.length}</div><div class="delta">Bukti transfer di antrean</div></div>
-                        <div class="stat warn"><div class="label">Tagihan Belum Lunas</div><div class="value tabular">${invoices.filter(i => i.status !== 'paid').length}</div><div class="delta">Dari ${invoices.length} tagihan</div></div>
+                        <div class="stat warn"><div class="label">Tagihan Belum Lunas</div><div class="value tabular">${invoices.filter((i) => i.status !== 'paid').length}</div><div class="delta">Dari ${invoices.length} tagihan</div></div>
                     </div>
                     <div class="grid" style="grid-template-columns:2fr 3fr;margin-bottom:16px" id="fin-split">
                         <div class="card" style="padding:16px"><h2>Antrean Rekonsiliasi</h2><p class="hint">Pilih bukti untuk ditinjau</p>
-                            ${payments.length === 0 ? '<p class="muted">Belum ada pembayaran.</p>' : `<ul class="list" style="margin-top:0">${payments.map(p => `<li style="cursor:pointer;${p.id === selId ? 'border-color:var(--emerald);background:var(--success-soft)' : ''}" data-fin-select="${p.id}"><span style="min-width:0"><strong>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</strong><br><span class="muted">${rupiah(p.amount)} · ${esc(p.method)}</span></span>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</li>`).join('')}</ul>`}
+                            ${payments.length === 0 ? '<p class="muted">Belum ada pembayaran.</p>' : `<ul class="list" style="margin-top:0">${payments.map((p) => `<li style="cursor:pointer;${p.id === selId ? 'border-color:var(--emerald);background:var(--success-soft)' : ''}" data-fin-select="${p.id}"><span style="min-width:0"><strong>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</strong><br><span class="muted">${rupiah(p.amount)} · ${esc(p.method)}</span></span>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</li>`).join('')}</ul>`}
                         </div>
                         <div class="card" style="padding:16px"><h2>Pratinjau Bukti &amp; Verifikasi</h2><p class="hint">Tinjau lalu verifikasi atau tolak</p>
-                            ${!sel ? '<p class="muted">Pilih pembayaran di sebelah kiri.</p>' : `
+                            ${
+                                !sel
+                                    ? '<p class="muted">Pilih pembayaran di sebelah kiri.</p>'
+                                    : `
                             <div class="grid cols-2" style="margin-bottom:12px">
                                 <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div class="label" style="font-size:10px;color:var(--text-muted);font-weight:700">TAGIHAN</div><strong style="color:var(--text-strong)">${esc(selInv?.invoice_number || '#' + sel.invoice_id)}</strong><br><span class="muted">${esc(selInv?.title || '-')}</span></div>
                                 <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div class="label" style="font-size:10px;color:var(--text-muted);font-weight:700">NOMINAL DIBAYAR</div><strong class="tabular" style="color:var(--text-strong)">${rupiah(sel.amount)}</strong><br><span class="muted" style="text-transform:capitalize">${esc(sel.method)}</span></div>
@@ -759,13 +1624,14 @@
                                 <span class="muted">Referensi: ${esc(sel.reference || '—')}</span>
                             </div>
                             ${sel.status === 'pending' ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-pay="${sel.id}" data-action="verify">✓ Verifikasi &amp; Kirim Kwitansi</button><button class="btn danger" data-pay="${sel.id}" data-action="reject">✗ Tolak</button></div>` : `<p class="muted">${sel.status === 'verified' ? '✓ Pembayaran sudah diverifikasi.' : '✗ Pembayaran ditolak.'}</p>`}
-                            `}
+                            `
+                            }
                         </div>
                     </div>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Generate Tagihan Massal</h2>
                             <form id="fn-generate" class="row">
-                                <label class="field"><span>Rombel</span><select name="classroom_id">${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id">${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Judul Tagihan</span><input name="title" value="SPP Bulanan" /></label>
                                 <label class="field"><span>Nominal</span><input type="number" name="amount" value="350000" /></label>
                                 <label class="field"><span>Jatuh Tempo</span><input type="date" name="due_date" value="${new Date().toISOString().slice(0, 10)}" /></label>
@@ -774,7 +1640,7 @@
                         </div>
                         <div class="card"><h2>Catat Pembayaran Manual</h2>
                             <form id="fn-payment" class="row">
-                                <label class="field"><span>Tagihan</span><select name="invoice_id">${invoices.map(i => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tagihan</span><select name="invoice_id">${invoices.map((i) => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nominal</span><input type="number" name="amount" value="350000" /></label>
                                 <label class="field"><span>Metode</span><select name="method"><option value="transfer">Transfer Manual</option><option value="qris">QRIS</option><option value="va">Virtual Account</option><option value="cash">Tunai</option></select></label>
                                 <label class="field"><span>Referensi</span><input name="reference" /></label>
@@ -784,7 +1650,7 @@
                     </div>
                     <div class="card"><h2>Tagihan &amp; Tunggakan</h2>
                         <div style="overflow-x:auto"><table><thead><tr><th>Nomor</th><th>Judul</th><th>Nominal</th><th>Dibayar</th><th>Jatuh Tempo</th><th>Status</th></tr></thead><tbody>
-                        ${invoices.map(i => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td class="tabular">${rupiah(i.amount)}</td><td class="tabular">${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
+                        ${invoices.map((i) => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td class="tabular">${rupiah(i.amount)}</td><td class="tabular">${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
                         </tbody></table></div>
                     </div>`;
             }
@@ -807,12 +1673,12 @@
                             <p class="hint" style="margin-top:12px">Webhook URL: <code>/api/webhooks/whatsapp/${d.unit?.id || ''}</code></p>
                         </div>
                         <div class="card"><h2>Template Pesan</h2>
-                            <ul class="list">${(d.templates || []).map(t => `<li style="display:block"><strong>${esc(t.name)}</strong> <span class="muted">(${esc(t.event_type)})</span><br/><span class="muted">${esc(t.body)}</span></li>`).join('') || '<li><span class="muted">Belum ada template.</span></li>'}</ul>
+                            <ul class="list">${(d.templates || []).map((t) => `<li style="display:block"><strong>${esc(t.name)}</strong> <span class="muted">(${esc(t.event_type)})</span><br/><span class="muted">${esc(t.body)}</span></li>`).join('') || '<li><span class="muted">Belum ada template.</span></li>'}</ul>
                         </div>
                     </div>
                     <div class="card"><h2>Log Pengiriman</h2><p class="hint">Nomor ter-masking di UI · resend untuk pesan gagal</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>Penerima</th><th>Event</th><th>Status</th><th>Attempts</th><th>Idempotency Key</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.logs || []).map(l => `<tr><td><code>${esc(l.masked_recipient)}</code></td><td>${esc(l.event_type)}</td><td>${badge(l.status === 'delivered' || l.status === 'read' ? 'emerald' : l.status === 'failed' ? 'red' : l.status === 'queued' ? 'gold' : 'navy', l.status)}</td><td>${l.attempts}</td><td><code>${esc(String(l.idempotency_key).slice(0, 28))}</code></td><td><button class="btn ghost" data-resend="${l.id}" style="padding:4px 10px;font-size:12px">Resend</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada log.</td></tr>'}
+                        ${(d.logs || []).map((l) => `<tr><td><code>${esc(l.masked_recipient)}</code></td><td>${esc(l.event_type)}</td><td>${badge(l.status === 'delivered' || l.status === 'read' ? 'emerald' : l.status === 'failed' ? 'red' : l.status === 'queued' ? 'gold' : 'navy', l.status)}</td><td>${l.attempts}</td><td><code>${esc(String(l.idempotency_key).slice(0, 28))}</code></td><td><button class="btn ghost" data-resend="${l.id}" style="padding:4px 10px;font-size:12px">Resend</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada log.</td></tr>'}
                         </tbody></table></div>
                     </div>`;
             }
@@ -820,14 +1686,15 @@
             function renderSmk() {
                 const d = state.data;
                 const enabled = d.unit?.config_flags?.pkl_enabled;
-                if (!enabled) return `<h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin dan BKK.</p><div class="card"><p class="muted">Modul ini hanya aktif untuk jenjang SMK. Unit ${esc(d.unit?.name || '')} (${esc(d.unit?.jenjang || '')}) tidak memiliki PKL/BKK.</p></div>`;
+                if (!enabled)
+                    return `<h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin dan BKK.</p><div class="card"><p class="muted">Modul ini hanya aktif untuk jenjang SMK. Unit ${esc(d.unit?.name || '')} (${esc(d.unit?.jenjang || '')}) tidak memiliki PKL/BKK.</p></div>`;
                 return `
                     <h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin (DUDI, penempatan, jurnal) dan BKK / Tracer Study.</p>
                     <div class="grid cols-2">
                         <div class="card"><h2>Penempatan PKL</h2>
                             <form id="smk-placement" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Kompetensi Keahlian</span><select name="major_id"><option value="">—</option>${(d.majors || []).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Kompetensi Keahlian</span><select name="major_id"><option value="">—</option>${(d.majors || []).map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama DUDI</span><input name="company_name" required /></label>
                                 <label class="field"><span>Alamat DUDI</span><input name="company_address" /></label>
                                 <label class="field"><span>Mulai</span><input type="date" name="starts_on" /></label>
@@ -836,7 +1703,7 @@
                             </form>
                         </div>
                         <div class="card"><h2>Daftar Penempatan</h2>
-                            <ul class="list">${(d.placements || []).map(p => `<li><span>${esc(p.company_name)}</span>${badge(p.status === 'planned' ? 'gold' : 'emerald', p.status)}</li>`).join('') || '<li><span class="muted">Belum ada penempatan PKL.</span></li>'}</ul>
+                            <ul class="list">${(d.placements || []).map((p) => `<li><span>${esc(p.company_name)}</span>${badge(p.status === 'planned' ? 'gold' : 'emerald', p.status)}</li>`).join('') || '<li><span class="muted">Belum ada penempatan PKL.</span></li>'}</ul>
                         </div>
                     </div>`;
             }
@@ -844,7 +1711,7 @@
             // ===== Event delegation =====
             const form = (id) => document.getElementById(id);
             const payload = (f) => Object.fromEntries(new FormData(f).entries());
-            const num = (v) => v === '' ? null : Number(v);
+            const num = (v) => (v === '' ? null : Number(v));
 
             document.addEventListener('submit', async (e) => {
                 const f = e.target;
@@ -854,44 +1721,255 @@
                 try {
                     switch (f.id) {
                         case 'onboard-form':
-                            await api('/onboarding/school', { method: 'POST', body: { name: p.name, jenjang: p.jenjang, npsn: p.npsn } });
+                            await api('/onboarding/school', {
+                                method: 'POST',
+                                body: { name: p.name, jenjang: p.jenjang, npsn: p.npsn },
+                            });
                             state.units = await api('/units');
-                            state.unit = state.units.find(u => u.npsn === p.npsn) || state.units[0];
+                            state.unit = state.units.find((u) => u.npsn === p.npsn) || state.units[0];
                             if (state.unit) setUnitId(state.unit.id);
-                            toast('Unit sekolah dibuat.'); await loadPage('dashboard'); return;
-                        case 'mf-year': await api('/master-data/years', { method: 'POST', body: { name: p.name, starts_on: p.starts_on, ends_on: p.ends_on, semester: p.semester } }); break;
-                        case 'mf-major': await api('/master-data/majors', { method: 'POST', body: { code: p.code, name: p.name, program_type: p.program_type } }); break;
-                        case 'mf-class': await api('/master-data/classrooms', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), major_id: num(p.major_id), name: p.name, phase: p.phase, grade: f.querySelector('[name=grade]').value } }); break;
-                        case 'mf-subject': await api('/master-data/subjects', { method: 'POST', body: { code: p.code, name: p.name, phase: p.phase, hours_per_week: num(p.hours_per_week) || 2 } }); break;
-                        case 'mf-teacher': await api('/master-data/teachers', { method: 'POST', body: { name: p.name, nip: p.nip || null, position: p.position, phone: p.phone || null } }); break;
-                        case 'mf-student': await api('/master-data/students', { method: 'POST', body: { classroom_id: num(p.classroom_id), name: p.name, nisn: p.nisn || null, nipd: p.nipd || null, gender: p.gender, phone: p.phone || null } }); break;
-                        case 'spmb-quota': await api('/spmb/quotas', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), jalur: p.jalur, jenjang: p.jenjang, quota: num(p.quota) || 0 } }); break;
-                        case 'spmb-reg': await api('/spmb/registrations', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), full_name: p.full_name, nisn: p.nisn || null, jalur: p.jalur, target_grade: p.target_grade, phone: p.phone || null } }); break;
-                        case 'ks-att': await api('/kesiswaan/attendances', { method: 'POST', body: { student_id: num(p.student_id), date: p.date, status: p.status, method: p.method } }); break;
-                        case 'ks-journal': await api('/kesiswaan/journals', { method: 'POST', body: { classroom_id: num(p.classroom_id), date: p.date, topic: p.topic } }); break;
-                        case 'er-objective': await api('/erapor/objectives', { method: 'POST', body: { subject_id: num(p.subject_id), phase: p.phase, code: p.code, description: p.description } }); break;
-                        case 'er-score': await api('/erapor/scores', { method: 'POST', body: { student_id: num(p.student_id), subject_id: num(p.subject_id), learning_objective_id: num(p.learning_objective_id), formative: num(p.formative) || 0, summative: num(p.summative) || 0 } }); break;
-                        case 'fn-generate': await api('/finance/invoices/generate', { method: 'POST', body: { classroom_id: num(p.classroom_id), title: p.title, amount: num(p.amount) || 0, due_date: p.due_date } }); break;
-                        case 'fn-payment': await api('/finance/payments', { method: 'POST', body: { invoice_id: num(p.invoice_id), amount: num(p.amount) || 0, method: p.method, reference: p.reference || null } }); break;
-                        case 'wa-config': await api('/whatsapp/config', { method: 'POST', body: { provider: p.provider, phone_number_id: p.phone_number_id || null, access_token: p.access_token || null, webhook_verify_token: p.webhook_verify_token || null, webhook_secret: p.webhook_secret || null, is_active: !!p.is_active } }); break;
-                        case 'smk-placement': await api('/smk/placements', { method: 'POST', body: { student_id: num(p.student_id), major_id: num(p.major_id), company_name: p.company_name, company_address: p.company_address || null, starts_on: p.starts_on || null, ends_on: p.ends_on || null } }); break;
-                        default: return;
+                            toast('Unit sekolah dibuat.');
+                            await loadPage('dashboard');
+                            return;
+                        case 'mf-year':
+                            await api('/master-data/years', {
+                                method: 'POST',
+                                body: {
+                                    name: p.name,
+                                    starts_on: p.starts_on,
+                                    ends_on: p.ends_on,
+                                    semester: p.semester,
+                                },
+                            });
+                            break;
+                        case 'mf-major':
+                            await api('/master-data/majors', {
+                                method: 'POST',
+                                body: { code: p.code, name: p.name, program_type: p.program_type },
+                            });
+                            break;
+                        case 'mf-class':
+                            await api('/master-data/classrooms', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    major_id: num(p.major_id),
+                                    name: p.name,
+                                    phase: p.phase,
+                                    grade: f.querySelector('[name=grade]').value,
+                                },
+                            });
+                            break;
+                        case 'mf-subject':
+                            await api('/master-data/subjects', {
+                                method: 'POST',
+                                body: {
+                                    code: p.code,
+                                    name: p.name,
+                                    phase: p.phase,
+                                    hours_per_week: num(p.hours_per_week) || 2,
+                                },
+                            });
+                            break;
+                        case 'mf-teacher':
+                            await api('/master-data/teachers', {
+                                method: 'POST',
+                                body: {
+                                    name: p.name,
+                                    nip: p.nip || null,
+                                    position: p.position,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'mf-student':
+                            await api('/master-data/students', {
+                                method: 'POST',
+                                body: {
+                                    classroom_id: num(p.classroom_id),
+                                    name: p.name,
+                                    nisn: p.nisn || null,
+                                    nipd: p.nipd || null,
+                                    gender: p.gender,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'spmb-quota':
+                            await api('/spmb/quotas', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    jalur: p.jalur,
+                                    jenjang: p.jenjang,
+                                    quota: num(p.quota) || 0,
+                                },
+                            });
+                            break;
+                        case 'spmb-reg':
+                            await api('/spmb/registrations', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    full_name: p.full_name,
+                                    nisn: p.nisn || null,
+                                    jalur: p.jalur,
+                                    target_grade: p.target_grade,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'ks-att':
+                            await api('/kesiswaan/attendances', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    date: p.date,
+                                    status: p.status,
+                                    method: p.method,
+                                },
+                            });
+                            break;
+                        case 'ks-journal':
+                            await api('/kesiswaan/journals', {
+                                method: 'POST',
+                                body: { classroom_id: num(p.classroom_id), date: p.date, topic: p.topic },
+                            });
+                            break;
+                        case 'er-objective':
+                            await api('/erapor/objectives', {
+                                method: 'POST',
+                                body: {
+                                    subject_id: num(p.subject_id),
+                                    phase: p.phase,
+                                    code: p.code,
+                                    description: p.description,
+                                },
+                            });
+                            break;
+                        case 'er-score':
+                            await api('/erapor/scores', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    subject_id: num(p.subject_id),
+                                    learning_objective_id: num(p.learning_objective_id),
+                                    formative: num(p.formative) || 0,
+                                    summative: num(p.summative) || 0,
+                                },
+                            });
+                            break;
+                        case 'fn-generate':
+                            await api('/finance/invoices/generate', {
+                                method: 'POST',
+                                body: {
+                                    classroom_id: num(p.classroom_id),
+                                    title: p.title,
+                                    amount: num(p.amount) || 0,
+                                    due_date: p.due_date,
+                                },
+                            });
+                            break;
+                        case 'fn-payment':
+                            await api('/finance/payments', {
+                                method: 'POST',
+                                body: {
+                                    invoice_id: num(p.invoice_id),
+                                    amount: num(p.amount) || 0,
+                                    method: p.method,
+                                    reference: p.reference || null,
+                                },
+                            });
+                            break;
+                        case 'wa-config':
+                            await api('/whatsapp/config', {
+                                method: 'POST',
+                                body: {
+                                    provider: p.provider,
+                                    phone_number_id: p.phone_number_id || null,
+                                    access_token: p.access_token || null,
+                                    webhook_verify_token: p.webhook_verify_token || null,
+                                    webhook_secret: p.webhook_secret || null,
+                                    is_active: !!p.is_active,
+                                },
+                            });
+                            break;
+                        case 'smk-placement':
+                            await api('/smk/placements', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    major_id: num(p.major_id),
+                                    company_name: p.company_name,
+                                    company_address: p.company_address || null,
+                                    starts_on: p.starts_on || null,
+                                    ends_on: p.ends_on || null,
+                                },
+                            });
+                            break;
+                        default:
+                            return;
                     }
-                    toast('Tersimpan.'); await loadPage(state.page);
-                } catch (err) { toast(err.message, 'err'); }
+                    toast('Tersimpan.');
+                    await loadPage(state.page);
+                } catch (err) {
+                    toast(err.message, 'err');
+                }
             });
 
             document.addEventListener('click', async (e) => {
                 const el = e.target.closest('button');
                 if (!el) return;
                 try {
-                    if (el.dataset.verify) { await api('/spmb/registrations/' + el.dataset.verify + '/verify', { method: 'POST', body: { document_status: 'verified' } }); toast('Berkas diverifikasi.'); return loadPage('spmb'); }
-                    if (el.dataset.promote) { const cid = prompt('ID Rombel tujuan:'); if (!cid) return; await api('/spmb/registrations/' + el.dataset.promote + '/promote', { method: 'POST', body: { classroom_id: Number(cid) } }); toast('Pendaftar dipromosikan menjadi murid.'); return loadPage('spmb'); }
-                    if (el.dataset.transition) { await api('/erapor/reports/' + el.dataset.report + '/transition', { method: 'POST', body: { action: el.dataset.transition } }); toast('Status rapor diperbarui.'); return loadPage('erapor'); }
-                    if (el.dataset.pay) { await api('/finance/payments/' + el.dataset.pay + '/verify', { method: 'POST', body: { action: el.dataset.action } }); toast(el.dataset.action === 'verify' ? 'Pembayaran terverifikasi.' : 'Pembayaran ditolak.'); return loadPage('finance'); }
-                    if (el.dataset.resend) { await api('/whatsapp/logs/resend', { method: 'POST', body: { log_id: Number(el.dataset.resend) } }); toast('Pesan dimasukkan ulang ke antrean.'); return loadPage('whatsapp'); }
-                    if (el.dataset.go) { const href = el.dataset.go.replace(/^\//, ''); return loadPage(href.split('?')[0] || 'dashboard'); }
-                } catch (err) { toast(err.message, 'err'); }
+                    if (el.dataset.verify) {
+                        await api('/spmb/registrations/' + el.dataset.verify + '/verify', {
+                            method: 'POST',
+                            body: { document_status: 'verified' },
+                        });
+                        toast('Berkas diverifikasi.');
+                        return loadPage('spmb');
+                    }
+                    if (el.dataset.promote) {
+                        const cid = prompt('ID Rombel tujuan:');
+                        if (!cid) return;
+                        await api('/spmb/registrations/' + el.dataset.promote + '/promote', {
+                            method: 'POST',
+                            body: { classroom_id: Number(cid) },
+                        });
+                        toast('Pendaftar dipromosikan menjadi murid.');
+                        return loadPage('spmb');
+                    }
+                    if (el.dataset.transition) {
+                        await api('/erapor/reports/' + el.dataset.report + '/transition', {
+                            method: 'POST',
+                            body: { action: el.dataset.transition },
+                        });
+                        toast('Status rapor diperbarui.');
+                        return loadPage('erapor');
+                    }
+                    if (el.dataset.pay) {
+                        await api('/finance/payments/' + el.dataset.pay + '/verify', {
+                            method: 'POST',
+                            body: { action: el.dataset.action },
+                        });
+                        toast(el.dataset.action === 'verify' ? 'Pembayaran terverifikasi.' : 'Pembayaran ditolak.');
+                        return loadPage('finance');
+                    }
+                    if (el.dataset.resend) {
+                        await api('/whatsapp/logs/resend', {
+                            method: 'POST',
+                            body: { log_id: Number(el.dataset.resend) },
+                        });
+                        toast('Pesan dimasukkan ulang ke antrean.');
+                        return loadPage('whatsapp');
+                    }
+                    if (el.dataset.go) {
+                        const href = el.dataset.go.replace(/^\//, '');
+                        return loadPage(href.split('?')[0] || 'dashboard');
+                    }
+                } catch (err) {
+                    toast(err.message, 'err');
+                }
             });
 
             boot();

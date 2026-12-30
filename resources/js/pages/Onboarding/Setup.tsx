@@ -74,10 +74,18 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                     {/* Left: form */}
                     <div className="flex flex-col justify-center lg:col-span-3">
                         <div className="mb-5 flex items-center gap-3">
-                            <img src="/logo-sims-64.png" alt="Logo SIMS" className="size-12 rounded-2xl bg-white object-contain p-1.5 ring-1 ring-[var(--border-subtle)]" />
+                            <img
+                                src="/logo-sims-64.png"
+                                alt="Logo SIMS"
+                                className="size-12 rounded-2xl bg-white object-contain p-1.5 ring-1 ring-[var(--border-subtle)]"
+                            />
                             <div>
-                                <h1 className="text-2xl font-extrabold tracking-tight text-strong">Setup Awal Unit Sekolah</h1>
-                                <p className="text-sm text-muted">Satu layar untuk mengaktifkan tenant multi-unit berbasis NPSN.</p>
+                                <h1 className="text-2xl font-extrabold tracking-tight text-strong">
+                                    Setup Awal Unit Sekolah
+                                </h1>
+                                <p className="text-sm text-muted">
+                                    Satu layar untuk mengaktifkan tenant multi-unit berbasis NPSN.
+                                </p>
                             </div>
                         </div>
 
@@ -88,7 +96,10 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                 </p>
                                 <div className="flex flex-wrap gap-1.5">
                                     {units.map((u) => (
-                                        <span key={u.id} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-body">
+                                        <span
+                                            key={u.id}
+                                            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs text-body"
+                                        >
                                             <JenjangBadge jenjang={u.jenjang} /> {u.name} · {u.npsn}
                                         </span>
                                     ))}
@@ -128,8 +139,12 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                                     <JenjangBadge jenjang={j} />
                                                     {active && <Check className="size-3.5 text-[var(--accent)]" />}
                                                 </span>
-                                                <span className="mt-1.5 block text-xs font-semibold text-strong">{levelMeta[j]?.description}</span>
-                                                <span className="block text-[10px] text-muted">{levelMeta[j]?.phases}</span>
+                                                <span className="mt-1.5 block text-xs font-semibold text-strong">
+                                                    {levelMeta[j]?.description}
+                                                </span>
+                                                <span className="block text-[10px] text-muted">
+                                                    {levelMeta[j]?.phases}
+                                                </span>
                                             </button>
                                         );
                                     })}
@@ -176,7 +191,11 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                             </Field>
 
                             <div className="grid gap-3 sm:grid-cols-2">
-                                <Field label="Password Admin / Operator Awal" error={errors.admin_password} hint="Minimal 8 karakter, di-hash aman.">
+                                <Field
+                                    label="Password Admin / Operator Awal"
+                                    error={errors.admin_password}
+                                    hint="Minimal 8 karakter, di-hash aman."
+                                >
                                     <Input
                                         type="password"
                                         value={data.admin_password}
@@ -200,8 +219,8 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
 
                             <div className="flex items-start gap-2 rounded-xl border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-3 text-xs text-[var(--status-warning)]">
                                 <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-                                Perubahan NPSN / jenjang hanya dapat dilakukan melalui verifikasi admin yayasan agar riwayat SPMB,
-                                sinkronisasi, dan E-Rapor tetap konsisten.
+                                Perubahan NPSN / jenjang hanya dapat dilakukan melalui verifikasi admin yayasan agar
+                                riwayat SPMB, sinkronisasi, dan E-Rapor tetap konsisten.
                             </div>
 
                             <button
@@ -255,7 +274,9 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                                     }`}
                                                 >
                                                     <span className="min-w-0">
-                                                        <span className={`block text-xs font-semibold ${enabled ? 'text-strong' : 'text-muted'}`}>
+                                                        <span
+                                                            className={`block text-xs font-semibold ${enabled ? 'text-strong' : 'text-muted'}`}
+                                                        >
                                                             {label}
                                                         </span>
                                                         <span className="block text-[10px] text-faint">{scope}</span>
@@ -274,7 +295,9 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                         })}
                                     </ul>
                                 ) : (
-                                    <p className="text-sm text-muted">Pilih jenjang untuk melihat profil konfigurasi.</p>
+                                    <p className="text-sm text-muted">
+                                        Pilih jenjang untuk melihat profil konfigurasi.
+                                    </p>
                                 )}
 
                                 <div className="mt-5 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-3">
@@ -282,9 +305,16 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                                         Langkah berikutnya setelah onboarding
                                     </p>
                                     <ol className="space-y-1 text-xs text-body">
-                                        <li className="flex items-center gap-1.5"><Badge tone="emerald">1</Badge> Tahun Ajaran &amp; Semester</li>
-                                        <li className="flex items-center gap-1.5"><Badge tone="emerald">2</Badge> Rombel {data.jenjang === 'SMK' || data.jenjang === 'SMA' ? '& Jurusan' : ''}</li>
-                                        <li className="flex items-center gap-1.5"><Badge tone="emerald">3</Badge> Akun Guru / Operator &amp; Data Murid</li>
+                                        <li className="flex items-center gap-1.5">
+                                            <Badge tone="emerald">1</Badge> Tahun Ajaran &amp; Semester
+                                        </li>
+                                        <li className="flex items-center gap-1.5">
+                                            <Badge tone="emerald">2</Badge> Rombel{' '}
+                                            {data.jenjang === 'SMK' || data.jenjang === 'SMA' ? '& Jurusan' : ''}
+                                        </li>
+                                        <li className="flex items-center gap-1.5">
+                                            <Badge tone="emerald">3</Badge> Akun Guru / Operator &amp; Data Murid
+                                        </li>
                                     </ol>
                                     <ArrowRight className="mt-2 size-3.5 text-faint" />
                                 </div>
@@ -301,7 +331,14 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                 subtitle="Simpan kode ini — tidak berubah antar tahun ajaran"
                 size="sm"
                 footer={
-                    <Button type="button" size="sm" onClick={() => { setCodeOpen(false); window.location.href = '/dashboard'; }}>
+                    <Button
+                        type="button"
+                        size="sm"
+                        onClick={() => {
+                            setCodeOpen(false);
+                            window.location.href = '/dashboard';
+                        }}
+                    >
                         Lanjut ke Dashboard
                     </Button>
                 }
@@ -321,8 +358,8 @@ export default function OnboardingSetup({ units, isSuper, jenjang, flagsByLevel 
                     </button>
                 </div>
                 <p className="mt-3 text-xs text-muted">
-                    Kode ini dipakai untuk klaim unit, sinkronisasi Dapodik, dan dukungan yayasan. Jangan dibagikan ke pihak
-                    tidak berwenang.
+                    Kode ini dipakai untuk klaim unit, sinkronisasi Dapodik, dan dukungan yayasan. Jangan dibagikan ke
+                    pihak tidak berwenang.
                 </p>
             </GlassModal>
         </>

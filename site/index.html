@@ -4,7 +4,11 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>SIMS — Sistem Informasi Manajemen Sekolah</title>
-        <link rel="icon" href="https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/graduation-cap.svg" type="image/svg+xml" />
+        <link
+            rel="icon"
+            href="https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/icons/graduation-cap.svg"
+            type="image/svg+xml"
+        />
         <style>
             :root {
                 --slate: #1e293b;
@@ -13,89 +17,462 @@
                 --gold: #f2b705;
                 --bg: #f1f5f9;
             }
-            * { box-sizing: border-box; }
-            body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: #1e293b; }
-            button, input, select, textarea { font: inherit; }
-            a { color: inherit; text-decoration: none; }
-            .hidden { display: none !important; }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                background: var(--bg);
+                color: #1e293b;
+            }
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .hidden {
+                display: none !important;
+            }
 
-            .layout { display: flex; min-height: 100vh; }
-            aside { width: 256px; background: var(--slate); color: #e2e8f0; display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 40; }
-            aside .brand { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 18px; font-weight: 700; border-bottom: 1px solid #334155; }
-            aside .brand span.badge { margin-left: auto; font-size: 10px; background: var(--emerald); color: #fff; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
-            aside nav { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
-            aside nav button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: transparent; color: #cbd5e1; border: 0; cursor: pointer; text-align: left; font-weight: 500; font-size: 14px; }
-            aside nav button:hover { background: rgba(51, 65, 85, 0.6); color: #fff; }
-            aside nav button.active { background: var(--emerald); color: #fff; }
-            aside .foot { border-top: 1px solid #334155; padding: 12px; }
-            aside .foot .who { background: rgba(30, 41, 59, 0.7); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
-            aside .foot .who strong { display: block; color: #fff; }
-            aside .foot .who small { color: #94a3b8; }
-            aside .foot button { width: 100%; border: 0; border-radius: 12px; padding: 8px 12px; background: #334155; color: #e2e8f0; cursor: pointer; font-weight: 600; font-size: 13px; }
-            aside .foot button:hover { background: #dc2626; color: #fff; }
+            .layout {
+                display: flex;
+                min-height: 100vh;
+            }
+            aside {
+                width: 256px;
+                background: var(--slate);
+                color: #e2e8f0;
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0 auto 0 0;
+                z-index: 40;
+            }
+            aside .brand {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 20px;
+                font-size: 18px;
+                font-weight: 700;
+                border-bottom: 1px solid #334155;
+            }
+            aside .brand span.badge {
+                margin-left: auto;
+                font-size: 10px;
+                background: var(--emerald);
+                color: #fff;
+                padding: 2px 6px;
+                border-radius: 4px;
+                text-transform: uppercase;
+            }
+            aside nav {
+                padding: 12px;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                overflow-y: auto;
+            }
+            aside nav button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 12px;
+                border-radius: 12px;
+                background: transparent;
+                color: #cbd5e1;
+                border: 0;
+                cursor: pointer;
+                text-align: left;
+                font-weight: 500;
+                font-size: 14px;
+            }
+            aside nav button:hover {
+                background: rgba(51, 65, 85, 0.6);
+                color: #fff;
+            }
+            aside nav button.active {
+                background: var(--emerald);
+                color: #fff;
+            }
+            aside .foot {
+                border-top: 1px solid #334155;
+                padding: 12px;
+            }
+            aside .foot .who {
+                background: rgba(30, 41, 59, 0.7);
+                border-radius: 12px;
+                padding: 10px 12px;
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+            aside .foot .who strong {
+                display: block;
+                color: #fff;
+            }
+            aside .foot .who small {
+                color: #94a3b8;
+            }
+            aside .foot button {
+                width: 100%;
+                border: 0;
+                border-radius: 12px;
+                padding: 8px 12px;
+                background: #334155;
+                color: #e2e8f0;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 13px;
+            }
+            aside .foot button:hover {
+                background: #dc2626;
+                color: #fff;
+            }
 
-            .main { margin-left: 256px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
-            header { height: 64px; background: #fff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 12px; padding: 0 24px; position: sticky; top: 0; z-index: 30; }
-            header .title { font-weight: 600; font-size: 14px; }
-            header .sub { font-size: 12px; color: #64748b; }
-            header select { margin-left: auto; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 10px; background: #fff; font-size: 13px; }
-            main { padding: 24px; flex: 1; }
-            h1 { margin: 0 0 4px; font-size: 24px; }
-            .muted { color: #64748b; font-size: 13px; margin: 0; }
+            .main {
+                margin-left: 256px;
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            header {
+                height: 64px;
+                background: #fff;
+                border-bottom: 1px solid #e2e8f0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 0 24px;
+                position: sticky;
+                top: 0;
+                z-index: 30;
+            }
+            header .title {
+                font-weight: 600;
+                font-size: 14px;
+            }
+            header .sub {
+                font-size: 12px;
+                color: #64748b;
+            }
+            header select {
+                margin-left: auto;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                padding: 6px 10px;
+                background: #fff;
+                font-size: 13px;
+            }
+            main {
+                padding: 24px;
+                flex: 1;
+            }
+            h1 {
+                margin: 0 0 4px;
+                font-size: 24px;
+            }
+            .muted {
+                color: #64748b;
+                font-size: 13px;
+                margin: 0;
+            }
 
-            .grid { display: grid; gap: 16px; }
-            .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            @media (max-width: 1000px) { .grid.cols-2, .grid.cols-4 { grid-template-columns: 1fr; } aside { transform: translateX(-100%); transition: transform .2s; } aside.open { transform: none; } .main { margin-left: 0; } }
-            .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
-            .card h2 { margin: 0 0 4px; font-size: 16px; }
-            .card .hint { font-size: 13px; color: #64748b; margin: 0 0 12px; }
-            .stat { border-radius: 16px; padding: 20px; color: #fff; }
-            .stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .75; font-weight: 600; }
-            .stat .value { font-size: 26px; font-weight: 700; margin-top: 6px; }
-            .stat.slate { background: var(--slate); }
-            .stat.emerald { background: var(--emerald); }
-            .stat.gold { background: var(--gold); color: #0f172a; }
-            .stat.navy { background: var(--navy); }
+            .grid {
+                display: grid;
+                gap: 16px;
+            }
+            .grid.cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .grid.cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            @media (max-width: 1000px) {
+                .grid.cols-2,
+                .grid.cols-4 {
+                    grid-template-columns: 1fr;
+                }
+                aside {
+                    transform: translateX(-100%);
+                    transition: transform 0.2s;
+                }
+                aside.open {
+                    transform: none;
+                }
+                .main {
+                    margin-left: 0;
+                }
+            }
+            .card {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                padding: 20px;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            }
+            .card h2 {
+                margin: 0 0 4px;
+                font-size: 16px;
+            }
+            .card .hint {
+                font-size: 13px;
+                color: #64748b;
+                margin: 0 0 12px;
+            }
+            .stat {
+                border-radius: 16px;
+                padding: 20px;
+                color: #fff;
+            }
+            .stat .label {
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                opacity: 0.75;
+                font-weight: 600;
+            }
+            .stat .value {
+                font-size: 26px;
+                font-weight: 700;
+                margin-top: 6px;
+            }
+            .stat.slate {
+                background: var(--slate);
+            }
+            .stat.emerald {
+                background: var(--emerald);
+            }
+            .stat.gold {
+                background: var(--gold);
+                color: #0f172a;
+            }
+            .stat.navy {
+                background: var(--navy);
+            }
 
-            form.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            label.field { display: block; font-size: 12px; }
-            label.field span { display: block; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
-            input, select, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; background: #fff; font-size: 14px; color: #1e293b; outline: none; }
-            input:focus, select:focus, textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(46, 125, 50, .15); }
-            .span-2 { grid-column: span 2; }
-            .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
-            .btn.primary { background: var(--emerald); color: #fff; }
-            .btn.primary:hover { background: #256628; }
-            .btn.gold { background: var(--gold); color: #0f172a; }
-            .btn.navy { background: var(--navy); color: #fff; }
-            .btn.ghost { background: #f1f5f9; color: #334155; }
-            .btn.danger { background: #dc2626; color: #fff; }
-            .btn:disabled { opacity: .6; cursor: not-allowed; }
+            form.row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            label.field {
+                display: block;
+                font-size: 12px;
+            }
+            label.field span {
+                display: block;
+                font-weight: 600;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                margin-bottom: 4px;
+            }
+            input,
+            select,
+            textarea {
+                width: 100%;
+                border: 1px solid #cbd5e1;
+                border-radius: 12px;
+                padding: 8px 10px;
+                background: #fff;
+                font-size: 14px;
+                color: #1e293b;
+                outline: none;
+            }
+            input:focus,
+            select:focus,
+            textarea:focus {
+                border-color: var(--emerald);
+                box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+            }
+            .span-2 {
+                grid-column: span 2;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                border: 0;
+                border-radius: 12px;
+                padding: 9px 16px;
+                font-weight: 600;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            .btn.primary {
+                background: var(--emerald);
+                color: #fff;
+            }
+            .btn.primary:hover {
+                background: #256628;
+            }
+            .btn.gold {
+                background: var(--gold);
+                color: #0f172a;
+            }
+            .btn.navy {
+                background: var(--navy);
+                color: #fff;
+            }
+            .btn.ghost {
+                background: #f1f5f9;
+                color: #334155;
+            }
+            .btn.danger {
+                background: #dc2626;
+                color: #fff;
+            }
+            .btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
 
-            table { width: 100%; border-collapse: collapse; font-size: 13px; }
-            th { text-align: left; font-size: 11px; text-transform: uppercase; color: #64748b; padding: 8px 6px; }
-            td { padding: 8px 6px; border-top: 1px solid #f1f5f9; }
-            .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-            .badge.slate { background: #f1f5f9; color: #334155; }
-            .badge.emerald { background: #dcfce7; color: #166534; }
-            .badge.gold { background: #fef3c7; color: #92400e; }
-            .badge.red { background: #fee2e2; color: #991b1b; }
-            .badge.navy { background: #dbeafe; color: #1e40af; }
-            .list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-            .list li { background: #f8fafc; border-radius: 12px; padding: 8px 12px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-            .toast { position: fixed; bottom: 20px; right: 20px; z-index: 100; border-radius: 12px; padding: 12px 16px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(15, 23, 42, .2); max-width: 380px; }
-            .toast.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-            .toast.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+            th {
+                text-align: left;
+                font-size: 11px;
+                text-transform: uppercase;
+                color: #64748b;
+                padding: 8px 6px;
+            }
+            td {
+                padding: 8px 6px;
+                border-top: 1px solid #f1f5f9;
+            }
+            .badge {
+                display: inline-block;
+                padding: 2px 8px;
+                border-radius: 999px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            .badge.slate {
+                background: #f1f5f9;
+                color: #334155;
+            }
+            .badge.emerald {
+                background: #dcfce7;
+                color: #166534;
+            }
+            .badge.gold {
+                background: #fef3c7;
+                color: #92400e;
+            }
+            .badge.red {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+            .badge.navy {
+                background: #dbeafe;
+                color: #1e40af;
+            }
+            .list {
+                list-style: none;
+                margin: 12px 0 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .list li {
+                background: #f8fafc;
+                border-radius: 12px;
+                padding: 8px 12px;
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+            }
+            .toast {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 100;
+                border-radius: 12px;
+                padding: 12px 16px;
+                font-size: 13px;
+                font-weight: 600;
+                box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+                max-width: 380px;
+            }
+            .toast.ok {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+            .toast.err {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
 
-            .auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(135deg, var(--navy), var(--slate) 45%, var(--emerald)); }
-            .auth .box { width: 100%; max-width: 420px; background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 25px 50px rgba(15, 23, 42, .25); }
-            .auth .box.wide { max-width: 900px; }
-            .auth h1 { font-size: 20px; }
-            .auth .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--slate); color: var(--gold); display: grid; place-items: center; font-size: 24px; }
-            .hero { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-            .checklist li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 14px; margin-bottom: 8px; }
-            .checklist .done { color: #64748b; text-decoration: line-through; }
+            .auth {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                background: linear-gradient(135deg, var(--navy), var(--slate) 45%, var(--emerald));
+            }
+            .auth .box {
+                width: 100%;
+                max-width: 420px;
+                background: #fff;
+                border-radius: 24px;
+                padding: 32px;
+                box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+            }
+            .auth .box.wide {
+                max-width: 900px;
+            }
+            .auth h1 {
+                font-size: 20px;
+            }
+            .auth .logo {
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                background: var(--slate);
+                color: var(--gold);
+                display: grid;
+                place-items: center;
+                font-size: 24px;
+            }
+            .hero {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            .checklist li {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 14px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+            .checklist .done {
+                color: #64748b;
+                text-decoration: line-through;
+            }
         </style>
     </head>
     <body>
@@ -107,7 +484,15 @@
             const UNIT_KEY = 'sims_unit_id';
 
             // ===== State & helpers =====
-            const state = { user: null, units: [], unit: null, page: 'dashboard', data: null, error: null, busy: false };
+            const state = {
+                user: null,
+                units: [],
+                unit: null,
+                page: 'dashboard',
+                data: null,
+                error: null,
+                busy: false,
+            };
             let toastTimer = null;
 
             function toast(msg, type = 'ok') {
@@ -120,10 +505,18 @@
                 toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
             }
 
-            function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
-            function unitId() { return localStorage.getItem(UNIT_KEY) || ''; }
-            function setToken(v) { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); }
-            function setUnitId(v) { v ? localStorage.setItem(UNIT_KEY, v) : localStorage.removeItem(UNIT_KEY); }
+            function token() {
+                return localStorage.getItem(TOKEN_KEY) || '';
+            }
+            function unitId() {
+                return localStorage.getItem(UNIT_KEY) || '';
+            }
+            function setToken(v) {
+                v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY);
+            }
+            function setUnitId(v) {
+                v ? localStorage.setItem(UNIT_KEY, v) : localStorage.removeItem(UNIT_KEY);
+            }
 
             async function api(path, opts = {}) {
                 const headers = { Accept: 'application/json', ...(opts.headers || {}) };
@@ -136,29 +529,50 @@
                     headers,
                     body: opts.body ? JSON.stringify(opts.body) : undefined,
                 });
-                if (res.status === 401) { setToken(''); state.user = null; render(); throw new Error('Sesi berakhir. Silakan hubungkan ulang.'); }
+                if (res.status === 401) {
+                    setToken('');
+                    state.user = null;
+                    render();
+                    throw new Error('Sesi berakhir. Silakan hubungkan ulang.');
+                }
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
-                    const first = data.errors && Object.values(data.errors)[0] || data.message || 'Terjadi kesalahan.';
+                    const first =
+                        (data.errors && Object.values(data.errors)[0]) || data.message || 'Terjadi kesalahan.';
                     throw new Error(Array.isArray(first) ? first[0] : first);
                 }
                 return data;
             }
 
-            function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-            function rupiah(n) { return 'Rp' + Number(n ?? 0).toLocaleString('id-ID'); }
-            function badge(tone, text) { return `<span class="badge ${tone}">${esc(text)}</span>`; }
+            function esc(v) {
+                return String(v ?? '').replace(
+                    /[&<>"']/g,
+                    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+                );
+            }
+            function rupiah(n) {
+                return 'Rp' + Number(n ?? 0).toLocaleString('id-ID');
+            }
+            function badge(tone, text) {
+                return `<span class="badge ${tone}">${esc(text)}</span>`;
+            }
 
             // ===== Auth flow: Bearer token diterbitkan backend SIMS (/api/auth/token) =====
             async function boot() {
-                if (!token()) { render(); return; }
+                if (!token()) {
+                    render();
+                    return;
+                }
 
                 try {
                     state.user = await api('/me');
                     state.units = await api('/units');
                     if (state.user.unit_id) setUnitId(state.user.unit_id);
-                    const active = state.units.find(u => String(u.id) === unitId()) || state.units[0];
-                    if (active) { state.unit = active; setUnitId(active.id); }
+                    const active = state.units.find((u) => String(u.id) === unitId()) || state.units[0];
+                    if (active) {
+                        state.unit = active;
+                        setUnitId(active.id);
+                    }
                     await loadPage(state.unit ? 'dashboard' : 'onboarding');
                 } catch (e) {
                     toast(e.message, 'err');
@@ -170,7 +584,17 @@
                 state.page = page;
                 state.error = null;
                 try {
-                    const routes = { dashboard: '/dashboard', onboarding: '/me', 'master-data': '/master-data', spmb: '/spmb', kesiswaan: '/kesiswaan', erapor: '/erapor', finance: '/finance', whatsapp: '/whatsapp', smk: '/smk' };
+                    const routes = {
+                        dashboard: '/dashboard',
+                        onboarding: '/me',
+                        'master-data': '/master-data',
+                        spmb: '/spmb',
+                        kesiswaan: '/kesiswaan',
+                        erapor: '/erapor',
+                        finance: '/finance',
+                        whatsapp: '/whatsapp',
+                        smk: '/smk',
+                    };
                     state.data = await api(routes[page] || '/dashboard');
                     if (page === 'dashboard' && state.data && state.data.unit) {
                         state.unit = state.data.unit;
@@ -184,7 +608,13 @@
             }
 
             function logout() {
-                setToken(''); setUnitId(''); state.user = null; state.unit = null; state.units = []; state.data = null; state.page = 'dashboard';
+                setToken('');
+                setUnitId('');
+                state.user = null;
+                state.unit = null;
+                state.units = [];
+                state.data = null;
+                state.page = 'dashboard';
                 render();
             }
 
@@ -202,7 +632,11 @@
 
             function render() {
                 const app = document.getElementById('app');
-                if (!token() || !state.user) { app.innerHTML = renderAuth(); attachAuth(); return; }
+                if (!token() || !state.user) {
+                    app.innerHTML = renderAuth();
+                    attachAuth();
+                    return;
+                }
                 app.innerHTML = `
                     <div id="toast" class="toast ok hidden"></div>
                     <div class="layout">
@@ -222,7 +656,7 @@
                                     <div class="title">${state.unit ? esc(state.unit.name) : 'Belum ada unit aktif'}</div>
                                     <div class="sub">${state.unit ? `NPSN ${esc(state.unit.npsn)} · ${esc(state.unit.jenjang)} · Fase ${(state.unit.config_flags.fases || []).join('-') || '-'}` : 'Lengkapi onboarding unit'}</div>
                                 </div>
-                                ${state.units.length > 0 ? `<select id="unit-switch">${state.units.map(u => `<option value="${u.id}" ${state.unit && u.id === state.unit.id ? 'selected' : ''}>${esc(u.name)} (${esc(u.jenjang)})</option>`).join('')}</select>` : ''}
+                                ${state.units.length > 0 ? `<select id="unit-switch">${state.units.map((u) => `<option value="${u.id}" ${state.unit && u.id === state.unit.id ? 'selected' : ''}>${esc(u.name)} (${esc(u.jenjang)})</option>`).join('')}</select>` : ''}
                             </header>
                             <main>${renderPage()}</main>
                         </div>
@@ -265,9 +699,11 @@
                             body: JSON.stringify({ email, password }),
                         });
                         const data = await res.json().catch(() => ({}));
-                        if (!res.ok || !data.token) throw new Error(data.message || 'Email atau kata sandi tidak sesuai.');
+                        if (!res.ok || !data.token)
+                            throw new Error(data.message || 'Email atau kata sandi tidak sesuai.');
                         setToken(data.token);
-                        if (data.must_change_password) toast('Kata sandi sementara: segera ganti melalui profil.', 'err');
+                        if (data.must_change_password)
+                            toast('Kata sandi sementara: segera ganti melalui profil.', 'err');
                         await boot();
                     } catch (e) {
                         errEl.textContent = e.message || 'Gagal masuk.';
@@ -277,32 +713,53 @@
             }
 
             function attachShell() {
-                document.querySelectorAll('aside nav button').forEach(b => b.onclick = () => { document.getElementById('sidebar').classList.remove('open'); loadPage(b.dataset.page); });
+                document.querySelectorAll('aside nav button').forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            document.getElementById('sidebar').classList.remove('open');
+                            loadPage(b.dataset.page);
+                        }),
+                );
                 document.getElementById('logout').onclick = logout;
                 const sw = document.getElementById('unit-switch');
-                if (sw) sw.onchange = async () => {
-                    const id = Number(sw.value);
-                    try { await api('/units/' + id + '/switch', { method: 'POST', body: { unit_id: id } }); } catch (e) { /* fallback local switcher below */ }
-                    setUnitId(id);
-                    state.unit = state.units.find(u => u.id === id) || state.unit;
-                    await loadPage(state.page);
-                };
+                if (sw)
+                    sw.onchange = async () => {
+                        const id = Number(sw.value);
+                        try {
+                            await api('/units/' + id + '/switch', { method: 'POST', body: { unit_id: id } });
+                        } catch (e) {
+                            /* fallback local switcher below */
+                        }
+                        setUnitId(id);
+                        state.unit = state.units.find((u) => u.id === id) || state.unit;
+                        await loadPage(state.page);
+                    };
             }
 
             function renderPage() {
-                if (state.error) return `<div class="card"><h2>Gagal memuat</h2><p class="hint">${esc(state.error)}</p></div>`;
+                if (state.error)
+                    return `<div class="card"><h2>Gagal memuat</h2><p class="hint">${esc(state.error)}</p></div>`;
                 if (!state.data) return `<div class="card"><p class="hint">Memuat...</p></div>`;
                 if (state.data.needs_onboarding) return renderOnboarding();
                 switch (state.page) {
-                    case 'dashboard': return renderDashboard();
-                    case 'master-data': return renderMasterData();
-                    case 'spmb': return renderSpmb();
-                    case 'kesiswaan': return renderKesiswaan();
-                    case 'erapor': return renderErapor();
-                    case 'finance': return renderFinance();
-                    case 'whatsapp': return renderWhatsapp();
-                    case 'smk': return renderSmk();
-                    default: return renderDashboard();
+                    case 'dashboard':
+                        return renderDashboard();
+                    case 'master-data':
+                        return renderMasterData();
+                    case 'spmb':
+                        return renderSpmb();
+                    case 'kesiswaan':
+                        return renderKesiswaan();
+                    case 'erapor':
+                        return renderErapor();
+                    case 'finance':
+                        return renderFinance();
+                    case 'whatsapp':
+                        return renderWhatsapp();
+                    case 'smk':
+                        return renderSmk();
+                    default:
+                        return renderDashboard();
                 }
             }
 
@@ -315,7 +772,9 @@
                         <form id="onboard-form" class="row">
                             <label class="field span-2"><span>Nama Sekolah</span><input name="name" required placeholder="SD Negeri 1 Nusantara" /></label>
                             <label class="field"><span>Jenjang</span>
-                                <select name="jenjang">${Object.keys(levels).map(j => `<option value="${j}">${j} — Fase ${levels[j].join('-')}</option>`).join('')}</select>
+                                <select name="jenjang">${Object.keys(levels)
+                                    .map((j) => `<option value="${j}">${j} — Fase ${levels[j].join('-')}</option>`)
+                                    .join('')}</select>
                             </label>
                             <label class="field"><span>NPSN (8 digit)</span><input name="npsn" required maxlength="8" inputmode="numeric" placeholder="01234567" /></label>
                             <button class="btn primary span-2" type="submit">Buat Unit &amp; Lanjutkan</button>
@@ -326,7 +785,12 @@
 
             function renderDashboard() {
                 const s = state.data.summary || {};
-                const stats = [['Rombel', s.classrooms, 'slate'], ['Murid Aktif', s.students, 'emerald'], ['Guru', s.teachers, 'navy'], ['Pendaftar SPMB', s.registrations, 'gold']];
+                const stats = [
+                    ['Rombel', s.classrooms, 'slate'],
+                    ['Murid Aktif', s.students, 'emerald'],
+                    ['Guru', s.teachers, 'navy'],
+                    ['Pendaftar SPMB', s.registrations, 'gold'],
+                ];
                 const setup = [
                     ['Tahun Ajaran & Semester', (state.data.years || []).length > 0],
                     ['Rombel & Jurusan', (s.classrooms || 0) > 0],
@@ -339,7 +803,7 @@
                     <p class="muted" style="margin-bottom:16px">Ringkasan operasional ${esc(state.unit?.name || '')} · Jenjang ${esc(state.unit?.jenjang || '')}</p>
                     <div class="grid cols-4" style="margin-bottom:16px">${stats.map(([l, v, c]) => `<div class="stat ${c}"><div class="label">${l}</div><div class="value">${v ?? 0}</div></div>`).join('')}</div>
                     <div class="grid cols-2">
-                        <div class="card"><h2>Checklist Setup Lanjutan</h2><p class="hint">${setup.filter(x => x[1]).length}/${setup.length} selesai</p>
+                        <div class="card"><h2>Checklist Setup Lanjutan</h2><p class="hint">${setup.filter((x) => x[1]).length}/${setup.length} selesai</p>
                             <ul class="list">${setup.map(([l, done]) => `<li><span class="${done ? 'done' : ''}">${l}</span>${done ? badge('emerald', 'Selesai') : badge('gold', 'Belum')}</li>`).join('')}</ul>
                         </div>
                         <div class="card"><h2>Keuangan &amp; Rapor</h2><p class="hint">Periode berjalan</p>
@@ -354,7 +818,8 @@
 
             function renderMasterData() {
                 const d = state.data;
-                const list = (arr, fn) => (arr || []).map(fn).join('') || '<li><span class="muted">Belum ada data.</span></li>';
+                const list = (arr, fn) =>
+                    (arr || []).map(fn).join('') || '<li><span class="muted">Belum ada data.</span></li>';
                 return `
                     <h1>Master Data &amp; Rombel</h1><p class="muted" style="margin-bottom:16px">Kelola tahun ajaran, rombel, mapel, guru, dan data induk murid.</p>
                     <div class="grid cols-2">
@@ -366,26 +831,26 @@
                                 <label class="field"><span>Selesai</span><input type="date" name="ends_on" required /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Tahun Ajaran</button>
                             </form>
-                            <ul class="list">${list(d.years, y => `<li><span>${esc(y.name)} · ${esc(y.semester)}</span>${y.is_active ? badge('emerald', 'Aktif') : ''}</li>`)}</ul>
+                            <ul class="list">${list(d.years, (y) => `<li><span>${esc(y.name)} · ${esc(y.semester)}</span>${y.is_active ? badge('emerald', 'Aktif') : ''}</li>`)}</ul>
                         </div>
-                        <div class="card"><h2>Jurusan / Peminatan</h2><p class="hint">${(d.unit?.config_flags?.jurusan_enabled || d.unit?.config_flags?.peminatan_enabled) ? 'Aktif untuk jenjang ini' : 'Nonaktif untuk SD/SMP'}</p>
+                        <div class="card"><h2>Jurusan / Peminatan</h2><p class="hint">${d.unit?.config_flags?.jurusan_enabled || d.unit?.config_flags?.peminatan_enabled ? 'Aktif untuk jenjang ini' : 'Nonaktif untuk SD/SMP'}</p>
                             <form id="mf-major" class="row">
                                 <label class="field"><span>Kode</span><input name="code" required placeholder="TKJ" /></label>
                                 <label class="field"><span>Nama</span><input name="name" required placeholder="Teknik Komputer &amp; Jaringan" /></label>
                                 <label class="field span-2"><span>Tipe</span><select name="program_type"><option value="kompetensi_keahlian">Kompetensi Keahlian</option><option value="peminatan">Peminatan</option><option value="umum">Umum</option></select></label>
                                 <button class="btn primary span-2" type="submit">Tambah Jurusan</button>
                             </form>
-                            <ul class="list">${list(d.majors, m => `<li><span><strong>${esc(m.code)}</strong> · ${esc(m.name)}</span></li>`)}</ul>
+                            <ul class="list">${list(d.majors, (m) => `<li><span><strong>${esc(m.code)}</strong> · ${esc(m.name)}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Rombel</h2>
                             <form id="mf-class" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Jurusan</span><select name="major_id"><option value="">—</option>${(d.majors || []).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jurusan</span><select name="major_id"><option value="">—</option>${(d.majors || []).map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama Rombel</span><input name="name" required placeholder="X TKJ 1" /></label>
                                 <label class="field"><span>Fase / Tingkat</span><input name="phase" placeholder="E" /><input name="grade" placeholder="10" style="margin-top:4px" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Rombel</button>
                             </form>
-                            <ul class="list">${list(d.classrooms, c => `<li><span>${esc(c.name)}</span><span class="muted">${esc(c.major?.name || 'Tanpa jurusan')}</span></li>`)}</ul>
+                            <ul class="list">${list(d.classrooms, (c) => `<li><span>${esc(c.name)}</span><span class="muted">${esc(c.major?.name || 'Tanpa jurusan')}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Mata Pelajaran</h2>
                             <form id="mf-subject" class="row">
@@ -395,7 +860,7 @@
                                 <label class="field"><span>Jam / Minggu</span><input type="number" name="hours_per_week" value="2" min="1" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Mapel</button>
                             </form>
-                            <ul class="list">${list(d.subjects, s => `<li><span><strong>${esc(s.code)}</strong> · ${esc(s.name)}</span></li>`)}</ul>
+                            <ul class="list">${list(d.subjects, (s) => `<li><span><strong>${esc(s.code)}</strong> · ${esc(s.name)}</span></li>`)}</ul>
                         </div>
                         <div class="card"><h2>Guru / Operator</h2>
                             <form id="mf-teacher" class="row">
@@ -405,19 +870,19 @@
                                 <label class="field"><span>Telepon</span><input name="phone" /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Guru</button>
                             </form>
-                            <ul class="list">${list(d.teachers, t => `<li><span>${esc(t.name)}</span>${badge('slate', t.position)}</li>`)}</ul>
+                            <ul class="list">${list(d.teachers, (t) => `<li><span>${esc(t.name)}</span>${badge('slate', t.position)}</li>`)}</ul>
                         </div>
                         <div class="card"><h2>Data Induk Murid</h2>
                             <form id="mf-student" class="row">
                                 <label class="field"><span>Nama</span><input name="name" required /></label>
-                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>NISN</span><input name="nisn" maxlength="10" /></label>
                                 <label class="field"><span>NIPD</span><input name="nipd" /></label>
                                 <label class="field"><span>L/P</span><select name="gender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label>
                                 <label class="field"><span>No. WhatsApp</span><input name="phone" placeholder="0812..." /></label>
                                 <button class="btn primary span-2" type="submit">Tambah Murid</button>
                             </form>
-                            <div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>NISN</th><th>Rombel</th></tr></thead><tbody>${(d.students || []).map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.nisn || '-')}</td><td>${esc(s.classroom?.name || '-')}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada murid.</td></tr>'}</tbody></table></div>
+                            <div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>NISN</th><th>Rombel</th></tr></thead><tbody>${(d.students || []).map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.nisn || '-')}</td><td>${esc(s.classroom?.name || '-')}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada murid.</td></tr>'}</tbody></table></div>
                         </div>
                     </div>`;
             }
@@ -429,20 +894,20 @@
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Kuota per Jalur</h2>
                             <form id="spmb-quota" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map(j => `<option>${j}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map((j) => `<option>${j}</option>`).join('')}</select></label>
                                 <label class="field"><span>Jenjang</span><input name="jenjang" value="${esc(d.unit?.jenjang || 'SD')}" /></label>
                                 <label class="field"><span>Kuota</span><input type="number" name="quota" value="32" min="0" /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Kuota</button>
                             </form>
-                            <ul class="list">${(d.quotas || []).map(q => `<li><span style="text-transform:capitalize">${esc(q.jalur)}</span><span>${q.quota} kursi</span></li>`).join('') || '<li><span class="muted">Belum ada kuota.</span></li>'}</ul>
+                            <ul class="list">${(d.quotas || []).map((q) => `<li><span style="text-transform:capitalize">${esc(q.jalur)}</span><span>${q.quota} kursi</span></li>`).join('') || '<li><span class="muted">Belum ada kuota.</span></li>'}</ul>
                         </div>
                         <div class="card"><h2>Pendaftaran Baru</h2>
                             <form id="spmb-reg" class="row">
-                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map(y => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tahun Ajaran</span><select name="academic_year_id">${(d.years || []).map((y) => `<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama Lengkap</span><input name="full_name" required /></label>
                                 <label class="field"><span>NISN</span><input name="nisn" maxlength="10" /></label>
-                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map(j => `<option>${j}</option>`).join('')}</select></label>
+                                <label class="field"><span>Jalur</span><select name="jalur">${['domisili', 'afirmasi', 'prestasi', 'mutasi'].map((j) => `<option>${j}</option>`).join('')}</select></label>
                                 <label class="field"><span>Kelas Tujuan</span><input name="target_grade" value="1" /></label>
                                 <label class="field"><span>No. WhatsApp</span><input name="phone" placeholder="0812..." /></label>
                                 <button class="btn primary span-2" type="submit">Daftarkan</button>
@@ -451,10 +916,18 @@
                     </div>
                     <div class="card"><h2>Pendaftar</h2><p class="hint">${(d.registrations || []).length} pendaftar</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>No. Registrasi</th><th>Nama</th><th>Jalur</th><th>Berkas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.registrations || []).map(r => `<tr><td><code>${esc(r.registration_number)}</code></td><td>${esc(r.full_name)}</td><td>${esc(r.jalur)}</td><td>${badge(r.document_status === 'verified' ? 'emerald' : r.document_status === 'rejected' ? 'red' : 'gold', r.document_status)}</td><td>${esc(r.status)}</td><td>
+                        ${
+                            (d.registrations || [])
+                                .map(
+                                    (
+                                        r,
+                                    ) => `<tr><td><code>${esc(r.registration_number)}</code></td><td>${esc(r.full_name)}</td><td>${esc(r.jalur)}</td><td>${badge(r.document_status === 'verified' ? 'emerald' : r.document_status === 'rejected' ? 'red' : 'gold', r.document_status)}</td><td>${esc(r.status)}</td><td>
                             ${r.document_status !== 'verified' ? `<button class="btn emerald" style="background:var(--emerald);color:#fff;padding:4px 10px;font-size:12px" data-verify="${r.id}">Verifikasi</button>` : ''}
                             ${r.document_status === 'verified' && r.status !== 'promoted' ? `<button class="btn primary" style="padding:4px 10px;font-size:12px" data-promote="${r.id}">Promote ke Murid</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada pendaftar.</td></tr>'}
+                        </td></tr>`,
+                                )
+                                .join('') || '<tr><td colspan="6" class="muted">Belum ada pendaftar.</td></tr>'
+                        }
                         </tbody></table></div>
                     </div>`;
             }
@@ -466,47 +939,53 @@
                     <div class="grid cols-2">
                         <div class="card"><h2>Presensi Harian</h2>
                             <form id="ks-att" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Tanggal</span><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}" /></label>
                                 <label class="field"><span>Status</span><select name="status"><option value="hadir">Hadir</option><option value="sakit">Sakit</option><option value="izin">Izin</option><option value="alpha">Tanpa Keterangan</option></select></label>
                                 <label class="field"><span>Metode</span><select name="method"><option value="manual">Manual</option><option value="qr">QR Code</option></select></label>
                                 <button class="btn primary span-2" type="submit">Simpan Presensi</button>
                             </form>
-                            <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${(d.attendances || []).map(a => `<tr><td>#${a.student_id}</td><td>${esc(a.date.slice(0, 10))}</td><td>${badge(a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold', a.status)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada presensi.</td></tr>'}</tbody></table></div>
+                            <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${(d.attendances || []).map((a) => `<tr><td>#${a.student_id}</td><td>${esc(a.date.slice(0, 10))}</td><td>${badge(a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold', a.status)}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada presensi.</td></tr>'}</tbody></table></div>
                         </div>
                         <div class="card"><h2>Jurnal KBM</h2>
                             <form id="ks-journal" class="row">
-                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id"><option value="">—</option>${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Tanggal</span><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}" /></label>
                                 <label class="field span-2"><span>Topik / Materi</span><textarea name="topic" rows="2" required></textarea></label>
                                 <button class="btn primary span-2" type="submit">Simpan Jurnal</button>
                             </form>
-                            <ul class="list">${(d.journals || []).map(j => `<li><span>${esc(j.topic)}</span><span class="muted">${esc(j.date.slice(0, 10))}</span></li>`).join('') || '<li><span class="muted">Belum ada jurnal.</span></li>'}</ul>
+                            <ul class="list">${(d.journals || []).map((j) => `<li><span>${esc(j.topic)}</span><span class="muted">${esc(j.date.slice(0, 10))}</span></li>`).join('') || '<li><span class="muted">Belum ada jurnal.</span></li>'}</ul>
                         </div>
                     </div>`;
             }
 
             function renderErapor() {
                 const d = state.data;
-                const tone = { draft: 'slate', submitted: 'gold', verified: 'navy', locked: 'emerald', published: 'emerald' };
+                const tone = {
+                    draft: 'slate',
+                    submitted: 'gold',
+                    verified: 'navy',
+                    locked: 'emerald',
+                    published: 'emerald',
+                };
                 return `
                     <h1>E-Rapor</h1><p class="muted" style="margin-bottom:16px">Intrakurikuler per Tujuan Pembelajaran, kokurikuler naratif, dan state machine rapor.</p>
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Tujuan Pembelajaran</h2>
                             <form id="er-objective" class="row">
-                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Fase</span><input name="phase" placeholder="E" /></label>
                                 <label class="field"><span>Kode TP</span><input name="code" required placeholder="TP-01" /></label>
                                 <label class="field"><span>Deskripsi</span><input name="description" required /></label>
                                 <button class="btn primary span-2" type="submit">Tambah TP</button>
                             </form>
-                            <ul class="list">${(d.objectives || []).map(o => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
+                            <ul class="list">${(d.objectives || []).map((o) => `<li><span><strong>${esc(o.code)}</strong> · ${esc(o.description)}</span></li>`).join('') || '<li><span class="muted">Belum ada TP.</span></li>'}</ul>
                         </div>
                         <div class="card"><h2>Input Nilai Intrakurikuler</h2>
                             <form id="er-score" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${(d.objectives || []).map(o => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Mapel</span><select name="subject_id">${(d.subjects || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field span-2"><span>Tujuan Pembelajaran</span><select name="learning_objective_id">${(d.objectives || []).map((o) => `<option value="${o.id}">${esc(o.code)} — ${esc(String(o.description).slice(0, 40))}</option>`).join('')}</select></label>
                                 <label class="field"><span>Formatif</span><input type="number" name="formative" value="80" min="0" max="100" /></label>
                                 <label class="field"><span>Sumatif</span><input type="number" name="summative" value="85" min="0" max="100" /></label>
                                 <button class="btn primary span-2" type="submit">Simpan Nilai</button>
@@ -515,11 +994,19 @@
                     </div>
                     <div class="card"><h2>State Machine Rapor</h2><p class="hint">Draft → Submitted (Guru Mapel) → Verified (Wali Kelas) → Locked/Published</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>Murid</th><th>Semester</th><th>Status</th><th>Transisi</th></tr></thead><tbody>
-                        ${(d.reports || []).map(r => `<tr><td>#${r.student_id}</td><td>${esc(r.semester)}</td><td>${badge(tone[r.status] || 'slate', r.status)}</td><td>
+                        ${
+                            (d.reports || [])
+                                .map(
+                                    (
+                                        r,
+                                    ) => `<tr><td>#${r.student_id}</td><td>${esc(r.semester)}</td><td>${badge(tone[r.status] || 'slate', r.status)}</td><td>
                             ${r.status === 'draft' ? `<button class="btn gold" data-transition="submit" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Submit</button>` : ''}
                             ${r.status === 'submitted' ? `<button class="btn navy" data-transition="verify" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Verify</button>` : ''}
-                            ${(r.status === 'verified' || r.status === 'submitted') ? `<button class="btn primary" data-transition="lock" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Lock / Publish</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="4" class="muted">Belum ada rapor.</td></tr>'}
+                            ${r.status === 'verified' || r.status === 'submitted' ? `<button class="btn primary" data-transition="lock" data-report="${r.id}" style="padding:4px 10px;font-size:12px">Lock / Publish</button>` : ''}
+                        </td></tr>`,
+                                )
+                                .join('') || '<tr><td colspan="4" class="muted">Belum ada rapor.</td></tr>'
+                        }
                         </tbody></table></div>
                     </div>`;
             }
@@ -531,7 +1018,7 @@
                     <div class="grid cols-2" style="margin-bottom:16px">
                         <div class="card"><h2>Generate Tagihan Massal</h2>
                             <form id="fn-generate" class="row">
-                                <label class="field"><span>Rombel</span><select name="classroom_id">${(d.classrooms || []).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Rombel</span><select name="classroom_id">${(d.classrooms || []).map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Judul Tagihan</span><input name="title" value="SPP Bulanan" /></label>
                                 <label class="field"><span>Nominal</span><input type="number" name="amount" value="350000" /></label>
                                 <label class="field"><span>Jatuh Tempo</span><input type="date" name="due_date" value="${new Date().toISOString().slice(0, 10)}" /></label>
@@ -540,7 +1027,7 @@
                         </div>
                         <div class="card"><h2>Catat Pembayaran Manual</h2>
                             <form id="fn-payment" class="row">
-                                <label class="field"><span>Tagihan</span><select name="invoice_id">${(d.invoices || []).map(i => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Tagihan</span><select name="invoice_id">${(d.invoices || []).map((i) => `<option value="${i.id}">${esc(i.invoice_number)} — ${esc(i.title)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nominal</span><input type="number" name="amount" value="350000" /></label>
                                 <label class="field"><span>Metode</span><select name="method"><option value="transfer">Transfer Manual</option><option value="qris">QRIS</option><option value="va">Virtual Account</option><option value="cash">Tunai</option></select></label>
                                 <label class="field"><span>Referensi</span><input name="reference" /></label>
@@ -550,14 +1037,22 @@
                     </div>
                     <div class="card" style="margin-bottom:16px"><h2>Tagihan &amp; Tunggakan</h2>
                         <div style="overflow-x:auto"><table><thead><tr><th>Nomor</th><th>Judul</th><th>Nominal</th><th>Dibayar</th><th>Jatuh Tempo</th><th>Status</th></tr></thead><tbody>
-                        ${(d.invoices || []).map(i => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td>${rupiah(i.amount)}</td><td>${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
+                        ${(d.invoices || []).map((i) => `<tr><td><code>${esc(i.invoice_number)}</code></td><td>${esc(i.title)}</td><td>${rupiah(i.amount)}</td><td>${rupiah(i.paid_amount)}</td><td>${esc(String(i.due_date).slice(0, 10))}</td><td>${badge(i.status === 'paid' ? 'emerald' : i.status === 'partial' ? 'gold' : 'red', i.status)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada tagihan.</td></tr>'}
                         </tbody></table></div>
                     </div>
                     <div class="card"><h2>Antrean Verifikasi Bukti</h2>
                         <div style="overflow-x:auto"><table><thead><tr><th>Tagihan</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.payments || []).map(p => `<tr><td><code>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</code></td><td>${rupiah(p.amount)}</td><td>${esc(p.method)}</td><td>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</td><td>
+                        ${
+                            (d.payments || [])
+                                .map(
+                                    (
+                                        p,
+                                    ) => `<tr><td><code>${esc(p.invoice?.invoice_number || '#' + p.invoice_id)}</code></td><td>${rupiah(p.amount)}</td><td>${esc(p.method)}</td><td>${badge(p.status === 'verified' ? 'emerald' : p.status === 'rejected' ? 'red' : 'gold', p.status)}</td><td>
                             ${p.status === 'pending' ? `<button class="btn primary" data-pay="${p.id}" data-action="verify" style="padding:4px 10px;font-size:12px">Verifikasi</button> <button class="btn danger" data-pay="${p.id}" data-action="reject" style="padding:4px 10px;font-size:12px">Tolak</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="5" class="muted">Belum ada pembayaran.</td></tr>'}
+                        </td></tr>`,
+                                )
+                                .join('') || '<tr><td colspan="5" class="muted">Belum ada pembayaran.</td></tr>'
+                        }
                         </tbody></table></div>
                     </div>`;
             }
@@ -580,12 +1075,12 @@
                             <p class="hint" style="margin-top:12px">Webhook URL: <code>/api/webhooks/whatsapp/${d.unit?.id || ''}</code></p>
                         </div>
                         <div class="card"><h2>Template Pesan</h2>
-                            <ul class="list">${(d.templates || []).map(t => `<li style="display:block"><strong>${esc(t.name)}</strong> <span class="muted">(${esc(t.event_type)})</span><br/><span class="muted">${esc(t.body)}</span></li>`).join('') || '<li><span class="muted">Belum ada template.</span></li>'}</ul>
+                            <ul class="list">${(d.templates || []).map((t) => `<li style="display:block"><strong>${esc(t.name)}</strong> <span class="muted">(${esc(t.event_type)})</span><br/><span class="muted">${esc(t.body)}</span></li>`).join('') || '<li><span class="muted">Belum ada template.</span></li>'}</ul>
                         </div>
                     </div>
                     <div class="card"><h2>Log Pengiriman</h2><p class="hint">Nomor ter-masking di UI · resend untuk pesan gagal</p>
                         <div style="overflow-x:auto"><table><thead><tr><th>Penerima</th><th>Event</th><th>Status</th><th>Attempts</th><th>Idempotency Key</th><th>Aksi</th></tr></thead><tbody>
-                        ${(d.logs || []).map(l => `<tr><td><code>${esc(l.masked_recipient)}</code></td><td>${esc(l.event_type)}</td><td>${badge(l.status === 'delivered' || l.status === 'read' ? 'emerald' : l.status === 'failed' ? 'red' : l.status === 'queued' ? 'gold' : 'navy', l.status)}</td><td>${l.attempts}</td><td><code>${esc(String(l.idempotency_key).slice(0, 28))}</code></td><td><button class="btn ghost" data-resend="${l.id}" style="padding:4px 10px;font-size:12px">Resend</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada log.</td></tr>'}
+                        ${(d.logs || []).map((l) => `<tr><td><code>${esc(l.masked_recipient)}</code></td><td>${esc(l.event_type)}</td><td>${badge(l.status === 'delivered' || l.status === 'read' ? 'emerald' : l.status === 'failed' ? 'red' : l.status === 'queued' ? 'gold' : 'navy', l.status)}</td><td>${l.attempts}</td><td><code>${esc(String(l.idempotency_key).slice(0, 28))}</code></td><td><button class="btn ghost" data-resend="${l.id}" style="padding:4px 10px;font-size:12px">Resend</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada log.</td></tr>'}
                         </tbody></table></div>
                     </div>`;
             }
@@ -593,14 +1088,15 @@
             function renderSmk() {
                 const d = state.data;
                 const enabled = d.unit?.config_flags?.pkl_enabled;
-                if (!enabled) return `<h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin dan BKK.</p><div class="card"><p class="muted">Modul ini hanya aktif untuk jenjang SMK. Unit ${esc(d.unit?.name || '')} (${esc(d.unit?.jenjang || '')}) tidak memiliki PKL/BKK.</p></div>`;
+                if (!enabled)
+                    return `<h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin dan BKK.</p><div class="card"><p class="muted">Modul ini hanya aktif untuk jenjang SMK. Unit ${esc(d.unit?.name || '')} (${esc(d.unit?.jenjang || '')}) tidak memiliki PKL/BKK.</p></div>`;
                 return `
                     <h1>Modul Khusus SMK</h1><p class="muted" style="margin-bottom:16px">PKL / Prakerin (DUDI, penempatan, jurnal) dan BKK / Tracer Study.</p>
                     <div class="grid cols-2">
                         <div class="card"><h2>Penempatan PKL</h2>
                             <form id="smk-placement" class="row">
-                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
-                                <label class="field"><span>Kompetensi Keahlian</span><select name="major_id"><option value="">—</option>${(d.majors || []).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Murid</span><select name="student_id">${(d.students || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+                                <label class="field"><span>Kompetensi Keahlian</span><select name="major_id"><option value="">—</option>${(d.majors || []).map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
                                 <label class="field"><span>Nama DUDI</span><input name="company_name" required /></label>
                                 <label class="field"><span>Alamat DUDI</span><input name="company_address" /></label>
                                 <label class="field"><span>Mulai</span><input type="date" name="starts_on" /></label>
@@ -609,7 +1105,7 @@
                             </form>
                         </div>
                         <div class="card"><h2>Daftar Penempatan</h2>
-                            <ul class="list">${(d.placements || []).map(p => `<li><span>${esc(p.company_name)}</span>${badge(p.status === 'planned' ? 'gold' : 'emerald', p.status)}</li>`).join('') || '<li><span class="muted">Belum ada penempatan PKL.</span></li>'}</ul>
+                            <ul class="list">${(d.placements || []).map((p) => `<li><span>${esc(p.company_name)}</span>${badge(p.status === 'planned' ? 'gold' : 'emerald', p.status)}</li>`).join('') || '<li><span class="muted">Belum ada penempatan PKL.</span></li>'}</ul>
                         </div>
                     </div>`;
             }
@@ -617,7 +1113,7 @@
             // ===== Event delegation =====
             const form = (id) => document.getElementById(id);
             const payload = (f) => Object.fromEntries(new FormData(f).entries());
-            const num = (v) => v === '' ? null : Number(v);
+            const num = (v) => (v === '' ? null : Number(v));
 
             document.addEventListener('submit', async (e) => {
                 const f = e.target;
@@ -627,43 +1123,251 @@
                 try {
                     switch (f.id) {
                         case 'onboard-form':
-                            await api('/onboarding/school', { method: 'POST', body: { name: p.name, jenjang: p.jenjang, npsn: p.npsn } });
+                            await api('/onboarding/school', {
+                                method: 'POST',
+                                body: { name: p.name, jenjang: p.jenjang, npsn: p.npsn },
+                            });
                             state.units = await api('/units');
-                            state.unit = state.units.find(u => u.npsn === p.npsn) || state.units[0];
+                            state.unit = state.units.find((u) => u.npsn === p.npsn) || state.units[0];
                             if (state.unit) setUnitId(state.unit.id);
-                            toast('Unit sekolah dibuat.'); await loadPage('dashboard'); return;
-                        case 'mf-year': await api('/master-data/years', { method: 'POST', body: { name: p.name, starts_on: p.starts_on, ends_on: p.ends_on, semester: p.semester } }); break;
-                        case 'mf-major': await api('/master-data/majors', { method: 'POST', body: { code: p.code, name: p.name, program_type: p.program_type } }); break;
-                        case 'mf-class': await api('/master-data/classrooms', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), major_id: num(p.major_id), name: p.name, phase: p.phase, grade: f.querySelector('[name=grade]').value } }); break;
-                        case 'mf-subject': await api('/master-data/subjects', { method: 'POST', body: { code: p.code, name: p.name, phase: p.phase, hours_per_week: num(p.hours_per_week) || 2 } }); break;
-                        case 'mf-teacher': await api('/master-data/teachers', { method: 'POST', body: { name: p.name, nip: p.nip || null, position: p.position, phone: p.phone || null } }); break;
-                        case 'mf-student': await api('/master-data/students', { method: 'POST', body: { classroom_id: num(p.classroom_id), name: p.name, nisn: p.nisn || null, nipd: p.nipd || null, gender: p.gender, phone: p.phone || null } }); break;
-                        case 'spmb-quota': await api('/spmb/quotas', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), jalur: p.jalur, jenjang: p.jenjang, quota: num(p.quota) || 0 } }); break;
-                        case 'spmb-reg': await api('/spmb/registrations', { method: 'POST', body: { academic_year_id: num(p.academic_year_id), full_name: p.full_name, nisn: p.nisn || null, jalur: p.jalur, target_grade: p.target_grade, phone: p.phone || null } }); break;
-                        case 'ks-att': await api('/kesiswaan/attendances', { method: 'POST', body: { student_id: num(p.student_id), date: p.date, status: p.status, method: p.method } }); break;
-                        case 'ks-journal': await api('/kesiswaan/journals', { method: 'POST', body: { classroom_id: num(p.classroom_id), date: p.date, topic: p.topic } }); break;
-                        case 'er-objective': await api('/erapor/objectives', { method: 'POST', body: { subject_id: num(p.subject_id), phase: p.phase, code: p.code, description: p.description } }); break;
-                        case 'er-score': await api('/erapor/scores', { method: 'POST', body: { student_id: num(p.student_id), subject_id: num(p.subject_id), learning_objective_id: num(p.learning_objective_id), formative: num(p.formative) || 0, summative: num(p.summative) || 0 } }); break;
-                        case 'fn-generate': await api('/finance/invoices/generate', { method: 'POST', body: { classroom_id: num(p.classroom_id), title: p.title, amount: num(p.amount) || 0, due_date: p.due_date } }); break;
-                        case 'fn-payment': await api('/finance/payments', { method: 'POST', body: { invoice_id: num(p.invoice_id), amount: num(p.amount) || 0, method: p.method, reference: p.reference || null } }); break;
-                        case 'wa-config': await api('/whatsapp/config', { method: 'POST', body: { provider: p.provider, phone_number_id: p.phone_number_id || null, access_token: p.access_token || null, webhook_verify_token: p.webhook_verify_token || null, webhook_secret: p.webhook_secret || null, is_active: !!p.is_active } }); break;
-                        case 'smk-placement': await api('/smk/placements', { method: 'POST', body: { student_id: num(p.student_id), major_id: num(p.major_id), company_name: p.company_name, company_address: p.company_address || null, starts_on: p.starts_on || null, ends_on: p.ends_on || null } }); break;
-                        default: return;
+                            toast('Unit sekolah dibuat.');
+                            await loadPage('dashboard');
+                            return;
+                        case 'mf-year':
+                            await api('/master-data/years', {
+                                method: 'POST',
+                                body: {
+                                    name: p.name,
+                                    starts_on: p.starts_on,
+                                    ends_on: p.ends_on,
+                                    semester: p.semester,
+                                },
+                            });
+                            break;
+                        case 'mf-major':
+                            await api('/master-data/majors', {
+                                method: 'POST',
+                                body: { code: p.code, name: p.name, program_type: p.program_type },
+                            });
+                            break;
+                        case 'mf-class':
+                            await api('/master-data/classrooms', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    major_id: num(p.major_id),
+                                    name: p.name,
+                                    phase: p.phase,
+                                    grade: f.querySelector('[name=grade]').value,
+                                },
+                            });
+                            break;
+                        case 'mf-subject':
+                            await api('/master-data/subjects', {
+                                method: 'POST',
+                                body: {
+                                    code: p.code,
+                                    name: p.name,
+                                    phase: p.phase,
+                                    hours_per_week: num(p.hours_per_week) || 2,
+                                },
+                            });
+                            break;
+                        case 'mf-teacher':
+                            await api('/master-data/teachers', {
+                                method: 'POST',
+                                body: {
+                                    name: p.name,
+                                    nip: p.nip || null,
+                                    position: p.position,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'mf-student':
+                            await api('/master-data/students', {
+                                method: 'POST',
+                                body: {
+                                    classroom_id: num(p.classroom_id),
+                                    name: p.name,
+                                    nisn: p.nisn || null,
+                                    nipd: p.nipd || null,
+                                    gender: p.gender,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'spmb-quota':
+                            await api('/spmb/quotas', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    jalur: p.jalur,
+                                    jenjang: p.jenjang,
+                                    quota: num(p.quota) || 0,
+                                },
+                            });
+                            break;
+                        case 'spmb-reg':
+                            await api('/spmb/registrations', {
+                                method: 'POST',
+                                body: {
+                                    academic_year_id: num(p.academic_year_id),
+                                    full_name: p.full_name,
+                                    nisn: p.nisn || null,
+                                    jalur: p.jalur,
+                                    target_grade: p.target_grade,
+                                    phone: p.phone || null,
+                                },
+                            });
+                            break;
+                        case 'ks-att':
+                            await api('/kesiswaan/attendances', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    date: p.date,
+                                    status: p.status,
+                                    method: p.method,
+                                },
+                            });
+                            break;
+                        case 'ks-journal':
+                            await api('/kesiswaan/journals', {
+                                method: 'POST',
+                                body: { classroom_id: num(p.classroom_id), date: p.date, topic: p.topic },
+                            });
+                            break;
+                        case 'er-objective':
+                            await api('/erapor/objectives', {
+                                method: 'POST',
+                                body: {
+                                    subject_id: num(p.subject_id),
+                                    phase: p.phase,
+                                    code: p.code,
+                                    description: p.description,
+                                },
+                            });
+                            break;
+                        case 'er-score':
+                            await api('/erapor/scores', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    subject_id: num(p.subject_id),
+                                    learning_objective_id: num(p.learning_objective_id),
+                                    formative: num(p.formative) || 0,
+                                    summative: num(p.summative) || 0,
+                                },
+                            });
+                            break;
+                        case 'fn-generate':
+                            await api('/finance/invoices/generate', {
+                                method: 'POST',
+                                body: {
+                                    classroom_id: num(p.classroom_id),
+                                    title: p.title,
+                                    amount: num(p.amount) || 0,
+                                    due_date: p.due_date,
+                                },
+                            });
+                            break;
+                        case 'fn-payment':
+                            await api('/finance/payments', {
+                                method: 'POST',
+                                body: {
+                                    invoice_id: num(p.invoice_id),
+                                    amount: num(p.amount) || 0,
+                                    method: p.method,
+                                    reference: p.reference || null,
+                                },
+                            });
+                            break;
+                        case 'wa-config':
+                            await api('/whatsapp/config', {
+                                method: 'POST',
+                                body: {
+                                    provider: p.provider,
+                                    phone_number_id: p.phone_number_id || null,
+                                    access_token: p.access_token || null,
+                                    webhook_verify_token: p.webhook_verify_token || null,
+                                    webhook_secret: p.webhook_secret || null,
+                                    is_active: !!p.is_active,
+                                },
+                            });
+                            break;
+                        case 'smk-placement':
+                            await api('/smk/placements', {
+                                method: 'POST',
+                                body: {
+                                    student_id: num(p.student_id),
+                                    major_id: num(p.major_id),
+                                    company_name: p.company_name,
+                                    company_address: p.company_address || null,
+                                    starts_on: p.starts_on || null,
+                                    ends_on: p.ends_on || null,
+                                },
+                            });
+                            break;
+                        default:
+                            return;
                     }
-                    toast('Tersimpan.'); await loadPage(state.page);
-                } catch (err) { toast(err.message, 'err'); }
+                    toast('Tersimpan.');
+                    await loadPage(state.page);
+                } catch (err) {
+                    toast(err.message, 'err');
+                }
             });
 
             document.addEventListener('click', async (e) => {
                 const el = e.target.closest('button');
                 if (!el) return;
                 try {
-                    if (el.dataset.verify) { await api('/spmb/registrations/' + el.dataset.verify + '/verify', { method: 'POST', body: { document_status: 'verified' } }); toast('Berkas diverifikasi.'); return loadPage('spmb'); }
-                    if (el.dataset.promote) { const cid = prompt('ID Rombel tujuan:'); if (!cid) return; await api('/spmb/registrations/' + el.dataset.promote + '/promote', { method: 'POST', body: { classroom_id: Number(cid) } }); toast('Pendaftar dipromosikan menjadi murid.'); return loadPage('spmb'); }
-                    if (el.dataset.transition) { await api('/erapor/reports/' + el.dataset.report + '/transition', { method: 'POST', body: { action: el.dataset.transition } }); toast('Status rapor diperbarui.'); return loadPage('erapor'); }
-                    if (el.dataset.pay) { await api('/finance/payments/' + el.dataset.pay + '/verify', { method: 'POST', body: { action: el.dataset.action } }); toast(el.dataset.action === 'verify' ? 'Pembayaran terverifikasi.' : 'Pembayaran ditolak.'); return loadPage('finance'); }
-                    if (el.dataset.resend) { await api('/whatsapp/logs/resend', { method: 'POST', body: { log_id: Number(el.dataset.resend) } }); toast('Pesan dimasukkan ulang ke antrean.'); return loadPage('whatsapp'); }
-                } catch (err) { toast(err.message, 'err'); }
+                    if (el.dataset.verify) {
+                        await api('/spmb/registrations/' + el.dataset.verify + '/verify', {
+                            method: 'POST',
+                            body: { document_status: 'verified' },
+                        });
+                        toast('Berkas diverifikasi.');
+                        return loadPage('spmb');
+                    }
+                    if (el.dataset.promote) {
+                        const cid = prompt('ID Rombel tujuan:');
+                        if (!cid) return;
+                        await api('/spmb/registrations/' + el.dataset.promote + '/promote', {
+                            method: 'POST',
+                            body: { classroom_id: Number(cid) },
+                        });
+                        toast('Pendaftar dipromosikan menjadi murid.');
+                        return loadPage('spmb');
+                    }
+                    if (el.dataset.transition) {
+                        await api('/erapor/reports/' + el.dataset.report + '/transition', {
+                            method: 'POST',
+                            body: { action: el.dataset.transition },
+                        });
+                        toast('Status rapor diperbarui.');
+                        return loadPage('erapor');
+                    }
+                    if (el.dataset.pay) {
+                        await api('/finance/payments/' + el.dataset.pay + '/verify', {
+                            method: 'POST',
+                            body: { action: el.dataset.action },
+                        });
+                        toast(el.dataset.action === 'verify' ? 'Pembayaran terverifikasi.' : 'Pembayaran ditolak.');
+                        return loadPage('finance');
+                    }
+                    if (el.dataset.resend) {
+                        await api('/whatsapp/logs/resend', {
+                            method: 'POST',
+                            body: { log_id: Number(el.dataset.resend) },
+                        });
+                        toast('Pesan dimasukkan ulang ke antrean.');
+                        return loadPage('whatsapp');
+                    }
+                } catch (err) {
+                    toast(err.message, 'err');
+                }
             });
 
             boot();

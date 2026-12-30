@@ -39,8 +39,13 @@ function queryMode(): AuthMode {
  *     operator email + password), which issues a permanent registration code.
  * Syncs its mode with `?mode=register` and calls back to the controlled parent.
  */
-export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = 'SD', anchorId = 'auth-portal' }: AuthEntryPortalProps) {
-    const [internalMode, setInternalMode] = useState<AuthMode>(() => (mode ?? queryMode()));
+export default function AuthEntryPortal({
+    mode,
+    onModeChange,
+    initialJenjang = 'SD',
+    anchorId = 'auth-portal',
+}: AuthEntryPortalProps) {
+    const [internalMode, setInternalMode] = useState<AuthMode>(() => mode ?? queryMode());
     const active: AuthMode = mode ?? internalMode;
 
     const setMode = (next: AuthMode) => {
@@ -92,13 +97,23 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
     return (
         <div id={anchorId} className="sims-glass-heavy relative overflow-hidden p-5 sm:p-6">
             {/* Ambient sheen */}
-            <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-[var(--accent)]/20 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-[var(--gold)]/10 blur-3xl" />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-[var(--accent)]/20 blur-3xl"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-[var(--gold)]/10 blur-3xl"
+            />
 
             <div className="relative z-10">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                        <img src="/logo-sims-64.png" alt="Logo SIMS" className="size-10 rounded-xl bg-white object-contain p-1 ring-1 ring-white/10" />
+                        <img
+                            src="/logo-sims-64.png"
+                            alt="Logo SIMS"
+                            className="size-10 rounded-xl bg-white object-contain p-1 ring-1 ring-white/10"
+                        />
                         <div className="leading-tight">
                             <p className="text-sm font-extrabold tracking-tight text-strong">Portal SIMS</p>
                             <p className="text-[11px] text-muted">Masuk atau daftarkan sekolah</p>
@@ -176,8 +191,8 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
                         </form>
 
                         <div className="mt-4 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-3 text-xs leading-relaxed text-muted">
-                            <strong className="text-body">Akun hanya untuk Yayasan, Operator &amp; Guru.</strong> Tidak ada
-                            lupa password mandiri, akun murid atau orang tua. Reset password dilakukan{' '}
+                            <strong className="text-body">Akun hanya untuk Yayasan, Operator &amp; Guru.</strong> Tidak
+                            ada lupa password mandiri, akun murid atau orang tua. Reset password dilakukan{' '}
                             <strong>Operator Sekolah</strong> (Kepala TU) — hubungi operator untuk kata sandi sementara.
                         </div>
                     </Reveal>
@@ -188,7 +203,9 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
                                 <ShieldCheck className="size-4 shrink-0 text-[var(--accent)]" />
                                 <span className="min-w-0 break-words">
                                     Registrasi gaya Dapodik: kode permanen{' '}
-                                    <code className="sims-num whitespace-nowrap">SIMS-&lt;JENJANG&gt;-&lt;NPSN&gt;-&lt;SUFFIX&gt;</code>{' '}
+                                    <code className="sims-num whitespace-nowrap">
+                                        SIMS-&lt;JENJANG&gt;-&lt;NPSN&gt;-&lt;SUFFIX&gt;
+                                    </code>{' '}
                                     diterbitkan otomatis dan tidak berubah antar tahun ajaran.
                                 </span>
                             </div>
@@ -215,10 +232,11 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
                                                 key={j}
                                                 type="button"
                                                 onClick={() => register.setData('jenjang', j)}
-                                                className={`rounded-xl border px-2.5 py-2 text-left transition active:scale-[0.98] ${on
+                                                className={`rounded-xl border px-2.5 py-2 text-left transition active:scale-[0.98] ${
+                                                    on
                                                         ? 'border-[var(--accent)] bg-[var(--accent-soft)] ring-2 ring-[var(--accent)]/20'
                                                         : 'border-subtle bg-[var(--surface-subtle)] hover:bg-[var(--surface-muted)]'
-                                                    }`}
+                                                }`}
                                             >
                                                 <span className="flex items-center justify-between">
                                                     <JenjangBadge jenjang={j} />
@@ -237,7 +255,9 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
                                 <Field label="NPSN (8 digit)" error={register.errors.npsn}>
                                     <Input
                                         value={register.data.npsn}
-                                        onChange={(e) => register.setData('npsn', e.target.value.replace(/\D/g, '').slice(0, 8))}
+                                        onChange={(e) =>
+                                            register.setData('npsn', e.target.value.replace(/\D/g, '').slice(0, 8))
+                                        }
                                         inputMode="numeric"
                                         maxLength={8}
                                         placeholder="01234567"
@@ -289,7 +309,8 @@ export default function AuthEntryPortal({ mode, onModeChange, initialJenjang = '
                                 disabled={register.processing}
                                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-60"
                             >
-                                {register.processing ? 'Mendaftarkan...' : 'Registrasi Sekolah'} <UserPlus className="size-4" />
+                                {register.processing ? 'Mendaftarkan...' : 'Registrasi Sekolah'}{' '}
+                                <UserPlus className="size-4" />
                             </button>
                             <p className="text-center text-[11px] text-muted">
                                 NPSN yang sudah terdaftar akan diarahkan ke alur masuk / klaim unit.

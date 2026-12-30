@@ -50,21 +50,83 @@ export default function CommandPalette({ open, onClose, students = [] }: Props) 
         };
 
         const navigation: CommandItem[] = [
-            { id: 'nav-dashboard', group: 'Navigasi', label: 'Dashboard', icon: LayoutDashboard, run: go('/dashboard') },
-            { id: 'nav-master', group: 'Navigasi', label: 'Master Data & Rombel', icon: School, run: go('/master-data') },
-            { id: 'nav-spmb', group: 'Navigasi', label: 'SPMB — Penerimaan Murid Baru', icon: UserCheck, run: go('/spmb') },
-            { id: 'nav-kesiswaan', group: 'Navigasi', label: 'Kesiswaan & Presensi', icon: ClipboardCheck, run: go('/kesiswaan') },
+            {
+                id: 'nav-dashboard',
+                group: 'Navigasi',
+                label: 'Dashboard',
+                icon: LayoutDashboard,
+                run: go('/dashboard'),
+            },
+            {
+                id: 'nav-master',
+                group: 'Navigasi',
+                label: 'Master Data & Rombel',
+                icon: School,
+                run: go('/master-data'),
+            },
+            {
+                id: 'nav-spmb',
+                group: 'Navigasi',
+                label: 'SPMB — Penerimaan Murid Baru',
+                icon: UserCheck,
+                run: go('/spmb'),
+            },
+            {
+                id: 'nav-kesiswaan',
+                group: 'Navigasi',
+                label: 'Kesiswaan & Presensi',
+                icon: ClipboardCheck,
+                run: go('/kesiswaan'),
+            },
             { id: 'nav-erapor', group: 'Navigasi', label: 'E-Rapor', icon: BookOpen, run: go('/erapor') },
             { id: 'nav-finance', group: 'Navigasi', label: 'Keuangan / SPP', icon: CreditCard, run: go('/finance') },
-            { id: 'nav-whatsapp', group: 'Navigasi', label: 'WhatsApp Gateway', icon: MessageCircle, run: go('/whatsapp') },
+            {
+                id: 'nav-whatsapp',
+                group: 'Navigasi',
+                label: 'WhatsApp Gateway',
+                icon: MessageCircle,
+                run: go('/whatsapp'),
+            },
             { id: 'nav-smk', group: 'Navigasi', label: 'PKL & BKK (SMK)', icon: Briefcase, run: go('/smk') },
         ];
 
         const actions: CommandItem[] = [
-            { id: 'act-payment', group: 'Aksi Cepat', label: 'Catat Pembayaran SPP', hint: 'Keuangan', icon: Plus, keywords: 'bayar tagihan spp', run: go('/finance') },
-            { id: 'act-score', group: 'Aksi Cepat', label: 'Input Nilai E-Rapor', hint: 'E-Rapor', icon: BookOpen, keywords: 'nilai rapor intrakurikuler', run: go('/erapor') },
-            { id: 'act-attendance', group: 'Aksi Cepat', label: 'Catat Presensi Harian', hint: 'Kesiswaan', icon: ClipboardCheck, keywords: 'absen hadir qr', run: go('/kesiswaan') },
-            { id: 'act-register', group: 'Aksi Cepat', label: 'Daftarkan Pendaftar SPMB', hint: 'SPMB', icon: Users, keywords: 'baru murid', run: go('/spmb') },
+            {
+                id: 'act-payment',
+                group: 'Aksi Cepat',
+                label: 'Catat Pembayaran SPP',
+                hint: 'Keuangan',
+                icon: Plus,
+                keywords: 'bayar tagihan spp',
+                run: go('/finance'),
+            },
+            {
+                id: 'act-score',
+                group: 'Aksi Cepat',
+                label: 'Input Nilai E-Rapor',
+                hint: 'E-Rapor',
+                icon: BookOpen,
+                keywords: 'nilai rapor intrakurikuler',
+                run: go('/erapor'),
+            },
+            {
+                id: 'act-attendance',
+                group: 'Aksi Cepat',
+                label: 'Catat Presensi Harian',
+                hint: 'Kesiswaan',
+                icon: ClipboardCheck,
+                keywords: 'absen hadir qr',
+                run: go('/kesiswaan'),
+            },
+            {
+                id: 'act-register',
+                group: 'Aksi Cepat',
+                label: 'Daftarkan Pendaftar SPMB',
+                hint: 'SPMB',
+                icon: Users,
+                keywords: 'baru murid',
+                run: go('/spmb'),
+            },
         ];
 
         const studentItems: CommandItem[] = students.slice(0, 40).map((s) => ({
@@ -168,7 +230,9 @@ export default function CommandPalette({ open, onClose, students = [] }: Props) 
                         return (
                             <div key={item.id}>
                                 {showGroup && (
-                                    <p className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-faint">{item.group}</p>
+                                    <p className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-faint">
+                                        {item.group}
+                                    </p>
                                 )}
                                 <button
                                     data-active={idx === active}
@@ -181,9 +245,13 @@ export default function CommandPalette({ open, onClose, students = [] }: Props) 
                                     <Icon className="size-4 shrink-0 text-muted" />
                                     <span className="min-w-0 flex-1">
                                         <span className="block truncate font-medium">{item.label}</span>
-                                        {item.hint && <span className="block truncate text-xs text-faint">{item.hint}</span>}
+                                        {item.hint && (
+                                            <span className="block truncate text-xs text-faint">{item.hint}</span>
+                                        )}
                                     </span>
-                                    <ArrowRight className={`size-3.5 shrink-0 ${idx === active ? 'text-muted' : 'text-transparent'}`} />
+                                    <ArrowRight
+                                        className={`size-3.5 shrink-0 ${idx === active ? 'text-muted' : 'text-transparent'}`}
+                                    />
                                 </button>
                             </div>
                         );

@@ -78,7 +78,7 @@ export default function DataTable<T>({
             if (!val.trim()) continue;
             const col = columns.find((c) => c.key === key);
             if (!col?.value) continue;
-            out = out.filter((row) => String(col.value! (row)).toLowerCase().includes(val.toLowerCase()));
+            out = out.filter((row) => String(col.value!(row)).toLowerCase().includes(val.toLowerCase()));
         }
 
         if (activeView) {
@@ -92,7 +92,10 @@ export default function DataTable<T>({
                 out = [...out].sort((a, b) => {
                     const va = col.value!(a);
                     const vb = col.value!(b);
-                    const cmp = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb));
+                    const cmp =
+                        typeof va === 'number' && typeof vb === 'number'
+                            ? va - vb
+                            : String(va).localeCompare(String(vb));
                     return sort.dir === 'asc' ? cmp : -cmp;
                 });
             }
@@ -216,7 +219,9 @@ export default function DataTable<T>({
             {selected.size > 0 && bulkActions && (
                 <div className="sims-animate-in flex items-center gap-2 border-b border-subtle bg-[var(--accent-soft)] px-4 py-2.5">
                     <span className="text-xs font-semibold text-strong">{selected.size} dipilih</span>
-                    <div className="ml-auto flex items-center gap-2">{bulkActions(selectedRows, () => setSelected(new Set()))}</div>
+                    <div className="ml-auto flex items-center gap-2">
+                        {bulkActions(selectedRows, () => setSelected(new Set()))}
+                    </div>
                 </div>
             )}
 
@@ -229,10 +234,18 @@ export default function DataTable<T>({
                 </div>
             ) : rows.length === 0 ? (
                 <div className="p-4">
-                    <EmptyState icon={emptyIcon} title={emptyTitle} description={emptyDescription} primary={emptyPrimary} secondary={emptySecondary} />
+                    <EmptyState
+                        icon={emptyIcon}
+                        title={emptyTitle}
+                        description={emptyDescription}
+                        primary={emptyPrimary}
+                        secondary={emptySecondary}
+                    />
                 </div>
             ) : filtered.length === 0 ? (
-                <div className="px-4 py-10 text-center text-sm text-muted">Tidak ada data yang cocok dengan filter.</div>
+                <div className="px-4 py-10 text-center text-sm text-muted">
+                    Tidak ada data yang cocok dengan filter.
+                </div>
             ) : (
                 <div className="sims-scroll max-h-[60vh] overflow-auto">
                     <table className="w-full min-w-[640px] text-sm">
@@ -240,7 +253,13 @@ export default function DataTable<T>({
                             <tr className="border-b border-subtle text-left text-[11px] uppercase tracking-wider text-muted">
                                 {bulkActions && (
                                     <th className="w-10 px-4 py-2.5">
-                                        <input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label="Pilih semua" className="size-4 rounded border-strong" />
+                                        <input
+                                            type="checkbox"
+                                            checked={allSelected}
+                                            onChange={toggleAll}
+                                            aria-label="Pilih semua"
+                                            className="size-4 rounded border-strong"
+                                        />
                                     </th>
                                 )}
                                 {columns.map((col) => (
@@ -249,12 +268,20 @@ export default function DataTable<T>({
                                         className={`px-4 py-2.5 font-semibold ${col.sortable ? 'cursor-pointer select-none hover:text-strong' : ''} ${col.hideOnMobile ? 'hidden sm:table-cell' : ''}`}
                                         onClick={() => {
                                             if (!col.sortable) return;
-                                            setSort((s) => (s?.key === col.key ? { key: col.key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key: col.key, dir: 'asc' }));
+                                            setSort((s) =>
+                                                s?.key === col.key
+                                                    ? { key: col.key, dir: s.dir === 'asc' ? 'desc' : 'asc' }
+                                                    : { key: col.key, dir: 'asc' },
+                                            );
                                         }}
                                     >
                                         <span className="inline-flex items-center gap-1">
                                             {col.header}
-                                            {col.sortable && sort?.key === col.key && <ChevronDown className={`size-3 ${sort.dir === 'desc' ? 'rotate-180' : ''}`} />}
+                                            {col.sortable && sort?.key === col.key && (
+                                                <ChevronDown
+                                                    className={`size-3 ${sort.dir === 'desc' ? 'rotate-180' : ''}`}
+                                                />
+                                            )}
                                         </span>
                                     </th>
                                 ))}
@@ -265,14 +292,26 @@ export default function DataTable<T>({
                                 const id = rowKey(row);
                                 const checked = selected.has(id);
                                 return (
-                                    <tr key={id} className={`border-b border-subtle last:border-0 hover:bg-[var(--surface-subtle)] ${checked ? 'bg-[var(--accent-soft)]/40' : ''}`}>
+                                    <tr
+                                        key={id}
+                                        className={`border-b border-subtle last:border-0 hover:bg-[var(--surface-subtle)] ${checked ? 'bg-[var(--accent-soft)]/40' : ''}`}
+                                    >
                                         {bulkActions && (
                                             <td className={`px-4 ${rowPad}`}>
-                                                <input type="checkbox" checked={checked} onChange={() => toggleSelect(id)} aria-label="Pilih baris" className="size-4 rounded border-strong" />
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={() => toggleSelect(id)}
+                                                    aria-label="Pilih baris"
+                                                    className="size-4 rounded border-strong"
+                                                />
                                             </td>
                                         )}
                                         {columns.map((col) => (
-                                            <td key={col.key} className={`px-4 text-body ${rowPad} ${col.hideOnMobile ? 'hidden sm:table-cell' : ''} ${col.className ?? ''}`}>
+                                            <td
+                                                key={col.key}
+                                                className={`px-4 text-body ${rowPad} ${col.hideOnMobile ? 'hidden sm:table-cell' : ''} ${col.className ?? ''}`}
+                                            >
                                                 {col.render(row)}
                                             </td>
                                         ))}
@@ -285,7 +324,9 @@ export default function DataTable<T>({
             )}
 
             <div className="flex items-center justify-between border-t border-subtle px-4 py-2 text-[11px] text-faint">
-                <span>{filtered.length} dari {rows.length} baris</span>
+                <span>
+                    {filtered.length} dari {rows.length} baris
+                </span>
                 <span>{savedViews.length > 0 ? 'Saved views aktif' : 'Klik header untuk mengurutkan'}</span>
             </div>
         </div>

@@ -1,15 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import {
-    Check,
-    ClipboardCheck,
-    FileText,
-    Lock,
-    Plus,
-    Save,
-    Send,
-    Sparkles,
-    Wand2,
-} from 'lucide-react';
+import { Check, ClipboardCheck, FileText, Lock, Plus, Save, Send, Sparkles, Wand2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import AppLayout from '../../layouts/AppLayout';
 import { Badge, Button, Card, EmptyState, Field, Flash, Input, Select, Textarea } from '../../components/ui';
@@ -80,13 +70,22 @@ export default function EraporIndex(props: Props) {
     const students = props.students ?? [];
 
     const [tab, setTab] = useState<'intra' | 'koku' | 'rapor'>('intra');
-    const firstSubjectWithObjectives = subjects.find((s) => objectives.some((o) => o.subject_id === s.id))?.id ?? subjects[0]?.id ?? 0;
+    const firstSubjectWithObjectives =
+        subjects.find((s) => objectives.some((o) => o.subject_id === s.id))?.id ?? subjects[0]?.id ?? 0;
     const [subjectId, setSubjectId] = useState<number>(firstSubjectWithObjectives);
     const [autosave, setAutosave] = useState<'idle' | 'saving' | 'saved'>('idle');
     const [draftOpen, setDraftOpen] = useState(false);
     const [draftText, setDraftText] = useState('');
     const [draftTarget, setDraftTarget] = useState<{ studentId: number; subjectId: number } | null>(null);
-    const [koku, setKoku] = useState({ student_id: students[0]?.id ?? 0, theme: '', project_name: '', dimensions: [] as string[], strengths: '', improvement_areas: '', narrative: '' });
+    const [koku, setKoku] = useState({
+        student_id: students[0]?.id ?? 0,
+        theme: '',
+        project_name: '',
+        dimensions: [] as string[],
+        strengths: '',
+        improvement_areas: '',
+        narrative: '',
+    });
     const [autoNarrative, setAutoNarrative] = useState('');
     const [savingScore, setSavingScore] = useState<string | null>(null);
     const [density, setDensity] = useState<'compact' | 'comfortable'>('compact');
@@ -94,7 +93,10 @@ export default function EraporIndex(props: Props) {
     const transitionMode = transitionModeFor(unit);
     const saveTimer = useRef<number | null>(null);
 
-    const subjectObjectives = useMemo(() => objectives.filter((o) => o.subject_id === subjectId), [objectives, subjectId]);
+    const subjectObjectives = useMemo(
+        () => objectives.filter((o) => o.subject_id === subjectId),
+        [objectives, subjectId],
+    );
     const scoreIndex = useMemo(() => {
         const map = new Map<string, AssessmentScore>();
         for (const s of scores) map.set(`${s.student_id}:${s.learning_objective_id}`, s);
@@ -135,7 +137,13 @@ export default function EraporIndex(props: Props) {
             void fetch('/erapor/scores', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, Accept: 'application/json' },
-                body: JSON.stringify({ student_id: studentId, subject_id: subjectId, learning_objective_id: objectiveId, formative, summative }),
+                body: JSON.stringify({
+                    student_id: studentId,
+                    subject_id: subjectId,
+                    learning_objective_id: objectiveId,
+                    formative,
+                    summative,
+                }),
             }).then(() => {
                 setAutosave('saved');
                 setSavingScore(null);
@@ -172,12 +180,12 @@ export default function EraporIndex(props: Props) {
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-strong">E-Rapor</h1>
-                    <p className="text-sm text-muted">Intrakurikuler per Tujuan Pembelajaran · Kokurikuler naratif · State machine rapor</p>
+                    <p className="text-sm text-muted">
+                        Intrakurikuler per Tujuan Pembelajaran · Kokurikuler naratif · State machine rapor
+                    </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                    {autosave !== 'idle' && (
-                        <AutosaveIndicator state={autosave === 'saving' ? 'saving' : 'saved'} />
-                    )}
+                    {autosave !== 'idle' && <AutosaveIndicator state={autosave === 'saving' ? 'saving' : 'saved'} />}
                     <GlassTabs
                         idPrefix="erapor-tabs"
                         value={tab}
@@ -210,9 +218,15 @@ export default function EraporIndex(props: Props) {
                         subtitle="Sel seperti spreadsheet — perubahan tersimpan otomatis"
                         actions={
                             <div className="flex items-center gap-2">
-                                <Select value={subjectId} onChange={(e) => setSubjectId(Number(e.target.value))} className="w-44 py-1.5 text-xs">
+                                <Select
+                                    value={subjectId}
+                                    onChange={(e) => setSubjectId(Number(e.target.value))}
+                                    className="w-44 py-1.5 text-xs"
+                                >
                                     {subjects.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </div>
@@ -229,11 +243,19 @@ export default function EraporIndex(props: Props) {
                                 <table className="w-full min-w-[720px] border-collapse text-sm">
                                     <thead className="sticky top-0 bg-[var(--surface-card)]">
                                         <tr className="border-b border-subtle text-[11px] uppercase tracking-wider text-muted">
-                                            <th className="sticky left-0 z-10 bg-[var(--surface-card)] px-3 py-2.5 text-left">Murid</th>
+                                            <th className="sticky left-0 z-10 bg-[var(--surface-card)] px-3 py-2.5 text-left">
+                                                Murid
+                                            </th>
                                             {subjectObjectives.map((o) => (
-                                                <th key={o.id} className="px-2 py-2.5 text-center" title={o.description}>
+                                                <th
+                                                    key={o.id}
+                                                    className="px-2 py-2.5 text-center"
+                                                    title={o.description}
+                                                >
                                                     <span className="block font-semibold text-strong">{o.code}</span>
-                                                    <span className="block text-[10px] font-normal normal-case text-faint">F &amp; S</span>
+                                                    <span className="block text-[10px] font-normal normal-case text-faint">
+                                                        F &amp; S
+                                                    </span>
                                                 </th>
                                             ))}
                                             <th className="px-3 py-2.5 text-center">Nilai Akhir</th>
@@ -242,14 +264,26 @@ export default function EraporIndex(props: Props) {
                                     </thead>
                                     <tbody>
                                         {students.map((student) => {
-                                            const studentScores = subjectObjectives.map((o) => scoreIndex.get(`${student.id}:${o.id}`));
+                                            const studentScores = subjectObjectives.map((o) =>
+                                                scoreIndex.get(`${student.id}:${o.id}`),
+                                            );
                                             const scored = studentScores.filter(Boolean) as AssessmentScore[];
-                                            const avg = scored.length ? Math.round(scored.reduce((a, b) => a + num(b.final_score), 0) / scored.length) : null;
+                                            const avg = scored.length
+                                                ? Math.round(
+                                                      scored.reduce((a, b) => a + num(b.final_score), 0) /
+                                                          scored.length,
+                                                  )
+                                                : null;
                                             return (
-                                                <tr key={student.id} className={`border-b border-subtle last:border-0 ${density === "compact" ? "sims-row-compact" : "sims-row-comfortable"}`}>
+                                                <tr
+                                                    key={student.id}
+                                                    className={`border-b border-subtle last:border-0 ${density === 'compact' ? 'sims-row-compact' : 'sims-row-comfortable'}`}
+                                                >
                                                     <td className="sticky left-0 z-10 bg-[var(--surface-card)] px-3 py-2 font-medium text-strong">
                                                         <span className="block">{student.name}</span>
-                                                        <span className="block text-[10px] font-normal text-faint">{student.nisn ?? '-'}</span>
+                                                        <span className="block text-[10px] font-normal text-faint">
+                                                            {student.nisn ?? '-'}
+                                                        </span>
                                                     </td>
                                                     {subjectObjectives.map((o) => {
                                                         const existing = scoreIndex.get(`${student.id}:${o.id}`);
@@ -260,7 +294,9 @@ export default function EraporIndex(props: Props) {
                                                                     formative={existing?.formative ?? 0}
                                                                     summative={existing?.summative ?? 0}
                                                                     busy={savingScore === key}
-                                                                    onChange={(f, s) => saveScore(student.id, o.id, f, s)}
+                                                                    onChange={(f, s) =>
+                                                                        saveScore(student.id, o.id, f, s)
+                                                                    }
                                                                 />
                                                             </td>
                                                         );
@@ -290,15 +326,35 @@ export default function EraporIndex(props: Props) {
                                 <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
                                     <Wand2 className="size-3.5" /> Draf Otomatis Deskripsi Intrakurikuler
                                 </p>
-                                <Textarea rows={3} value={draftText} onChange={(e) => setDraftText(e.target.value)} className="mt-2" />
+                                <Textarea
+                                    rows={3}
+                                    value={draftText}
+                                    onChange={(e) => setDraftText(e.target.value)}
+                                    className="mt-2"
+                                />
                                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                                    <Button type="button" size="sm" onClick={() => { setDraftOpen(false); setAutosave('saved'); setTimeout(() => setAutosave('idle'), 1500); }}>
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        onClick={() => {
+                                            setDraftOpen(false);
+                                            setAutosave('saved');
+                                            setTimeout(() => setAutosave('idle'), 1500);
+                                        }}
+                                    >
                                         <Check className="size-3.5" /> Terima
                                     </Button>
-                                    <Button type="button" size="sm" variant="secondary" onClick={() => setDraftOpen(false)}>
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="secondary"
+                                        onClick={() => setDraftOpen(false)}
+                                    >
                                         Sunting
                                     </Button>
-                                    <span className="text-[11px] text-muted">Dihasilkan dari TP tertinggi &amp; terendah — bisa diedit manual.</span>
+                                    <span className="text-[11px] text-muted">
+                                        Dihasilkan dari TP tertinggi &amp; terendah — bisa diedit manual.
+                                    </span>
                                 </div>
                             </div>
                         )}
@@ -308,12 +364,17 @@ export default function EraporIndex(props: Props) {
                         <ObjectiveForm subjects={subjects} defaultSubject={subjectId} />
                         <ul className="mt-4 space-y-1.5">
                             {subjectObjectives.map((o) => (
-                                <li key={o.id} className="flex items-start gap-2 rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-sm">
+                                <li
+                                    key={o.id}
+                                    className="flex items-start gap-2 rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-sm"
+                                >
                                     <Badge tone="navy">{o.code}</Badge>
                                     <span className="text-body">{o.description}</span>
                                 </li>
                             ))}
-                            {subjectObjectives.length === 0 && <li className="text-xs text-muted">Belum ada TP untuk mapel ini.</li>}
+                            {subjectObjectives.length === 0 && (
+                                <li className="text-xs text-muted">Belum ada TP untuk mapel ini.</li>
+                            )}
                         </ul>
                     </Card>
                 </div>
@@ -325,18 +386,31 @@ export default function EraporIndex(props: Props) {
                     <Card title="Catatan Kokurikuler" subtitle="Naratif tanpa angka — berbasis Dimensi Profil Lulusan">
                         <div className="grid gap-3">
                             <Field label="Murid">
-                                <Select value={koku.student_id} onChange={(e) => setKoku({ ...koku, student_id: Number(e.target.value) })}>
+                                <Select
+                                    value={koku.student_id}
+                                    onChange={(e) => setKoku({ ...koku, student_id: Number(e.target.value) })}
+                                >
                                     {students.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <Field label="Tema / Projek">
-                                    <Input value={koku.theme} onChange={(e) => setKoku({ ...koku, theme: e.target.value })} placeholder="Gaya Hidup Berkelanjutan" />
+                                    <Input
+                                        value={koku.theme}
+                                        onChange={(e) => setKoku({ ...koku, theme: e.target.value })}
+                                        placeholder="Gaya Hidup Berkelanjutan"
+                                    />
                                 </Field>
                                 <Field label="Nama Projek (P5 / Pembiasaan)">
-                                    <Input value={koku.project_name} onChange={(e) => setKoku({ ...koku, project_name: e.target.value })} placeholder="Bank Sampah Sekolah" />
+                                    <Input
+                                        value={koku.project_name}
+                                        onChange={(e) => setKoku({ ...koku, project_name: e.target.value })}
+                                        placeholder="Bank Sampah Sekolah"
+                                    />
                                 </Field>
                             </div>
                             <Field label="Dimensi Profil Lulusan">
@@ -350,7 +424,9 @@ export default function EraporIndex(props: Props) {
                                                 onClick={() =>
                                                     setKoku({
                                                         ...koku,
-                                                        dimensions: active ? koku.dimensions.filter((x) => x !== d) : [...koku.dimensions, d],
+                                                        dimensions: active
+                                                            ? koku.dimensions.filter((x) => x !== d)
+                                                            : [...koku.dimensions, d],
                                                     })
                                                 }
                                                 className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
@@ -367,10 +443,20 @@ export default function EraporIndex(props: Props) {
                             </Field>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <Field label="Kekuatan">
-                                    <Textarea rows={2} value={koku.strengths} onChange={(e) => setKoku({ ...koku, strengths: e.target.value })} placeholder="Kolaborasi, kepemimpinan..." />
+                                    <Textarea
+                                        rows={2}
+                                        value={koku.strengths}
+                                        onChange={(e) => setKoku({ ...koku, strengths: e.target.value })}
+                                        placeholder="Kolaborasi, kepemimpinan..."
+                                    />
                                 </Field>
                                 <Field label="Area Penguatan">
-                                    <Textarea rows={2} value={koku.improvement_areas} onChange={(e) => setKoku({ ...koku, improvement_areas: e.target.value })} placeholder="Kemandirian, manajemen waktu..." />
+                                    <Textarea
+                                        rows={2}
+                                        value={koku.improvement_areas}
+                                        onChange={(e) => setKoku({ ...koku, improvement_areas: e.target.value })}
+                                        placeholder="Kemandirian, manajemen waktu..."
+                                    />
                                 </Field>
                             </div>
                             <div className="flex items-center gap-2">
@@ -379,7 +465,12 @@ export default function EraporIndex(props: Props) {
                                 </Button>
                             </div>
                             <Field label="Naratif Rapor (tanpa angka)">
-                                <Textarea rows={4} value={koku.narrative} onChange={(e) => setKoku({ ...koku, narrative: e.target.value })} placeholder="Deskripsi naratif capaian kokurikuler..." />
+                                <Textarea
+                                    rows={4}
+                                    value={koku.narrative}
+                                    onChange={(e) => setKoku({ ...koku, narrative: e.target.value })}
+                                    placeholder="Deskripsi naratif capaian kokurikuler..."
+                                />
                             </Field>
                             <Button type="button" className="w-fit">
                                 <Save className="size-4" /> Simpan Catatan
@@ -390,13 +481,18 @@ export default function EraporIndex(props: Props) {
                     <Card title="Pratinjau Naratif" subtitle="Tampilan seperti yang tercetak di rapor">
                         <div className="rounded-2xl border border-subtle bg-[var(--surface-subtle)] p-4 text-sm leading-relaxed text-body">
                             {koku.narrative || autoNarrative || (
-                                <span className="text-muted">Isi kekuatan &amp; area penguatan, lalu klik “Generasi Naratif AI” untuk membuat draf naratif tanpa angka.</span>
+                                <span className="text-muted">
+                                    Isi kekuatan &amp; area penguatan, lalu klik “Generasi Naratif AI” untuk membuat
+                                    draf naratif tanpa angka.
+                                </span>
                             )}
                         </div>
                         {koku.dimensions.length > 0 && (
                             <div className="mt-3 flex flex-wrap gap-1.5">
                                 {koku.dimensions.map((d) => (
-                                    <Badge key={d} tone="emerald">{d}</Badge>
+                                    <Badge key={d} tone="emerald">
+                                        {d}
+                                    </Badge>
                                 ))}
                             </div>
                         )}
@@ -407,7 +503,11 @@ export default function EraporIndex(props: Props) {
             {/* -------- Status rapor (state machine) -------- */}
             {tab === 'rapor' && (
                 <Card
-                    title={transitionMode === 'direct_class_teacher' ? 'State Machine Rapor (Guru Kelas)' : 'State Machine Rapor'}
+                    title={
+                        transitionMode === 'direct_class_teacher'
+                            ? 'State Machine Rapor (Guru Kelas)'
+                            : 'State Machine Rapor'
+                    }
                     subtitle={
                         transitionMode === 'direct_class_teacher'
                             ? 'Draft → Verified (Guru Kelas) → Locked/Published — mode rombel guru tunggal SD'
@@ -434,10 +534,14 @@ export default function EraporIndex(props: Props) {
                                 <tbody>
                                     {reports.map((report) => (
                                         <tr key={report.id} className="border-b border-subtle last:border-0">
-                                            <td className="px-3 py-2.5 font-medium text-strong">#{report.student_id}</td>
+                                            <td className="px-3 py-2.5 font-medium text-strong">
+                                                #{report.student_id}
+                                            </td>
                                             <td className="px-3 py-2.5 capitalize">{report.semester}</td>
                                             <td className="px-3 py-2.5">
-                                                <Badge tone={statusTone[report.status] ?? 'slate'} dot>{report.status}</Badge>
+                                                <Badge tone={statusTone[report.status] ?? 'slate'} dot>
+                                                    {report.status}
+                                                </Badge>
                                             </td>
                                             <td className="px-3 py-2.5">
                                                 <div className="flex flex-wrap gap-1.5">
@@ -448,7 +552,13 @@ export default function EraporIndex(props: Props) {
                                                                 key={t.next}
                                                                 type="button"
                                                                 size="sm"
-                                                                variant={t.tone === 'primary' ? 'primary' : t.tone === 'gold' ? 'gold' : 'secondary'}
+                                                                variant={
+                                                                    t.tone === 'primary'
+                                                                        ? 'primary'
+                                                                        : t.tone === 'gold'
+                                                                          ? 'gold'
+                                                                          : 'secondary'
+                                                                }
                                                                 onClick={() => transition(report, t.next)}
                                                             >
                                                                 <Icon className="size-3.5" /> {t.label}
@@ -487,7 +597,9 @@ function ScoreCell({
     useEffect(() => setS(num(summative)), [summative]);
 
     return (
-        <div className={`inline-flex items-center gap-0.5 rounded-lg border ${busy ? 'border-[var(--accent)]' : 'border-subtle'} bg-[var(--surface-subtle)] p-0.5`}>
+        <div
+            className={`inline-flex items-center gap-0.5 rounded-lg border ${busy ? 'border-[var(--accent)]' : 'border-subtle'} bg-[var(--surface-subtle)] p-0.5`}
+        >
             <input
                 type="number"
                 min={0}
@@ -531,13 +643,26 @@ function ObjectiveForm({ subjects, defaultSubject }: { subjects: Subject[]; defa
             }}
         >
             <Field label="Kode TP" error={form.errors.code}>
-                <Input value={form.data.code} onChange={(e) => form.setData('code', e.target.value)} placeholder="TP-01" required />
+                <Input
+                    value={form.data.code}
+                    onChange={(e) => form.setData('code', e.target.value)}
+                    placeholder="TP-01"
+                    required
+                />
             </Field>
             <Field label="Fase">
-                <Input value={form.data.phase} onChange={(e) => form.setData('phase', e.target.value)} placeholder="E" />
+                <Input
+                    value={form.data.phase}
+                    onChange={(e) => form.setData('phase', e.target.value)}
+                    placeholder="E"
+                />
             </Field>
             <Field label="Deskripsi Tujuan Pembelajaran">
-                <Input value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} required />
+                <Input
+                    value={form.data.description}
+                    onChange={(e) => form.setData('description', e.target.value)}
+                    required
+                />
             </Field>
             <div className="flex items-end">
                 <Button type="submit" className="w-full">

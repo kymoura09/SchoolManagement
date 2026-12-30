@@ -83,17 +83,18 @@ export default function UsersIndex({ unit, units, users, assignments, classrooms
                         <UsersIcon className="size-6 text-[var(--accent)]" /> Akun Guru &amp; Staf
                     </h1>
                     <p className="text-sm text-muted">
-                        {unit.name} · <JenjangBadge jenjang={unit.jenjang} /> · penugasan multi-jabatan &amp; reset password
-                        oleh Operator
+                        {unit.name} · <JenjangBadge jenjang={unit.jenjang} /> · penugasan multi-jabatan &amp; reset
+                        password oleh Operator
                     </p>
                 </div>
             </div>
 
             <div className="mb-4 rounded-2xl border border-[var(--status-info)]/25 bg-[var(--status-info-soft)] p-3 text-xs text-body">
                 <ShieldCheck className="mr-1 inline size-3.5 text-[var(--status-info)]" />
-                Tier akun: <strong>Yayasan</strong> (lintas unit) · <strong>Operator</strong> (kelola akun di unit NPSN-nya) ·{' '}
-                <strong>Guru</strong> (login dari akun yang dibuat operator). <strong>Murid &amp; orang tua tidak memiliki
-                akun login</strong> — data mereka dikelola sebagai master data.
+                Tier akun: <strong>Yayasan</strong> (lintas unit) · <strong>Operator</strong> (kelola akun di unit
+                NPSN-nya) · <strong>Guru</strong> (login dari akun yang dibuat operator).{' '}
+                <strong>Murid &amp; orang tua tidak memiliki akun login</strong> — data mereka dikelola sebagai master
+                data.
             </div>
 
             <StaffManagementTable
@@ -140,7 +141,10 @@ export default function UsersIndex({ unit, units, users, assignments, classrooms
             >
                 <form onSubmit={submitAssign} className="space-y-3">
                     <Field label="Jabatan / Role" hint="Satu guru boleh merangkap beberapa jabatan.">
-                        <Select value={assignForm.role} onChange={(e) => setAssignForm({ ...assignForm, role: e.target.value })}>
+                        <Select
+                            value={assignForm.role}
+                            onChange={(e) => setAssignForm({ ...assignForm, role: e.target.value })}
+                        >
                             {visibleRoles.map((code) => (
                                 <option key={code} value={code}>
                                     {roleMeta[code]?.label ?? code}
@@ -149,7 +153,10 @@ export default function UsersIndex({ unit, units, users, assignments, classrooms
                         </Select>
                     </Field>
                     <Field label="Scope Rombel (rombel_id)">
-                        <Select value={assignForm.rombel_id} onChange={(e) => setAssignForm({ ...assignForm, rombel_id: e.target.value })}>
+                        <Select
+                            value={assignForm.rombel_id}
+                            onChange={(e) => setAssignForm({ ...assignForm, rombel_id: e.target.value })}
+                        >
                             <option value="">Seluruh unit</option>
                             {classrooms.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -159,7 +166,10 @@ export default function UsersIndex({ unit, units, users, assignments, classrooms
                         </Select>
                     </Field>
                     <Field label="Scope Mapel (mapel_id)">
-                        <Select value={assignForm.mapel_id} onChange={(e) => setAssignForm({ ...assignForm, mapel_id: e.target.value })}>
+                        <Select
+                            value={assignForm.mapel_id}
+                            onChange={(e) => setAssignForm({ ...assignForm, mapel_id: e.target.value })}
+                        >
                             <option value="">Semua mapel</option>
                             {subjects.map((s) => (
                                 <option key={s.id} value={s.id}>
@@ -170,7 +180,10 @@ export default function UsersIndex({ unit, units, users, assignments, classrooms
                     </Field>
                     {unit.jenjang === 'SMK' && majors.length > 0 && (
                         <Field label="Scope Konsentrasi Keahlian (major_id)">
-                            <Select value={assignForm.major_id} onChange={(e) => setAssignForm({ ...assignForm, major_id: e.target.value })}>
+                            <Select
+                                value={assignForm.major_id}
+                                onChange={(e) => setAssignForm({ ...assignForm, major_id: e.target.value })}
+                            >
                                 <option value="">Semua jurusan</option>
                                 {majors.map((m) => (
                                     <option key={m.id} value={m.id}>

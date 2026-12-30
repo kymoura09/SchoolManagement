@@ -49,9 +49,17 @@ const jenjangMeta: Record<string, { label: string; phases: string; accent: strin
 
 const features = [
     { icon: BookOpen, title: 'E-Rapor', desc: 'Intrakurikuler, kokurikuler, state machine Kemendikdasmen.' },
-    { icon: BadgeCheck, title: 'SPMB', desc: 'Kuota per jenjang, jalur domisili/prestasi, tanpa calistung kelas 1 SD.' },
+    {
+        icon: BadgeCheck,
+        title: 'SPMB',
+        desc: 'Kuota per jenjang, jalur domisili/prestasi, tanpa calistung kelas 1 SD.',
+    },
     { icon: CreditCard, title: 'SPP & WhatsApp Gateway', desc: 'Tagihan massal, verifikasi transfer, kwitansi + WA.' },
-    { icon: LayoutGrid, title: 'Gating per Jenjang', desc: 'Modul SMK/PKL/BKK muncul otomatis hanya untuk jenjang yang tepat.' },
+    {
+        icon: LayoutGrid,
+        title: 'Gating per Jenjang',
+        desc: 'Modul SMK/PKL/BKK muncul otomatis hanya untuk jenjang yang tepat.',
+    },
 ];
 
 interface SharedProps {
@@ -115,7 +123,9 @@ export default function LandingHeroAuth() {
                         />
                         <div className="leading-tight">
                             <p className="text-base font-extrabold tracking-tight text-strong">SIMS</p>
-                            <p className="hidden text-[10px] uppercase tracking-wider text-muted sm:block">Manajemen Sekolah</p>
+                            <p className="hidden text-[10px] uppercase tracking-wider text-muted sm:block">
+                                Manajemen Sekolah
+                            </p>
                         </div>
                     </div>
 
@@ -164,11 +174,13 @@ export default function LandingHeroAuth() {
                     </span>
 
                     <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-strong sm:text-4xl">
-                        Satu sistem untuk <span className="sims-text-gradient-emerald">SD, SMP, SMA, SMK</span> multi-unit.
+                        Satu sistem untuk <span className="sims-text-gradient-emerald">SD, SMP, SMA, SMK</span>{' '}
+                        multi-unit.
                     </h1>
                     <p className="mt-3 max-w-xl text-sm leading-relaxed text-body sm:text-base">
-                        Kelola E-Rapor, SPMB, presensi, tagihan SPP &amp; WhatsApp Gateway dalam satu tenant per NPSN. Modul dan
-                        jabatan menyesuaikan jenjang sekolah secara otomatis — tanpa akun murid atau orang tua.
+                        Kelola E-Rapor, SPMB, presensi, tagihan SPP &amp; WhatsApp Gateway dalam satu tenant per NPSN.
+                        Modul dan jabatan menyesuaikan jenjang sekolah secara otomatis — tanpa akun murid atau orang
+                        tua.
                     </p>
 
                     {/* 3 feature glass pills */}
@@ -195,7 +207,9 @@ export default function LandingHeroAuth() {
 
                     {/* Jenjang switcher (shared layoutId pill) */}
                     <div className="mt-5">
-                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">Adaptasi modul per jenjang</p>
+                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                            Adaptasi modul per jenjang
+                        </p>
                         <div className="sims-glass-pill inline-flex flex-wrap items-center gap-0.5 p-1">
                             {JENJANG.map((j) => {
                                 const on = jenjang === j;
@@ -251,7 +265,10 @@ export default function LandingHeroAuth() {
                         {features.map((f) => {
                             const Icon = f.icon;
                             return (
-                                <div key={f.title} className="flex items-start gap-2.5 rounded-2xl border border-subtle bg-[var(--surface-subtle)] p-3">
+                                <div
+                                    key={f.title}
+                                    className="flex items-start gap-2.5 rounded-2xl border border-subtle bg-[var(--surface-subtle)] p-3"
+                                >
                                     <span className="mt-0.5 text-[var(--accent)]">
                                         <Icon className="size-4" />
                                     </span>

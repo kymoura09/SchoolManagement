@@ -36,10 +36,37 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
     });
 
     const attendanceColumns: Column<Attendance>[] = [
-        { key: 'student', header: 'Murid', value: (a) => a.student_id, render: (a) => <span className="font-medium text-strong">#{a.student_id}</span> },
-        { key: 'date', header: 'Tanggal', sortable: true, value: (a) => a.date, render: (a) => String(a.date).slice(0, 10) },
-        { key: 'status', header: 'Status', sortable: true, value: (a) => a.status, render: (a) => <Badge tone={a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold'} dot>{a.status}</Badge> },
-        { key: 'method', header: 'Metode', value: (a) => a.method, render: (a) => <Badge tone="slate">{a.method}</Badge>, hideOnMobile: true },
+        {
+            key: 'student',
+            header: 'Murid',
+            value: (a) => a.student_id,
+            render: (a) => <span className="font-medium text-strong">#{a.student_id}</span>,
+        },
+        {
+            key: 'date',
+            header: 'Tanggal',
+            sortable: true,
+            value: (a) => a.date,
+            render: (a) => String(a.date).slice(0, 10),
+        },
+        {
+            key: 'status',
+            header: 'Status',
+            sortable: true,
+            value: (a) => a.status,
+            render: (a) => (
+                <Badge tone={a.status === 'hadir' ? 'emerald' : a.status === 'alpha' ? 'red' : 'gold'} dot>
+                    {a.status}
+                </Badge>
+            ),
+        },
+        {
+            key: 'method',
+            header: 'Metode',
+            value: (a) => a.method,
+            render: (a) => <Badge tone="slate">{a.method}</Badge>,
+            hideOnMobile: true,
+        },
     ];
 
     return (
@@ -70,7 +97,9 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                             key={key as string}
                             onClick={() => setTab(key as typeof tab)}
                             className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:flex-none ${
-                                active ? 'bg-[var(--accent)] text-[var(--accent-contrast)]' : 'text-muted hover:text-strong'
+                                active
+                                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                                    : 'text-muted hover:text-strong'
                             }`}
                         >
                             <IconCmp className="size-3.5" /> {label as string}
@@ -90,18 +119,30 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                             }}
                         >
                             <Field label="Murid">
-                                <Select value={attendanceForm.data.student_id} onChange={(e) => attendanceForm.setData('student_id', Number(e.target.value))}>
+                                <Select
+                                    value={attendanceForm.data.student_id}
+                                    onChange={(e) => attendanceForm.setData('student_id', Number(e.target.value))}
+                                >
                                     {studentsList.map((s) => (
-                                        <option key={s.id} value={s.id}>{s.name}</option>
+                                        <option key={s.id} value={s.id}>
+                                            {s.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <div className="grid grid-cols-2 gap-3">
                                 <Field label="Tanggal">
-                                    <Input type="date" value={attendanceForm.data.date} onChange={(e) => attendanceForm.setData('date', e.target.value)} />
+                                    <Input
+                                        type="date"
+                                        value={attendanceForm.data.date}
+                                        onChange={(e) => attendanceForm.setData('date', e.target.value)}
+                                    />
                                 </Field>
                                 <Field label="Status">
-                                    <Select value={attendanceForm.data.status} onChange={(e) => attendanceForm.setData('status', e.target.value)}>
+                                    <Select
+                                        value={attendanceForm.data.status}
+                                        onChange={(e) => attendanceForm.setData('status', e.target.value)}
+                                    >
                                         <option value="hadir">Hadir</option>
                                         <option value="sakit">Sakit</option>
                                         <option value="izin">Izin</option>
@@ -110,7 +151,10 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                                 </Field>
                             </div>
                             <Field label="Metode">
-                                <Select value={attendanceForm.data.method} onChange={(e) => attendanceForm.setData('method', e.target.value)}>
+                                <Select
+                                    value={attendanceForm.data.method}
+                                    onChange={(e) => attendanceForm.setData('method', e.target.value)}
+                                >
                                     <option value="manual">Manual</option>
                                     <option value="qr">QR Code</option>
                                 </Select>
@@ -142,22 +186,39 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                             className="grid gap-3"
                             onSubmit={(e) => {
                                 e.preventDefault();
-                                journalForm.post('/kesiswaan/journals', { preserveScroll: true, onSuccess: () => journalForm.setData('topic', '') });
+                                journalForm.post('/kesiswaan/journals', {
+                                    preserveScroll: true,
+                                    onSuccess: () => journalForm.setData('topic', ''),
+                                });
                             }}
                         >
                             <Field label="Rombel">
-                                <Select value={journalForm.data.classroom_id} onChange={(e) => journalForm.setData('classroom_id', String(e.target.value))}>
+                                <Select
+                                    value={journalForm.data.classroom_id}
+                                    onChange={(e) => journalForm.setData('classroom_id', String(e.target.value))}
+                                >
                                     <option value="">—</option>
                                     {classrooms.map((c) => (
-                                        <option key={c.id} value={c.id}>{c.name}</option>
+                                        <option key={c.id} value={c.id}>
+                                            {c.name}
+                                        </option>
                                     ))}
                                 </Select>
                             </Field>
                             <Field label="Tanggal">
-                                <Input type="date" value={journalForm.data.date} onChange={(e) => journalForm.setData('date', e.target.value)} />
+                                <Input
+                                    type="date"
+                                    value={journalForm.data.date}
+                                    onChange={(e) => journalForm.setData('date', e.target.value)}
+                                />
                             </Field>
                             <Field label="Topik / Materi" error={journalForm.errors.topic}>
-                                <Textarea rows={3} value={journalForm.data.topic} onChange={(e) => journalForm.setData('topic', e.target.value)} required />
+                                <Textarea
+                                    rows={3}
+                                    value={journalForm.data.topic}
+                                    onChange={(e) => journalForm.setData('topic', e.target.value)}
+                                    required
+                                />
                             </Field>
                             <Button type="submit">Simpan Jurnal</Button>
                         </form>
@@ -165,7 +226,10 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                     <Card title="Riwayat Jurnal" className="lg:col-span-2">
                         <ul className="space-y-2">
                             {journals.map((j) => (
-                                <li key={j.id} className="rounded-xl border border-subtle bg-[var(--surface-subtle)] px-4 py-3">
+                                <li
+                                    key={j.id}
+                                    className="rounded-xl border border-subtle bg-[var(--surface-subtle)] px-4 py-3"
+                                >
                                     <p className="text-[11px] text-faint">{String(j.date).slice(0, 10)}</p>
                                     <p className="text-sm font-medium text-strong">{j.topic}</p>
                                 </li>
@@ -178,7 +242,10 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
 
             {/* Mobile-friendly QR attendance modal */}
             {qrOpen && (
-                <div className="fixed inset-0 z-[90] flex items-end justify-center bg-slate-950/50 p-4 sm:items-center" onMouseDown={(e) => e.target === e.currentTarget && setQrOpen(false)}>
+                <div
+                    className="fixed inset-0 z-[90] flex items-end justify-center bg-slate-950/50 p-4 sm:items-center"
+                    onMouseDown={(e) => e.target === e.currentTarget && setQrOpen(false)}
+                >
                     <div className="sims-card sims-animate-in w-full max-w-sm p-6 text-center">
                         <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
                             <ScanLine className="size-7" />
@@ -191,10 +258,22 @@ export default function KesiswaanIndex({ unit, units, classrooms, students, atte
                             <QrCode className="size-24 text-faint" />
                         </div>
                         <div className="mt-4 flex gap-2">
-                            <Button type="button" className="flex-1" onClick={() => { setQrOpen(false); attendanceForm.setData('method', 'qr'); }}>
+                            <Button
+                                type="button"
+                                className="flex-1"
+                                onClick={() => {
+                                    setQrOpen(false);
+                                    attendanceForm.setData('method', 'qr');
+                                }}
+                            >
                                 Gunakan Mode QR
                             </Button>
-                            <Button type="button" variant="secondary" className="flex-1" onClick={() => setQrOpen(false)}>
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                className="flex-1"
+                                onClick={() => setQrOpen(false)}
+                            >
                                 Tutup
                             </Button>
                         </div>

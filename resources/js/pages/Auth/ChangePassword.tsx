@@ -21,7 +21,9 @@ export default function ChangePassword({ mustChange }: { mustChange?: boolean })
                         <div>
                             <h1 className="text-lg font-extrabold tracking-tight text-strong">Ganti Kata Sandi</h1>
                             <p className="text-sm text-muted">
-                                {mustChange ? 'Sandi sementara dari operator wajib diganti.' : 'Perbarui kata sandi akun Anda.'}
+                                {mustChange
+                                    ? 'Sandi sementara dari operator wajib diganti.'
+                                    : 'Perbarui kata sandi akun Anda.'}
                             </p>
                         </div>
                     </div>
@@ -41,7 +43,9 @@ export default function ChangePassword({ mustChange }: { mustChange?: boolean })
                             ['password_confirmation', 'Konfirmasi Kata Sandi Baru', 'new-password'],
                         ].map(([key, label, auto]) => (
                             <label key={key} className="block">
-                                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</span>
+                                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                    {label}
+                                </span>
                                 <div className="relative">
                                     <Lock className="pointer-events-none absolute top-2.5 left-3 size-4 text-faint" />
                                     <input
@@ -54,7 +58,9 @@ export default function ChangePassword({ mustChange }: { mustChange?: boolean })
                                     />
                                 </div>
                                 {errors[key as keyof typeof errors] && (
-                                    <p className="mt-1 text-xs text-[var(--status-danger)]">{errors[key as keyof typeof errors]}</p>
+                                    <p className="mt-1 text-xs text-[var(--status-danger)]">
+                                        {errors[key as keyof typeof errors]}
+                                    </p>
                                 )}
                             </label>
                         ))}

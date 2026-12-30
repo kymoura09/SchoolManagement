@@ -33,7 +33,9 @@ export default function Login() {
 
                     <form onSubmit={submit} className="space-y-4">
                         <label className="block">
-                            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">Email</span>
+                            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                Email
+                            </span>
                             <div className="relative">
                                 <Mail className="pointer-events-none absolute top-2.5 left-3 size-4 text-faint" />
                                 <input
@@ -49,7 +51,9 @@ export default function Login() {
                         </label>
 
                         <label className="block">
-                            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">Kata Sandi</span>
+                            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                Kata Sandi
+                            </span>
                             <div className="relative">
                                 <Lock className="pointer-events-none absolute top-2.5 left-3 size-4 text-faint" />
                                 <input
@@ -61,11 +65,18 @@ export default function Login() {
                                     required
                                 />
                             </div>
-                            {errors.password && <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.password}</p>}
+                            {errors.password && (
+                                <p className="mt-1 text-xs text-[var(--status-danger)]">{errors.password}</p>
+                            )}
                         </label>
 
                         <label className="flex items-center gap-2 text-sm text-body">
-                            <input type="checkbox" checked={data.remember} onChange={(e) => setData('remember', e.target.checked)} className="size-4 rounded border-strong" />
+                            <input
+                                type="checkbox"
+                                checked={data.remember}
+                                onChange={(e) => setData('remember', e.target.checked)}
+                                className="size-4 rounded border-strong"
+                            />
                             Ingat saya
                         </label>
 
@@ -79,9 +90,11 @@ export default function Login() {
                     </form>
 
                     <div className="mt-5 rounded-xl border border-subtle bg-[var(--surface-subtle)] p-3 text-xs leading-relaxed text-muted">
-                        <strong className="text-body">Tidak ada lupa password mandiri / akun murid atau orang tua.</strong> Reset
-                        password hanya dilakukan oleh <strong>Operator Sekolah</strong> (Kepala TU) di unit Anda melalui menu Akun
-                        Staf. Hubungi operator sekolah untuk mendapatkan kata sandi sementara.
+                        <strong className="text-body">
+                            Tidak ada lupa password mandiri / akun murid atau orang tua.
+                        </strong>{' '}
+                        Reset password hanya dilakukan oleh <strong>Operator Sekolah</strong> (Kepala TU) di unit Anda
+                        melalui menu Akun Staf. Hubungi operator sekolah untuk mendapatkan kata sandi sementara.
                     </div>
                 </div>
             </div>

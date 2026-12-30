@@ -64,7 +64,13 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
             value: (l) => l.masked_recipient,
             render: (l) => <code className="text-xs text-body">{l.masked_recipient}</code>,
         },
-        { key: 'event', header: 'Event', sortable: true, value: (l) => l.event_type, render: (l) => <span className="text-xs text-body">{l.event_type}</span> },
+        {
+            key: 'event',
+            header: 'Event',
+            sortable: true,
+            value: (l) => l.event_type,
+            render: (l) => <span className="text-xs text-body">{l.event_type}</span>,
+        },
         {
             key: 'status',
             header: 'Status',
@@ -81,7 +87,14 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                 );
             },
         },
-        { key: 'attempts', header: 'Attempts', sortable: true, value: (l) => l.attempts, render: (l) => <span className="tabular-nums text-muted">{l.attempts}</span>, hideOnMobile: true },
+        {
+            key: 'attempts',
+            header: 'Attempts',
+            sortable: true,
+            value: (l) => l.attempts,
+            render: (l) => <span className="tabular-nums text-muted">{l.attempts}</span>,
+            hideOnMobile: true,
+        },
         {
             key: 'key',
             header: 'Idempotency Key',
@@ -113,7 +126,9 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h1 className="text-2xl font-extrabold tracking-tight text-strong">WhatsApp Gateway</h1>
-                    <p className="text-sm text-muted">Provider-agnostic · Official Cloud API atau Unofficial Gateway untuk testing.</p>
+                    <p className="text-sm text-muted">
+                        Provider-agnostic · Official Cloud API atau Unofficial Gateway untuk testing.
+                    </p>
                 </div>
                 <button
                     onClick={() => setLive(live === 'live' ? 'paused' : 'live')}
@@ -123,7 +138,9 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                             : 'border-subtle text-muted'
                     }`}
                 >
-                    <span className={`size-1.5 rounded-full ${live === 'live' ? 'animate-pulse bg-[var(--accent)]' : 'bg-faint'}`} />
+                    <span
+                        className={`size-1.5 rounded-full ${live === 'live' ? 'animate-pulse bg-[var(--accent)]' : 'bg-faint'}`}
+                    />
                     {live === 'live' ? 'Real-time aktif' : 'Dijeda'}
                 </button>
             </div>
@@ -141,7 +158,9 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                     const Icon = meta.icon;
                     return (
                         <div key={key} className="sims-card flex items-center gap-3 p-3">
-                            <span className={`flex size-8 items-center justify-center rounded-xl ${key === 'failed' ? 'bg-[var(--status-danger-soft)] text-[var(--status-danger)]' : key === 'queued' ? 'bg-[var(--status-warning-soft)] text-[var(--status-warning)]' : 'bg-[var(--status-success-soft)] text-[var(--status-success)]'}`}>
+                            <span
+                                className={`flex size-8 items-center justify-center rounded-xl ${key === 'failed' ? 'bg-[var(--status-danger-soft)] text-[var(--status-danger)]' : key === 'queued' ? 'bg-[var(--status-warning-soft)] text-[var(--status-warning)]' : 'bg-[var(--status-success-soft)] text-[var(--status-success)]'}`}
+                            >
                                 <Icon className="size-4" />
                             </span>
                             <div>
@@ -168,28 +187,53 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                         }}
                     >
                         <Field label="Provider">
-                            <Select value={configForm.data.provider} onChange={(e) => configForm.setData('provider', e.target.value)}>
+                            <Select
+                                value={configForm.data.provider}
+                                onChange={(e) => configForm.setData('provider', e.target.value)}
+                            >
                                 <option value="official_cloud_api">Official Cloud API / BSP</option>
                                 <option value="unofficial">Unofficial (testing)</option>
                             </Select>
                         </Field>
                         <Field label="Phone Number ID">
-                            <Input value={configForm.data.phone_number_id} onChange={(e) => configForm.setData('phone_number_id', e.target.value)} placeholder="1234567890" />
+                            <Input
+                                value={configForm.data.phone_number_id}
+                                onChange={(e) => configForm.setData('phone_number_id', e.target.value)}
+                                placeholder="1234567890"
+                            />
                         </Field>
                         <Field label="Access Token">
-                            <Input type="password" value={configForm.data.access_token} onChange={(e) => configForm.setData('access_token', e.target.value)} placeholder="EAAG..." />
+                            <Input
+                                type="password"
+                                value={configForm.data.access_token}
+                                onChange={(e) => configForm.setData('access_token', e.target.value)}
+                                placeholder="EAAG..."
+                            />
                         </Field>
                         <Field label="Webhook Verify Token">
-                            <Input value={configForm.data.webhook_verify_token} onChange={(e) => configForm.setData('webhook_verify_token', e.target.value)} />
+                            <Input
+                                value={configForm.data.webhook_verify_token}
+                                onChange={(e) => configForm.setData('webhook_verify_token', e.target.value)}
+                            />
                         </Field>
                         <Field label="Webhook Secret (HMAC)">
-                            <Input value={configForm.data.webhook_secret} onChange={(e) => configForm.setData('webhook_secret', e.target.value)} />
+                            <Input
+                                value={configForm.data.webhook_secret}
+                                onChange={(e) => configForm.setData('webhook_secret', e.target.value)}
+                            />
                         </Field>
                         <label className="flex items-center gap-2 self-end pb-2 text-sm text-body">
-                            <input type="checkbox" checked={configForm.data.is_active} onChange={(e) => configForm.setData('is_active', e.target.checked)} className="size-4 rounded border-strong" />
+                            <input
+                                type="checkbox"
+                                checked={configForm.data.is_active}
+                                onChange={(e) => configForm.setData('is_active', e.target.checked)}
+                                className="size-4 rounded border-strong"
+                            />
                             Gateway aktif
                         </label>
-                        <Button type="submit" className="sm:col-span-2">Simpan Konfigurasi</Button>
+                        <Button type="submit" className="sm:col-span-2">
+                            Simpan Konfigurasi
+                        </Button>
                     </form>
                     <div className="mt-3 flex items-center gap-2 rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-xs text-muted">
                         <Webhook className="size-3.5 shrink-0" />
@@ -203,7 +247,10 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                     ) : (
                         <ul className="space-y-2">
                             {templates.map((t) => (
-                                <li key={t.id} className="rounded-xl border border-subtle bg-[var(--surface-subtle)] px-3 py-2.5">
+                                <li
+                                    key={t.id}
+                                    className="rounded-xl border border-subtle bg-[var(--surface-subtle)] px-3 py-2.5"
+                                >
                                     <p className="flex items-center gap-2 text-sm font-semibold text-strong">
                                         <MessageCircle className="size-3.5 text-[var(--accent)]" /> {t.name}
                                         <span className="text-[10px] font-normal text-faint">({t.event_type})</span>
@@ -226,7 +273,11 @@ export default function WhatsAppIndex({ unit, units, config, templates, logs }: 
                 emptyDescription="Log akan muncul setelah tagihan atau notifikasi WhatsApp dikirim."
                 savedViews={[
                     { id: 'failed', label: 'Gagal', apply: (rows) => rows.filter((l) => l.status === 'failed') },
-                    { id: 'delivered', label: 'Terkirim', apply: (rows) => rows.filter((l) => l.status === 'delivered' || l.status === 'read') },
+                    {
+                        id: 'delivered',
+                        label: 'Terkirim',
+                        apply: (rows) => rows.filter((l) => l.status === 'delivered' || l.status === 'read'),
+                    },
                 ]}
             />
         </AppLayout>
